@@ -1,0 +1,19 @@
+# Singapore local itinerary
+
+A one-page trip planner for Singapore. It builds a day-by-day plan of mostly local places, marks the touristy ones, compares taxi and public transport for each trip, and saves the plan as a PDF.
+
+Everything is in `index.html`. There is no build step and no server.
+
+## Change the places
+
+Open `index.html` and find `const DO` (things to do) and `const EAT` (food). Each line is one place, and the comment above each list explains the fields. `SRC` lists the sources.
+
+## Put it online with GitHub Pages
+
+In the repository, open Settings, then Pages. Choose "Deploy from a branch", pick `main` and `/ (root)`, and save.
+
+## Good to know
+
+- Travel times and fares are estimates.
+- Google ratings, prices and opening hours were gathered in December 2026 and do not update themselves.
+- Station and hawker centre positions come from LTA and NEA open data on data.gov.sg.
