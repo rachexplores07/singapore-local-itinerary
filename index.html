@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Singapore local itinerary</title>
-<meta name="claude:search" content="A Singapore trip planner that builds a day-by-day itinerary of mostly local places, with touristy stops marked. People enter a starting point, dates and interests such as nature, kids or shopping, compare taxi and public transport times, get hawker and restaurant picks, edit stops and save a PDF. Pink page with a drawn row of Peranakan shophouses. Also known as a travel itinerary generator or trip builder.">
+<meta name="claude:search" content="A Singapore trip planner that builds a day-by-day itinerary of mostly local places, with touristy stops marked. People enter a hotel or other starting point, dates, a home-by time, an activity limit and interests such as nature, kids, shopping or party, compare taxi and public transport times, get hawker and restaurant picks, edit stops and save a PDF. Pink page with a drawn row of Peranakan shophouses. Also known as a travel itinerary generator or trip builder.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1f0d17);--ink:light-dark(#341022,#fbe9ec);--soft:light-dark(#6d4a59,#d0a9b6);--pink:light-dark(#f7aab2,#6b2440);--blush:light-dark(#fdeaec,#33162a);--line:light-dark(#ecc8ce,#57293f);--jade:light-dark(#00625c,#6fd3c8);--jadebg:light-dark(#00625c,#0b6b66);--gold:light-dark(#ffc83d,#ffc83d);--field:light-dark(#fff,#2a1120)}
@@ -39,6 +39,8 @@ article h3{font-size:22px}.meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-i
 .leg{margin-left:42px;padding:12px 0 12px 26px;border-left:3px dotted var(--line);font-size:14px}.leg p{color:var(--soft);margin-top:4px;max-width:70ch}.leg .walk{margin:0;font-weight:600}
 .row{display:grid;grid-template-columns:118px minmax(30px,1fr) 88px 92px;gap:10px;align-items:center;min-height:30px;color:inherit;text-decoration:none}.row:hover span{text-decoration:underline}
 .row i{display:block;height:12px}.row em{display:block;height:100%;border-radius:3px;background:var(--jade)}.tx em{background:var(--gold)}.row small{font-size:14px;color:var(--soft);white-space:nowrap}.row b{white-space:nowrap;font-weight:600}.row.on span{font-weight:700}
+.combo{position:relative}#opts{position:absolute;z-index:5;left:0;right:0;top:50px;margin:0;padding:4px;list-style:none;background:var(--field);border:1.5px solid var(--line);border-radius:9px;box-shadow:0 8px 24px #34102233;max-height:320px;overflow:auto}#opts li{padding:10px;border-radius:6px;cursor:pointer;line-height:1.25}#opts li:hover,#opts [aria-selected=true]{background:var(--jadebg);color:#fff}#opts small{display:block;font-size:13px;opacity:.8}
+.last{font-weight:600;margin-top:4px;font-size:15px}.fit{padding:12px 0 2px;font-weight:600}.stay{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:15px}.stay label{font-weight:600}.stay select{width:auto;height:44px}.stay span{color:var(--soft);font-size:14px}.stay .short{color:light-dark(#a51c2c,#ff9aa5);font-weight:600}
 .gap{margin:0 0 12px 71px;font-size:14px;font-weight:600}h4{font-size:18px;margin:18px 0 0}.day h4+.leg{margin-left:0;padding-left:0;border:0}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 0;padding-top:14px;border-top:1.5px solid var(--line)}dt{font-size:14px;color:var(--soft)}dd{margin:0;font-weight:700}.empty{padding:24px 0}
 @media(max-width:600px){article{grid-template-columns:minmax(0,1fr);gap:6px}.when{display:flex;gap:8px;align-items:baseline}.leg{margin-left:10px;padding-left:14px}.gap{margin-left:27px}.row{grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;padding-block:4px}.row i{grid-column:1/-1;grid-row:2;height:8px}form{padding:16px}}
@@ -52,9 +54,10 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <div class="hero"><div class="wrap"><h1>Singapore, the local way</h1><p>Tell us where you’re starting and what you like. You get a day-by-day plan of places locals and repeat visitors recommend, with the touristy ones clearly marked.</p></div><svg viewBox="0 0 2400 210" role="img" aria-label="A row of colourful Peranakan shophouses" id="row"></svg></div>
 <main><div class="wrap grid">
 <form id="form"><h2>Plan your trip</h2>
-<label class="l" for="from">Where are you starting from?</label><input id="from" list="starts" autocomplete="off" placeholder="Hotel area, MRT or postal code"><datalist id="starts"></datalist><p id="where" role="status"></p>
+<label class="l" for="from">Where are you starting from?</label><div class="combo"><input id="from" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" placeholder="Hotel, MRT station or postal code"><ul id="opts" role="listbox" aria-label="Suggestions" hidden></ul></div><p id="where" role="status"></p>
 <div class="two"><div><label class="l" for="date">First day</label><input type="date" id="date"></div><div><label class="l" for="days">Days</label><select id="days"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
-<div><label class="l" for="t0">Start time</label><select id="t0"></select></div><div><label class="l" for="pace">Pace</label><select id="pace"><option value="relaxed">Relaxed</option><option value="balanced">Balanced</option><option value="packed">Packed</option></select></div>
+<div><label class="l" for="t0">Start time</label><select id="t0"></select></div><div><label class="l" for="home">Home by</label><select id="home"></select></div>
+<div><label class="l" for="max">Activities a day</label><select id="max"><option value="1">1 at most</option><option value="2">2 at most</option><option value="3">3 at most</option><option value="4">4 at most</option><option value="5">5 at most</option></select></div><div><label class="l" for="stay">Time at each</label><select id="stay"><option value="0.75">Quick look</option><option value="1">Normal visit</option><option value="1.3">Take it slow</option></select></div>
 <div><label class="l" for="adults">Adults</label><input type="number" id="adults" min="1" max="12" inputmode="numeric"></div><div><label class="l" for="kidsn">Children</label><input type="number" id="kidsn" min="0" max="10" inputmode="numeric"></div></div>
 <fieldset><legend>Things to do</legend><div class="chips" id="see"></div></fieldset>
 <fieldset><legend>Food to eat</legend><div class="chips" id="eat"></div></fieldset>
@@ -64,9 +67,11 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <div id="plan"><div class="top"><p id="sum"></p><button id="undo" type="button">Undo</button><button id="copy" type="button">Copy as text</button><button class="main" id="pdf" type="button">Save as PDF</button></div><div id="trip"></div></div>
 </div></main>
 <section class="more"><div class="wrap"><h2>Browse every place</h2><p>Add anything you like to a day. Places you add are kept when you make another itinerary.</p><label class="l" for="q">Search by name, area or dish</label><input id="q" type="search" placeholder="Laksa, Katong, playground">
-<div id="lib"><button value="all" aria-pressed="true">All</button><button value="eat" aria-pressed="false">Food</button><button value="nature" aria-pressed="false">Nature</button><button value="kids" aria-pressed="false">Kids-friendly</button><button value="shopping" aria-pressed="false">Shopping</button><button value="heritage" aria-pressed="false">Heritage</button><button value="tour" aria-pressed="false">Touristy</button></div><p id="count" role="status"></p><ul id="list"></ul></div></section>
+<div id="lib"><button value="all" aria-pressed="true">All</button><button value="eat" aria-pressed="false">Food</button><button value="nature" aria-pressed="false">Nature</button><button value="kids" aria-pressed="false">Kids-friendly</button><button value="shopping" aria-pressed="false">Shopping</button><button value="heritage" aria-pressed="false">Heritage</button><button value="night" aria-pressed="false">Party</button><button value="tour" aria-pressed="false">Touristy</button></div><p id="count" role="status"></p><ul id="list"></ul></div></section>
 <section class="about"><div class="wrap"><h2>How the numbers are worked out</h2><div class="cols">
 <div><h3>Travel times are estimates</h3><p>Public transport times follow the MRT map, with allowances for walking, waiting, changing lines and buses. Taxi times use typical road speeds and the metered fare, including peak, city and airport surcharges. Bookings, road tolls and ride-hailing prices can differ.</p><p>Tap either bar to see live directions in Google Maps. MRT and bus fares are the adult card fares from 26 December 2026. The map includes the stations opening that day.</p></div>
+<div><h3>Getting home late</h3><p>Last trains leave most city stations between about 11.30pm and 12.30am, depending on the line and direction. The plan checks each part of the trip against the operators’ last train times, and allows extra on Christmas Eve and New Year’s Eve. It treats buses as finished from 11.15pm, although some routes run later.</p><p>The old NightRider and Nite Owl night buses were withdrawn in 2022. From midnight to 6am, metered taxis add 50%. Check the board at the station on the night.</p></div>
+<div><h3>Time at each place</h3><p>Visit lengths are typical ones, checked against travel guides for the big sights and estimated for smaller stops. Change the time on any stop and the rest of the day moves with it. “Home by” includes the trip back to where you started, and meals don’t count as activities.</p><p>Hotels come from the Singapore Tourism Board’s list of licensed hotels. For a home stay or serviced apartment, use its postal code.</p></div>
 <div><h3>Ratings and hours can change</h3><p>Google ratings are copies taken from travel and food guides in late 2026, not a live feed. Hours and prices were gathered in December 2026. Some hours are typical for the place, since individual stalls keep their own times. Check anything you would hate to miss, especially around public holidays.</p><p>“Touristy” marks places visitors make up much of the crowd. It is our own judgement, not a rating.</p></div>
 <div><h3>Where the picks come from</h3><ul id="srcs"></ul></div></div></div></section>
 <div id="toast" role="status" hidden></div>
@@ -78,6 +83,498 @@ const ST={"Ang Mo Kio":[1.3696,103.8497],"Bayfront":[1.2821,103.8592],"Tampines"
 const LRT={"Tongkang LRT":[1.3893,103.886],"Renjong LRT":[1.3868,103.8904],"Ranggung LRT":[1.3841,103.8973],"Kangkar LRT":[1.3839,103.9022],"Bakau LRT":[1.388,103.9055],"Rumbia LRT":[1.3914,103.9061],"Keat Hong LRT":[1.3785,103.7492],"Teck Whye LRT":[1.3766,103.7538],"Phoenix LRT":[1.3786,103.7583],"Petir LRT":[1.3776,103.7668],"Pending LRT":[1.3763,103.7713],"Bangkit LRT":[1.3799,103.7726],"Fajar LRT":[1.3845,103.7707],"Segar LRT":[1.3878,103.7694],"Jelapang LRT":[1.3868,103.7647],"Farmway LRT":[1.3972,103.8893],"Layar LRT":[1.3921,103.8802],"Senja LRT":[1.3829,103.7623],"Cheng Lim LRT":[1.3963,103.8938],"Thanggam LRT":[1.3972,103.8756],"Kupang LRT":[1.3982,103.8811],"Soo Teck LRT":[1.4051,103.8972],"Damai LRT":[1.4052,103.9087],"Oasis LRT":[1.4023,103.9127],"Kadaloor LRT":[1.3996,103.9165],"Meridian LRT":[1.3969,103.9089],"Cove LRT":[1.3992,103.9061],"South View LRT":[1.3803,103.7451],"Samudera LRT":[1.4159,103.9021],"Teck Lee LRT":[1.4129,103.9066],"Sam Kee LRT":[1.4098,103.9049],"Riviera LRT":[1.3944,103.9161],"Coral Edge LRT":[1.3938,103.9127],"Fernvale LRT":[1.3922,103.8763],"Compassvale LRT":[1.3944,103.9007],"Punggol Point LRT":[1.4168,103.9068],"Nibong LRT":[1.4118,103.9003],"Sumang LRT":[1.4084,103.8985]};
 const LINES={"North-South Line":["Jurong East","Bukit Batok","Bukit Gombak","Choa Chu Kang","Yew Tee","Kranji","Marsiling","Woodlands","Admiralty","Sembawang","Canberra","Yishun","Khatib","Yio Chu Kang","Ang Mo Kio","Bishan","Braddell","Toa Payoh","Novena","Newton","Orchard","Somerset","Dhoby Ghaut","City Hall","Raffles Place","Marina Bay","Marina South Pier"],"East-West Line":["Pasir Ris","Tampines","Simei","Tanah Merah","Bedok","Kembangan","Eunos","Paya Lebar","Aljunied","Kallang","Lavender","Bugis","City Hall","Raffles Place","Tanjong Pagar","Outram Park","Tiong Bahru","Redhill","Queenstown","Commonwealth","Buona Vista","Dover","Clementi","Jurong East","Chinese Garden","Lakeside","Boon Lay","Pioneer","Joo Koon","Gul Circle","Tuas Crescent","Tuas West Road","Tuas Link"],"East-West Line (airport branch)":["Tanah Merah","Expo","Changi Airport"],"North East Line":["HarbourFront","Outram Park","Chinatown","Clarke Quay","Dhoby Ghaut","Little India","Farrer Park","Boon Keng","Potong Pasir","Woodleigh","Serangoon","Kovan","Hougang","Buangkok","Sengkang","Punggol","Punggol Coast"],"Circle Line":["Dhoby Ghaut","Bras Basah","Esplanade","Promenade","Nicoll Highway","Stadium","Mountbatten","Dakota","Paya Lebar","MacPherson","Tai Seng","Bartley","Serangoon","Lorong Chuan","Bishan","Marymount","Caldecott","Botanic Gardens","Farrer Road","Holland Village","Buona Vista","one-north","Kent Ridge","Haw Par Villa","Pasir Panjang","Labrador Park","Telok Blangah","HarbourFront","Keppel","Cantonment","Prince Edward Road","Marina Bay","Bayfront","Promenade"],"Downtown Line":["Bukit Panjang","Cashew","Hillview","Hume","Beauty World","King Albert Park","Sixth Avenue","Tan Kah Kee","Botanic Gardens","Stevens","Newton","Little India","Rochor","Bugis","Promenade","Bayfront","Downtown","Telok Ayer","Chinatown","Fort Canning","Bencoolen","Jalan Besar","Bendemeer","Geylang Bahru","Mattar","MacPherson","Ubi","Kaki Bukit","Bedok North","Bedok Reservoir","Tampines West","Tampines","Tampines East","Upper Changi","Expo","Xilin","Sungei Bedok"],"Thomson-East Coast Line":["Woodlands North","Woodlands","Woodlands South","Springleaf","Lentor","Mayflower","Bright Hill","Upper Thomson","Caldecott","Stevens","Napier","Orchard Boulevard","Orchard","Great World","Havelock","Outram Park","Maxwell","Shenton Way","Marina Bay","Gardens by the Bay","Tanjong Rhu","Katong Park","Tanjong Katong","Marine Parade","Marine Terrace","Siglap","Bayshore","Bedok South","Sungei Bedok"]};
 const SECT={"41":[1.325,103.905],"04":[1.284,103.85],"05":[1.284,103.844],"06":[1.28,103.846],"08":[1.277,103.843],"09":[1.275,103.821],"10":[1.273,103.808],"11":[1.276,103.791],"12":[1.311,103.764],"14":[1.3,103.801],"15":[1.286,103.815],"16":[1.286,103.831],"18":[1.301,103.854],"19":[1.304,103.864],"20":[1.307,103.857],"21":[1.311,103.85],"22":[1.312,103.84],"24":[1.292,103.831],"26":[1.316,103.806],"27":[1.31,103.792],"28":[1.324,103.814],"31":[1.337,103.852],"32":[1.323,103.855],"33":[1.32,103.867],"36":[1.34,103.872],"37":[1.326,103.886],"38":[1.318,103.879],"39":[1.308,103.885],"40":[1.319,103.901],"42":[1.309,103.902],"43":[1.309,103.89],"44":[1.304,103.911],"46":[1.325,103.936],"47":[1.333,103.914],"50":[1.389,103.988],"51":[1.373,103.952],"52":[1.355,103.941],"53":[1.363,103.886],"54":[1.39,103.891],"55":[1.364,103.867],"56":[1.37,103.847],"57":[1.362,103.833],"58":[1.339,103.776],"59":[1.341,103.775],"60":[1.337,103.737],"61":[1.335,103.722],"64":[1.345,103.709],"65":[1.355,103.742],"67":[1.382,103.767],"68":[1.397,103.746],"73":[1.439,103.786],"75":[1.448,103.823],"76":[1.429,103.834],"79":[1.392,103.877],"82":[1.412,103.907],"01":[1.283,103.856],"03":[1.292,103.857],"07":[1.276,103.845],"13":[1.303,103.773],"17":[1.294,103.849],"23":[1.301,103.838],"25":[1.313,103.818],"29":[1.33,103.827],"30":[1.32,103.843],"34":[1.328,103.876],"35":[1.332,103.868],"45":[1.311,103.922],"48":[1.334,103.955],"49":[1.363,103.98],"62":[1.312,103.66],"63":[1.316,103.636],"66":[1.36,103.763],"69":[1.395,103.71],"70":[1.41,103.72],"71":[1.425,103.72],"72":[1.43,103.745],"77":[1.394,103.823],"78":[1.396,103.818],"80":[1.405,103.875],"81":[1.36,103.99],"02":[1.279,103.85]};
+// Last trains. Each row is one direction: the minute (after midnight = over 1440) the last full-length train leaves each station,
+// then "short" trains that run later but stop early, as [last stop, minutes later].
+// NEL and DTL: SBS Transit timetable. NSL, EWL, CCL and TEL: SMRT times as listed by ParkinganSG on 5 December 2026.
+// Bedok South, Sungei Bedok, Xilin and Keppel to Prince Edward Road were not listed, so those use cautious estimates.
+const LAST=[
+['North-South Line','Jurong East',[1366,1369,1371,1376,1378,1383,1386,1388,1391,1394,1397,1400,1402,1408,1411,1414,1416,1419,1421,1424,1426,1428,1431,1433,1435,1438,1441],[['Ang Mo Kio',91],['Toa Payoh',41],['Marina Bay',2]]],
+['North-South Line','Marina South Pier',[1428,1430,1433,1435,1437,1439,1442,1444,1447,1449,1452,1454,1458,1460,1466,1468,1471,1474,1477,1480,1483,1486,1490,1493,1497,1500,1503],[['Kranji',15]]],
+['East-West Line','Pasir Ris',[1403,1406,1408,1413,1416,1419,1421,1423,1426,1428,1430,1433,1435,1438,1440,1442,1445,1448,1450,1452,1455,1457,1460,1465,1467,1469,1472,1475,1478,1481,1484,1486,1489],[]],
+['East-West Line','Tuas Link',[1401,1402,1403,1406,1409,1411,1414,1417,1419,1422,1426,1429,1431,1433,1436,1438,1440,1443,1445,1448,1450,1453,1455,1457,1460,1462,1465,1467,1470,1473,1475,1477,1480],[]],
+['East-West Line (airport branch)','Tanah Merah',[1430,1433,1438],[]],
+['East-West Line (airport branch)','Changi Airport',[1446,1451,1454],[]],
+['North East Line','HarbourFront',[1435,1439,1441,1442,1445,1447,1449,1451,1453,1455,1457,1460,1463,1465,1467,1470,1472],[]],
+['North East Line','Punggol Coast',[1405,1408,1410,1412,1415,1417,1420,1422,1424,1426,1428,1430,1432,1435,1436,1438,1442],[]],
+['Circle Line','Dhoby Ghaut',[1368,1370,1371,1374,1376,1378,1380,1381,1384,1386,1388,1390,1393,1395,1398,1400,1403,1407,1409,1411,1414,1415,1417,1420,1422,1424,1426,1428,1430,1433,1435,1437,1439,1441],[['Tai Seng',82],['Caldecott',74],['one-north',46],['Pasir Panjang',30]]],
+['Circle Line','HarbourFront',[1383,1386,1388,1390,1392,1395,1397,1399,1401,1403,1405,1410,1412,1415,1418,1420,1422,1424,1426,1429,1431,1433,1434,1437,1439,1441,1443,1445],[['Bartley',61],['Mountbatten',37]]],
+['Circle Line','Promenade',[1428,1431,1434,1436,1438,1440,1443],[]],
+['Downtown Line','Bukit Panjang',[1415,1417,1418,1420,1422,1424,1426,1428,1430,1433,1435,1438,1439,1441,1443,1445,1447,1448,1450,1452,1453,1455,1457,1459,1462,1464,1465,1467,1469,1471,1474,1476,1478,1481,1484,1486,1488],[]],
+['Downtown Line','Sungei Bedok',[1415,1417,1420,1421,1425,1427,1429,1431,1434,1436,1438,1440,1442,1444,1446,1448,1450,1451,1454,1455,1456,1458,1460,1462,1464,1466,1468,1470,1472,1474,1476,1478,1480,1483,1485,1486,1488],[]],
+['Thomson-East Coast Line','Woodlands North',[1410,1413,1415,1419,1422,1425,1427,1429,1432,1436,1439,1441,1443,1445,1447,1449,1450,1452,1454,1457,1461,1463,1465,1467,1469,1471,1473,1475,1477],[['Caldecott',36],['Orchard',30],['Outram Park',18],['Gardens by the Bay',12],['Marine Terrace',5]]],
+['Thomson-East Coast Line','Sungei Bedok',[1418,1420,1422,1424,1426,1428,1430,1432,1435,1439,1442,1443,1445,1447,1449,1450,1453,1454,1456,1459,1463,1466,1468,1470,1472,1475,1480,1482,1484],[['Gardens by the Bay',24],['Orchard',18],['Caldecott',12],['Springleaf',6]]]
+];
+// Licensed hotels: Singapore Tourism Board list on data.gov.sg, as [name, lat, lng, postal code], largest first
+const HOTELS=[
+["Marina Bay Sands Singapore",1.2823,103.8583,"018956"],
+["Hotel Boss",1.3057,103.8603,"199020"],
+["Swissotel The Stamford, Singapore",1.2933,103.8534,"178882"],
+["Hilton Singapore Orchard",1.3021,103.8362,"238867"],
+["Mercure Icon Singapore City Centre",1.2829,103.8464,"069472"],
+["Carlton Hotel",1.2959,103.8525,"189558"],
+["V Hotel Lavender",1.3078,103.8625,"208767"],
+["Shangri-La Singapore",1.3112,103.8268,"258350"],
+["The Pan Pacific Hotel Singapore",1.2911,103.8578,"039595"],
+["Aloft Singapore Novena",1.3271,103.8464,"329983"],
+["Fairmont, Singapore",1.2941,103.8533,"189560"],
+["Grand Hyatt Singapore",1.3064,103.8333,"228211"],
+["Furama Riverfront Singapore",1.2876,103.8361,"169633"],
+["Orchard Hotel Singapore",1.3077,103.8282,"238879"],
+["JW Marriott Hotel Singapore South Beach",1.2947,103.8555,"189763"],
+["YOTEL Singapore Orchard Road",1.3063,103.8313,"238904"],
+["The Ritz-Carlton, Millenia Singapore",1.2907,103.86,"039799"],
+["Village Hotel Sentosa",1.2523,103.8199,"099951"],
+["Wyndham Singapore Hotel",1.2918,103.8502,"179804"],
+["PARKROYAL COLLECTION Marina Bay, Singapore",1.2915,103.857,"039594"],
+["Grand Mercure Roxy Hotel",1.3043,103.9041,"428769"],
+["Crowne Plaza Changi Airport",1.3587,103.9879,"819664"],
+["Grand Copthorne Waterfront Hotel Singapore",1.2903,103.8351,"169663"],
+["JEN Singapore Tanglin by Shangri-La",1.3043,103.8239,"249716"],
+["Genting Hotel Jurong",1.3316,103.7393,"608516"],
+["Novotel Singapore on Kitchener",1.3105,103.8557,"208533"],
+["Ibis Singapore on Bencoolen",1.301,103.8524,"189657"],
+["Hotel Mi Rochor",1.3039,103.8515,"188216"],
+["Mercure Singapore on Stevens",1.3139,103.8284,"257878"],
+["Conrad Singapore Marina Bay",1.2935,103.8588,"038982"],
+["Holiday Inn Singapore Atrium",1.2891,103.8341,"169075"],
+["Mandarin Oriental, Singapore",1.2907,103.8583,"039797"],
+["Royal Plaza on Scotts",1.3071,103.8314,"228220"],
+["JEN Singapore Orchardgateway by Shangri-La",1.3005,103.8392,"238858"],
+["Hotel Chancellor @ Orchard",1.3015,103.8419,"229635"],
+["Four Points by Sheraton Singapore, Riverview",1.2894,103.8366,"169629"],
+["Paradox Singapore Merchant Court At Clarke Quay",1.2882,103.8457,"058281"],
+["Hotel Michael",1.2563,103.8199,"098269"],
+["Shangri-La Rasa Sentosa, Singapore",1.2578,103.8098,"098970"],
+["Holiday Inn Express Singapore Katong",1.3049,103.9046,"423371"],
+["Conrad Singapore Orchard",1.3047,103.8249,"249715"],
+["Furama City Centre Singapore",1.2865,103.8446,"059804"],
+["Holiday Inn Express Singapore Clarke Quay",1.2892,103.842,"059573"],
+["Momentus Hotel Alexandra",1.2876,103.8054,"159972"],
+["Oasia Hotel Novena, Singapore",1.32,103.8448,"307470"],
+["voco Orchard Singapore",1.3059,103.8293,"238883"],
+["Sheraton Towers Singapore Hotel",1.312,103.8365,"228230"],
+["Concorde Hotel Singapore",1.3006,103.8422,"238840"],
+["M Hotel Singapore",1.2737,103.8451,"079908"],
+["York Hotel",1.3069,103.8352,"228516"],
+["InterContinental Singapore",1.2985,103.8549,"188966"],
+["Singapore Marriott Tang Plaza Hotel",1.305,103.8329,"238865"],
+["The Fullerton Hotel",1.2862,103.853,"049178"],
+["Mercure Singapore Bugis",1.2996,103.8531,"188973"],
+["Village Hotel Bugis",1.3019,103.8577,"188061"],
+["Hotel Ora",1.256,103.819,"098271"],
+["Orchard Rendezvous Hotel, Singapore",1.3066,103.8277,"247905"],
+["D'resort @ Downtown East",1.3771,103.9536,"519599"],
+["Carlton City Hotel Singapore",1.276,103.8437,"078862"],
+["Amara Singapore",1.2749,103.8435,"088539"],
+["Village Hotel Changi",1.3904,103.9861,"508502"],
+["PARKROYAL Collection Pickering, Singapore",1.2856,103.8463,"058289"],
+["Value Hotel - Thomson",1.327,103.8427,"329901"],
+["Hotel Royal",1.3168,103.8419,"307964"],
+["Studio M Hotel",1.2908,103.8391,"238910"],
+["Park Avenue Rochester",1.3054,103.7883,"138637"],
+["Pullman Singapore Hill Street",1.2937,103.8506,"179949"],
+["Andaz Singapore",1.2992,103.8579,"189354"],
+["PARKROYAL on Beach Road, Singapore",1.2995,103.8601,"199591"],
+["Grand Park City Hall",1.2926,103.8501,"179809"],
+["Pan Pacific Orchard",1.3074,103.8299,"229540"],
+["Hotel Mi Bencoolen",1.299,103.85,"189623"],
+["Hotel Miramar Singapore",1.2882,103.8374,"169631"],
+["Mandai Rainforest Resort By Banyan Tree",1.4073,103.79,"729979"],
+["The Robertson House by The Crest Collection",1.2915,103.8423,"237983"],
+["Travelodge Harbourfront Singapore",1.2663,103.8238,"098828"],
+["lyf Funan Singapore",1.2916,103.8495,"179370"],
+["Hilton Garden Inn Singapore Serangoon",1.3083,103.8519,"219924"],
+["Pullman Singapore Orchard",1.3031,103.8362,"238857"],
+["Holiday Inn Singapore Orchard City Centre",1.3023,103.8411,"229616"],
+["The Clan Hotel",1.2827,103.8483,"048417"],
+["Citadines Rochor Singapore",1.3051,103.8514,"218227"],
+["Oasia Hotel Downtown, Singapore",1.2759,103.8442,"079333"],
+["Copthorne King Hotel Singapore",1.2883,103.8366,"169632"],
+["Dorsett Changi City Singapore",1.3343,103.9636,"486037"],
+["lyf Bugis Singapore",1.3009,103.8515,"188980"],
+["The Westin Singapore",1.2783,103.8508,"018961"],
+["Capri By Fraser China Square, Singapore",1.284,103.8471,"058743"],
+["Mondrian Singapore Duxton",1.2787,103.8421,"089970"],
+["Holiday Inn Singapore Little India",1.312,103.8547,"217564"],
+["Hotel Traveltine",1.3024,103.8642,"199598"],
+["St. Regis Hotel Singapore",1.3057,103.8261,"247911"],
+["Rendezvous Hotel Singapore",1.2986,103.8493,"189559"],
+["ibis Styles Singapore on Macpherson",1.3318,103.8793,"368125"],
+["M Social Singapore",1.2909,103.8372,"238259"],
+["Dorsett Singapore",1.2796,103.84,"088765"],
+["Link Hotel",1.2849,103.8343,"168733"],
+["Orchid Hotel",1.2769,103.8438,"078867"],
+["V Hotel Bencoolen",1.2989,103.8508,"189627"],
+["Mercure Singapore Tyrwhitt",1.3123,103.8606,"207569"],
+["Dao by Dorsett AMTD Singapore",1.277,103.8484,"068809"],
+["Hotel Grand Central",1.3013,103.8418,"229617"],
+["Four Seasons Hotel",1.3052,103.8287,"248646"],
+["Vibe Hotel Singapore Orchard",1.308,103.8357,"228518"],
+["Novotel Singapore On Stevens",1.3139,103.8284,"257878"],
+["One Farrer Hotel",1.3128,103.8538,"217562"],
+["Park Avenue Changi",1.3358,103.963,"486015"],
+["Citadines Science Park Singapore",1.2917,103.7874,"119316"],
+["Courtyard By Marriott Singapore Novena",1.3206,103.8432,"329568"],
+["Ibis Singapore Novena",1.3261,103.8455,"329543"],
+["Hotel Grand Pacific",1.2976,103.8522,"188018"],
+["W Singapore Sentosa Cove Hotel",1.2462,103.8424,"098374"],
+["Hotel Royal Queens",1.2975,103.8521,"188553"],
+["Goodwood Park Hotel",1.3082,103.8341,"228221"],
+["Holiday Inn Express & Suites Singapore Novena",1.32,103.8525,"329926"],
+["Village Hotel Katong",1.3038,103.9029,"449536"],
+["InterContinental Singapore Robertson Quay",1.2898,103.8386,"238909"],
+["Sofitel Singapore City Centre",1.2769,103.8451,"078885"],
+["Holiday Inn Express Singapore Orchard Road",1.3032,103.8367,"229921"],
+["Ascott Orchard Singapore",1.304,103.8372,"229724"],
+["Sofitel Singapore Sentosa Resort & Spa",1.2458,103.8275,"099891"],
+["Village Hotel Albert Court",1.3039,103.8507,"189971"],
+["Value Hotel - Balestier",1.3212,103.8533,"329684"],
+["Hotel 81 - Star",1.3116,103.8809,"398828"],
+["The Singapore Edition",1.3052,103.8276,"249731"],
+["Park Regis By Prince Singapore",1.2881,103.8444,"058268"],
+["Dusit Thani Laguna Singapore",1.324,103.9627,"488047"],
+["Hotel 81 - Dickson",1.3049,103.8543,"209530"],
+["Siloso Beach Resort",1.255,103.8145,"099538"],
+["Hotel Faber Park Singapore - Handwritten Collection",1.2702,103.8132,"099593"],
+["Capella Hotel, Singapore",1.2495,103.8244,"098297"],
+["The Outpost Hotel Sentosa",1.2523,103.8199,"099951"],
+["Hotel 81 - Palace",1.3118,103.8801,"398867"],
+["Oasia Resort Sentosa",1.2533,103.8196,"098679"],
+["Cherryloft Resorts",1.3792,103.9583,"509404"],
+["Equarius Hotel",1.2577,103.8169,"098133"],
+["The Laurus, A Luxury Collection Resort",1.257,103.8193,"098139"],
+["Hotel 81 - Orchid",1.3112,103.8773,"399090"],
+["Pan Pacific Serviced Suites Beach Road",1.2994,103.8602,"199592"],
+["YWCA Fort Canning",1.2975,103.845,"179494"],
+["Citadines Connect City Centre",1.2978,103.8441,"239923"],
+["ibis Styles Singapore Albert",1.3036,103.8512,"189970"],
+["ibis budget Singapore Ruby",1.3122,103.8811,"398730"],
+["GoStay Hotel",1.3114,103.8781,"398993"],
+["AQUEEN Hotel - Paya Lebar",1.3221,103.8916,"409180"],
+["The Capitol Kempinski Hotel Singapore",1.2942,103.8507,"178906"],
+["COMO Metropolitan Singapore",1.3043,103.8368,"229922"],
+["RELC International Hotel",1.3128,103.826,"258352"],
+["Robertson Quay Hotel",1.2912,103.842,"239032"],
+["Ascott Singapore Raffles Place",1.2821,103.8515,"049247"],
+["The Standard, Singapore",1.3101,103.8264,"258353"],
+["Artyzen Singapore",1.3059,103.827,"249719"],
+["Changi Cove",1.3886,103.9757,"509866"],
+["Amara Sanctuary Resort, Sentosa",1.2521,103.822,"099394"],
+["Hotel Re! @ Pearl's Hill",1.2854,103.8384,"169879"],
+["Maxwell Reserve Singapore, Autograph Collection",1.2792,103.8444,"078857"],
+["Citadines Connect Rochester Singapore",1.3047,103.7879,"139212"],
+["Hotel 1900",1.2842,103.8443,"059526"],
+["Oxford Hotel",1.298,103.8518,"188549"],
+["QT Singapore",1.2799,103.8497,"068876"],
+["Hotel 81 - Princess",1.311,103.8786,"399001"],
+["30 Bencoolen",1.2985,103.8504,"189621"],
+["Hotel Indigo Singapore Katong",1.3051,103.9043,"428788"],
+["AQUEEN Prestige Hotel - Lavender",1.3121,103.861,"207577"],
+["Strand Hotel",1.2987,103.8497,"189619"],
+["YotelAir Singapore Changi Airport",1.3603,103.9891,"819666"],
+["ibis budget Singapore Pearl",1.3116,103.8793,"398961"],
+["ibis budget Singapore Emerald",1.311,103.8763,"399174"],
+["ibis budget Singapore Crystal",1.3106,103.8806,"398824"],
+["Crockfords Tower",1.2559,103.8193,"098270"],
+["Hotel 81 - Elegance",1.3124,103.8603,"209276"],
+["Holiday Inn Express Singapore Serangoon",1.3101,103.8586,"209019"],
+["Hotel 81 - Tristar",1.3157,103.8974,"424780"],
+["Raffles Hotel Singapore",1.2951,103.8541,"189673"],
+["Hotel 81 - Hollywood",1.3101,103.8774,"399121"],
+["YMCA@One Orchard",1.2976,103.8481,"238824"],
+["Arton Hotel",1.312,103.8609,"207576"],
+["The Quincy Hotel",1.3078,103.8357,"228517"],
+["AQUEEN Hotel - Lavender",1.3123,103.8612,"338739"],
+["Owen House by Habyt",1.3117,103.855,"218842"],
+["The Seacare Hotel",1.2877,103.8398,"169875"],
+["ibis budget Singapore Clarke Quay",1.2879,103.8471,"059663"],
+["Harbour Ville Hotel",1.2726,103.8277,"099448"],
+["Hotel 81 - Gold",1.312,103.8811,"398738"],
+["Metropolitan YMCA Singapore",1.3165,103.8264,"257854"],
+["The Fullerton Bay Hotel",1.284,103.8535,"049326"],
+["Min Wah Hotel",1.3122,103.8825,"398676"],
+["J8 Hotel",1.3077,103.8585,"207606"],
+["The Snooze Hotel @ Bugis",1.2979,103.8571,"189704"],
+["Hotel 81 - Chinatown",1.2846,103.8441,"059418"],
+["ibis budget Singapore Selegie",1.3038,103.8499,"188329"],
+["ST Signature Tanjong Pagar",1.2787,103.8443,"078972"],
+["The Serangoon House, Singapore, a Tribute Portfolio Hotel",1.3114,103.8548,"218224"],
+["ibis budget Singapore Joo Chiat",1.3115,103.9012,"427485"],
+["AQUEEN Prestige Hotel - Jalan Besar",1.3098,103.8587,"207533"],
+["Hotel 81 - Kovan",1.3542,103.8789,"534636"],
+["Victoria Hotel",1.2971,103.8524,"188016"],
+["Hotel 81 - Bugis",1.2969,103.8556,"188995"],
+["Hotel 81 - Geylang",1.3118,103.8796,"398863"],
+["Park View Hotel",1.2972,103.8565,"189692"],
+["Hotel 81 - Rochor",1.3038,103.854,"208785"],
+["Bright Star Hotel",1.3135,103.8789,"388575"],
+["Hotel Fort Canning",1.2958,103.8454,"178881"],
+["Hotel Supreme",1.3013,103.8424,"228750"],
+["Summer View Hotel",1.3017,103.8522,"189642"],
+["Hotel 81 - Lavender",1.3108,103.8624,"338716"],
+["Hotel Bencoolen",1.2992,103.8501,"189626"],
+["Venue Hotel The Lily",1.3115,103.9006,"427495"],
+["ibis budget Singapore Bugis",1.2969,103.8556,"188942"],
+["A Hotel Joo Chiat",1.3147,103.8984,"427726"],
+["Hotel 81 - Selegie",1.3033,103.8499,"188318"],
+["Ji Hotel Orchard Singapore",1.2977,103.8445,"238485"],
+["Venue Hotel",1.3096,103.9024,"427556"],
+["A Hotel Bugis",1.2968,103.8557,"188933"],
+["Hotel 81 - Changi",1.3187,103.9117,"419871"],
+["Hotel Calmo Chinatown",1.2826,103.8442,"058476"],
+["K Hotel 1515",1.3132,103.878,"388607"],
+["Santa Grand Hotel East Coast",1.3067,103.9058,"428877"],
+["Hotel 81 - Fuji",1.3222,103.8526,"329720"],
+["Hotel 81 - Lucky",1.3119,103.8815,"398741"],
+["A Hotel Dickson",1.3051,103.854,"209507"],
+["Arena Esports Hotel @ Bugis",1.301,103.8552,"188441"],
+["New Cape Inn",1.2856,103.8341,"168891"],
+["Amrise Hotel Kitchener",1.3093,103.8581,"208906"],
+["Hotel 81 - Sakura",1.3123,103.9005,"427452"],
+["Hotel Classic",1.3156,103.8977,"427353"],
+["Orchid Country Club",1.411,103.844,"769162"],
+["Hotel 81 - Osaka",1.2834,103.835,"169753"],
+["Rest Bugis Hotel",1.3041,103.8594,"199207"],
+["ibis budget Singapore Imperial",1.3096,103.8624,"208187"],
+["Naumi",1.2959,103.8552,"188396"],
+["Tai Hoe Hotel",1.3103,103.8566,"208538"],
+["five/6 Hotel Splendour",1.3109,103.8767,"399167"],
+["Kam Leng Hotel",1.3132,103.8597,"209001"],
+["Hotel Yan",1.3098,103.8551,"207681"],
+["ST Signature Jalan Besar",1.3054,103.8548,"207372"],
+["Aqueen Heritage Hotel - Joo Chiat",1.315,103.8986,"427373"],
+["Dash Living Rochor",1.3074,103.8519,"219962"],
+["Fragrance Hotel - Rose",1.3221,103.8526,"329715"],
+["Hotel 165",1.3105,103.8563,"208532"],
+["New Orchid Hotel",1.3243,103.851,"329777"],
+["The Quay Hotel Little India",1.3092,103.8532,"218067"],
+["The Snooze Hotel @ Marine Parade",1.3087,103.912,"428996"],
+["Weave Suites Midtown",1.302,103.8617,"198965"],
+["Hotel 81 - Heritage",1.3027,103.8613,"198985"],
+["Value Hotel - Nice",1.3233,103.8525,"329738"],
+["Darlene Hotel (Geylang)",1.3109,103.877,"399096"],
+["Hotel NuVe Urbane",1.3073,103.8588,"208582"],
+["Raffles Sentosa Singapore",1.2468,103.8264,"099947"],
+["The Sultan",1.3032,103.861,"199002"],
+["KeSa House",1.2806,103.8415,"089158"],
+["Republic of Singapore Yacht Club",1.2927,103.7625,"126887"],
+["ibis budget Singapore Sapphire",1.3118,103.8778,"399037"],
+["Amrise Hotel",1.3139,103.8779,"387436"],
+["ibis budget Singapore West Coast",1.2922,103.7689,"118759"],
+["Haising Hotel",1.3046,103.8546,"208801"],
+["Oh My Suites",1.31,103.8765,"399199"],
+["Asphodel Inn",1.315,103.8573,"218702"],
+["Butternuttree Hotel",1.2806,103.8418,"088392"],
+["A Hotel Desker",1.3091,103.8553,"209645"],
+["Coliwoo Hotel Pasir Panjang",1.2921,103.7702,"118741"],
+["Hotel JJH Aliwal",1.3034,103.8603,"199948"],
+["Lai Ming Hotel Cosmoland",1.3129,103.8829,"389395"],
+["Hotel 81 - Balestier",1.3214,103.8531,"329688"],
+["Hotel 81 - Cherry",1.312,103.8784,"399014"],
+["Hotel Bencoolen @ Hong Kong Street",1.2871,103.8477,"059685"],
+["New Cathay Hotel (Geylang)",1.3132,103.8817,"389403"],
+["Arianna Hotel",1.309,103.8559,"207662"],
+["South East Asia Hotel",1.3011,103.8531,"187965"],
+["Beverly Hotels Elements",1.3095,103.8619,"209069"],
+["VIP Hotel",1.3156,103.8346,"259895"],
+["BudgetOne Hotel",1.3122,103.8804,"398793"],
+["Duxton Reserve Singapore, Autograph Collection",1.2789,103.8432,"089540"],
+["Hotel 81 - Violet",1.3111,103.8622,"338722"],
+["Hotel Compass",1.311,103.8819,"398693"],
+["Fragrance Hotel - Balestier",1.322,103.8527,"329710"],
+["Fragrance Hotel - Classic",1.3259,103.8496,"329808"],
+["Kim Tian Hotel (Han)",1.3102,103.8762,"399281"],
+["Nostalgia Hotel",1.2851,103.8336,"168727"],
+["Penta Hotel",1.3112,103.8536,"219894"],
+["Fragrance Hotel - Ocean View",1.2924,103.7685,"118773"],
+["Kim Tian Hotel",1.3121,103.8825,"398678"],
+["Philip Hotel @ Balestier",1.3252,103.8499,"329795"],
+["Arena Esports Hotel @ Orchard",1.3021,103.8403,"229456"],
+["Hi Hotel Dot",1.3133,103.8759,"387416"],
+["Hotel Mono",1.2838,103.8445,"059498"],
+["Claude Hotel",1.2804,103.842,"088387"],
+["K Hotel 14",1.3112,103.8775,"399047"],
+["21 Carpenter",1.2886,103.8474,"059984"],
+["Four Chain View Hotel",1.315,103.8909,"389659"],
+["Hotel Clover The Arts",1.2875,103.8481,"058689"],
+["ibis budget Singapore Gold",1.3143,103.8778,"387446"],
+["Fragrance Hotel - Kovan",1.3541,103.8787,"534629"],
+["Golden Star Hotel",1.3108,103.8773,"399095"],
+["Harbour Ville Hotel Hamilton",1.3116,103.8615,"209210"],
+["Hotel Nuve",1.3028,103.8583,"199143"],
+["Kim Tian (Star) Hotel",1.3114,103.8762,"399166"],
+["Royal India Hotel",1.3092,103.8557,"207667"],
+["Bliss Hotel Singapore",1.2845,103.8443,"058353"],
+["Classique Hotel",1.3094,103.8582,"208913"],
+["Diamond Hotel",1.3119,103.8808,"398806"],
+["Hoover Hotel",1.3217,103.8531,"329706"],
+["Hotel 81 - Joy",1.3128,103.8768,"388703"],
+["Hotel Pods",1.3112,103.8819,"398691"],
+["JH Hotel",1.3116,103.8775,"399041"],
+["The Inn at Temple Street",1.2832,103.8439,"058581"],
+["The Quay Hotel West Coast",1.2923,103.7686,"118769"],
+["D'Hotel",1.2843,103.835,"169040"],
+["LEX Hotel (lorong 8)",1.3118,103.8772,"399073"],
+["The Quay Hotel",1.2871,103.8483,"058688"],
+["The Vagabond Club",1.3069,103.8584,"207630"],
+["AQ @ Mountbatten",1.3008,103.8915,"437761"],
+["Dash Living on Mackenzie",1.3044,103.8498,"228677"],
+["Heritage Collection on Boat Quay Quayside Wing",1.2882,103.8492,"049864"],
+["Meriton Hotel",1.3047,103.8547,"208804"],
+["Rest Chinatown Hotel",1.2829,103.8439,"058479"],
+["The Barracks Hotel Sentosa",1.2529,103.8206,"099567"],
+["Habyt Novena",1.3263,103.8478,"329842"],
+["Hotel 81 - Cosy",1.2797,103.8419,"089263"],
+["Jayleen 1918 Hotel",1.2878,103.8479,"059921"],
+["ST Signature Bugis Beach",1.2973,103.8566,"189694"],
+["ST Signature Bugis Middle",1.2967,103.8559,"188931"],
+["ST Signature Chinatown",1.2818,103.8453,"058822"],
+["Taipei Hotel (2000)",1.3099,103.8771,"399120"],
+["ibis budget Singapore Ametrine",1.3115,103.8775,"399043"],
+["Amoy Hotel",1.283,103.8486,"048464"],
+["The Warehouse Hotel",1.2892,103.8375,"169628"],
+["Arcadia Hotel",1.3114,103.8613,"209201"],
+["JXIN Hotel",1.3116,103.8778,"399042"],
+["Jade Hotel",1.3117,103.8828,"399535"],
+["Amrise Hotel 12",1.3102,103.8788,"399007"],
+["Equarius Villas",1.2592,103.8165,"098135"],
+["Fragrance Hotel - Lavender",1.3098,103.8631,"338710"],
+["Fragrance Hotel - Oasis",1.3259,103.8486,"329816"],
+["Hotel Clover 769 North Bridge Road",1.3037,103.8596,"198737"],
+["La Mode (Sophia)",1.3113,103.8778,"399050"],
+["Kranji Sanctuary Resort",1.4193,103.7184,"718813"],
+["Lloyd's Inn",1.2973,103.8404,"239091"],
+["Macpherson Hotel",1.3062,103.8537,"207398"],
+["A Hotel Chinatown",1.2808,103.8418,"089154"],
+["Fragrance Hotel - Viva",1.2699,103.814,"098721"],
+["Habyt Clarke Quay",1.2871,103.8471,"059293"],
+["Hotel Calmo Bugis",1.2975,103.8567,"189699"],
+["Kip Inn",1.3112,103.881,"397662"],
+["D'Nova Hotel",1.2965,103.8554,"188593"],
+["Hotel 81 - Spring",1.3137,103.8783,"388619"],
+["Nest Hotel",1.3109,103.8618,"209854"],
+["Perak Hotel",1.3048,103.8532,"208133"],
+["ibis budget Singapore Mount Faber",1.2697,103.8139,"098838"],
+["Ark Hostel",1.3108,103.873,"389200"],
+["Check-Inn @Little India",1.3076,103.8507,"219184"],
+["Heritage Collection On Victoria",1.3046,103.8601,"199016"],
+["The Assembly Place, A Co-Living Hostel @ Perak",1.3055,103.8541,"208136"],
+["Hotel Fuji",1.3117,103.8827,"399541"],
+["The Noble Hotel",1.3138,103.8598,"209012"],
+["The Southbridge Hotel",1.2834,103.8457,"058759"],
+["Sandpiper Hotel",1.3048,103.8536,"209391"],
+["The Great Madras By Hotel Calmo",1.3049,103.853,"208422"],
+["Wanderlust",1.3051,103.8546,"209494"],
+["Atlantis @ 531",1.3151,103.8578,"218163"],
+["K Hotel 12",1.3113,103.8775,"399045"],
+["Habyt Kallang",1.3112,103.8737,"389218"],
+["Hotel Clover 7 Hongkong Street",1.2875,103.8477,"059650"],
+["K Hotel 8",1.3107,103.8774,"399099"],
+["Heritage Collection on Chinatown",1.2828,103.8457,"058776"],
+["ONE15 Marina Club",1.2466,103.8383,"098497"],
+["SOCIAL on Outram",1.2851,103.8347,"169057"],
+["D'Nova Hotel Kallang",1.3119,103.8777,"399035"],
+["Hotel JJH",1.3032,103.859,"198715"],
+["ISA Hotel",1.3008,103.9011,"439878"],
+["Philip Hotel",1.3089,103.8557,"209598"],
+["Coliwoo Hotel Kampong Glam",1.3008,103.8597,"199745"],
+["Cube Family Boutique Capsule Hotel @ Chinatown",1.283,103.8432,"058967"],
+["Hotel NuVe Elements",1.2872,103.8475,"059680"],
+["K2 Guesthouse",1.2806,103.7864,"118146"],
+["The Assembly Place, A Co-Living Hotel @ Veerasamy",1.3078,103.8531,"207309"],
+["The Hive@bugis",1.3026,103.8584,"199137"],
+["ABC Hostel",1.3037,103.8593,"199201"],
+["Checkers Hostel @ Beach Road",1.301,103.8604,"199550"],
+["G4 Station Backpackers Hostel",1.3043,103.8499,"228675"],
+["KINN Habitat",1.2875,103.8479,"059648"],
+["KINN Studios",1.281,103.8416,"089165"],
+["Hotel Conforto",1.2883,103.8479,"059905"],
+["The Assembly Place, A Co-Living Hotel @ Mayo",1.3039,103.8541,"208786"],
+["International Service Apartments Hotel",1.3009,103.9012,"439885"],
+["Ann Siang House",1.2807,103.8457,"069708"],
+["Colugo Camp, Mandai Wildlife East",1.4052,103.7883,"729826"],
+["Dream Chaser",1.3017,103.8609,"198486"],
+["Jayleen Clarke Quay Hotel",1.2887,103.8475,"059390"],
+["Labrador Villa",1.2689,103.8009,"119193"],
+["The Bus Collective",1.3894,103.9891,"508883"],
+["Cameron Hotel",1.3367,103.955,"486917"],
+["DUKE Hostel",1.3113,103.874,"389226"],
+["Heritage Collection on Clarke Quay",1.2881,103.8485,"058670"],
+["Hotel NuVe Heritage",1.2965,103.8553,"188592"],
+["Lodge 41",1.3115,103.8802,"398877"],
+["RM Hotel",1.3416,103.6351,"638404"],
+["Rucksack Inn Tyrwhitt",1.3119,103.8602,"207566"],
+["Aranda Country Club",1.3761,103.9535,"519497"],
+["BEAT. Arts Hostel @ Chinatown",1.283,103.8459,"058764"],
+["Heritage Collection on Seah",1.2959,103.8551,"188395"],
+["The Amazing Inn",1.3122,103.8792,"398913"],
+["Yew Lian Hotel",1.314,103.8855,"389504"],
+["Wink @ Upper Cross Street",1.2841,103.8449,"058341"],
+["AL Asia Hotel",1.3132,103.8847,"389447"],
+["Cube Social Boutique Capsule Hotel",1.288,103.8492,"049859"],
+["Heritage Collection on Pagoda",1.2834,103.8439,"059222"],
+["Seng Wah Hotel",1.3123,103.8824,"398673"],
+["The Daulat By Hotel Calmo",1.3048,103.8529,"208413"],
+["Backpacker Cozy Corner Guesthouse",1.2984,103.8558,"188736"],
+["Hi Hotel",1.3042,103.8597,"199323"],
+["K2 Guesthouse Central",1.3067,103.8564,"208852"],
+["Lai Ming Hotel",1.313,103.8831,"389396"],
+["Snooze Inn @ Dunlop Street",1.3047,103.854,"209356"],
+["The Pod",1.3011,103.8605,"199552"],
+["Asia Star Hotel",1.3085,103.8547,"207995"],
+["BEAT. Sports Hostel",1.3106,103.8589,"208953"],
+["Q Loft Hotels@Bedok",1.3316,103.947,"469546"],
+["Rucksack Inn @ Temple St",1.2834,103.8436,"058597"],
+["The Hive Singapore Hostel",1.3157,103.8588,"218223"],
+["Circular House",1.288,103.849,"049362"],
+["Green Kiwi Backpacker Hostel",1.3144,103.8603,"338800"],
+["Beary Best! Hostel",1.2838,103.8454,"058332"],
+["Campbell Inn",1.305,103.8526,"209922"],
+["City Backpackers",1.2878,103.8473,"059661"],
+["Futura Boutique Hostel",1.285,103.8347,"169056"],
+["Heritage Collection on Arab",1.3014,103.8592,"199775"],
+["Urban Hostel",1.3161,103.8837,"388189"],
+["Wink @ Perak Road",1.3045,103.853,"208127"],
+["Hup Hoe Hotel",1.314,103.8876,"389525"],
+["Wink @ McCallum Street",1.2797,103.8476,"069044"],
+["Wink @ Mosque Street",1.2839,103.8441,"059488"],
+["Greendili Backpackers Hostel",1.3159,103.8576,"218673"],
+["Into the Woods",1.2291,103.8527,"099551"],
+["Moni Gallery Hostel",1.3154,103.859,"338795"],
+["Singapore OSS Backpackers Hostel",1.3114,103.8607,"209180"],
+["7 Wonders Hostel @ Upper Dickson",1.3064,103.8524,"207472"],
+["CapsulePod@Aljunied",1.3159,103.884,"388194"],
+["Gusti Bed & Breakfast Singapore",1.2847,103.8349,"169046"],
+["Spacepod@Lavender",1.3103,103.8617,"208559"],
+["Beary Best! Hostel Lavender",1.3151,103.8592,"338785"],
+["CUBE @ smith street",1.2832,103.843,"058971"],
+["Cube @ Kampong Glam",1.3016,103.8594,"199471"],
+["Gap Year Hostel",1.3156,103.8594,"338821"],
+["Hollandse Club",1.33,103.8164,"299814"],
+["K Space Inn 569",1.3156,103.8581,"218184"],
+["KINN Capsule",1.2875,103.8486,"058673"],
+["Traveller@sg",1.3103,103.8617,"208559"],
+["Zero Hostel",1.2778,103.8308,"160146"],
+["Betel Box Backpackers Hostel",1.3122,103.9002,"427471"],
+["Bluewaters Pods 38 Hong Kong St",1.2873,103.8473,"059677"],
+["K Space Inn Owen",1.3133,103.8532,"218903"],
+["Meadows Hostel",1.3114,103.8607,"209178"],
+["The Room @ Bugis",1.298,103.8569,"188091"],
+["7 Wonders Hostel",1.3102,103.8582,"208930"],
+["Coller Chinatown",1.282,103.8454,"058812"],
+["Coziee Lodge",1.3108,103.8729,"389198"],
+["Dream Lodge @ Farrer Park",1.3102,103.8583,"208934"],
+["Galaxy Pods Chinatown",1.2835,103.8456,"059505"],
+["Jyu Capsule Hotel",1.2828,103.8436,"058956"],
+["MKS Backpackers' Hostel",1.3068,103.8535,"209757"],
+["Tiny Away Escape @ Lazarus Island",1.2283,103.8519,"099556"],
+["Vintage Inn@Clarke Quay",1.2874,103.8471,"059672"],
+["7 Wonders Hostel @ Boat Quay",1.2869,103.8483,"058695"],
+["Beary Best! Hostel Kampong Glam",1.3012,103.8594,"199761"],
+["Blanc Inn",1.3118,103.8602,"207564"],
+["Garden Pod @ Gardens By The Bay",1.2813,103.8611,"018953"],
+["River City Inn",1.2874,103.8471,"059672"]
+];
 // ---- Data. Edit this block to add or change places. ----
 // SRC: where each recommendation, rating or opening time came from.
 const SRC={
@@ -113,18 +610,26 @@ const SRC={
  bp:['Busy Parents: Sungei Buloh','https://busyparents.sg/guides/sungei-buloh-with-kids-migratory-birds-high-tide-closures'],
  mc:['Singapore Spirit: TreeTop Walk','https://www.singapore-spirit.com/guides/macritchie-treetop-walk/'],
  ub:['Singapore Savvy: Pulau Ubin','https://singaporesavvy.com/pulau-ubin-guide/'],
+ nc:['Honeycombers: nightclubs','https://thehoneycombers.com/singapore/best-nightclubs-singapore/'],
+ bj:['Blu Jaz','https://blujaz.net/bali_lane/'],
+ jp:['Amara: Jigger & Pony','https://singapore.amarahotels.com/restaurants-bars/jigger-pony'],
+ bc:['Time Out: Bae’s','https://www.timeout.com/singapore/bars-and-pubs/baes-cocktail-club'],
+ hc:['Loopliner: clubs in 2026','https://loopliner.com/news/the-best-house-and-techno-clubs-in-singapore-2026-edition'],
+ uf:['RTS.FM: 2026 field guide','https://rts.fm/blog/singapore-underground-electronic-music-scene-guide-2026'],
+ cc:['The Money Bees: club cover charges','https://themoneybees.co/blog/best-clubs-in-singapore-cover-charge'],
+ nl:['Breeze Singapore: nightlife','https://breezesingapore.com/singapore-nightlife-guide/'],
  sr:['Travjoy: Southern Ridges','https://travjoy.com/blog/singapore-southern-ridges-walk-trail-guide-2026-1']
 };
-// n name, a area, p [lat,lng], t tags, x touristy, m minutes, o [open,close], c closed weekdays (0=Sun), $ adult price,
+// n name, a area, p [lat,lng], t tags, x touristy, m minutes for a normal visit, o [open,close], c closed weekdays (0=Sun), $ adult price,
 // g [Google rating, reviews], b best time, h strenuous, w why, i tip, s sources, off [[from,to]] closed dates
 const DO=[
- {id:'macritchie',n:'MacRitchie TreeTop Walk',a:'Central Catchment',p:[1.3447,103.8230],t:['nature'],m:210,o:[9,17],c:[1],$:0,g:[4.7,1509],b:'am',h:1,w:'Rainforest hike to a free suspension bridge above the canopy. Suggested in two of the forum threads we read.',i:'The loop is about 7 km. Bring water, and keep food out of sight of the monkeys.',s:['ta5','ta1','mc','wn']},
- {id:'ridges',n:'Southern Ridges and Henderson Waves',a:'Telok Blangah',p:[1.2761,103.8155],t:['nature'],m:150,o:[7,19],$:0,g:[4.6,3472],h:1,w:'A ridge-top walk linking Mount Faber, the Henderson Waves bridge and HortPark. Recommended in three of the forum threads we read.',i:'Part of the Forest Walk closed for slope repairs in 2026. Check NParks before you go.',s:['ta2','ta3','ta4','sr','wn']},
+ {id:'macritchie',n:'MacRitchie TreeTop Walk',a:'Central Catchment',p:[1.3447,103.8230],t:['nature'],m:240,o:[9,17],c:[1],$:0,g:[4.7,1509],b:'am',h:1,w:'Rainforest hike to a free suspension bridge above the canopy. Suggested in two of the forum threads we read.',i:'The loop is about 7 km. Bring water, and keep food out of sight of the monkeys.',s:['ta5','ta1','mc','wn']},
+ {id:'ridges',n:'Southern Ridges and Henderson Waves',a:'Telok Blangah',p:[1.2761,103.8155],t:['nature'],m:180,o:[7,19],$:0,g:[4.6,3472],h:1,w:'A ridge-top walk linking Mount Faber, the Henderson Waves bridge and HortPark. Recommended in three of the forum threads we read.',i:'Part of the Forest Walk closed for slope repairs in 2026. Check NParks before you go.',s:['ta2','ta3','ta4','sr','wn']},
  {id:'labrador',n:'Labrador Nature Reserve',a:'Labrador Park',p:[1.2665,103.8021],t:['nature','kids','heritage'],m:90,o:[7,19],$:0,g:[4.6,1879],w:'A flat mangrove boardwalk from the MRT leads to a rocky shore and wartime gun batteries.',i:'Go towards low tide or sunset.',s:['ta1','wn']},
  {id:'buloh',n:'Sungei Buloh Wetland Reserve',a:'Kranji',p:[1.4467,103.7300],t:['nature','kids'],m:150,o:[7,18.5],$:0,g:[4.6,4753],b:'am',w:'Mangroves with monitor lizards, otters and sometimes crocodiles. Migratory birds stop here from August to April.',i:'Some areas close at very high tides. Bus 925 (925M on Sundays) runs from Kranji MRT.',s:['ta1','bp','wn']},
  {id:'ubin',n:'Pulau Ubin by bicycle',a:'Pulau Ubin',p:[1.3910,103.9870],t:['nature','kids','heritage'],m:270,o:[8,18],$:8,g:[4.6,1017],b:'am',L:1,h:1,E:[25,'bumboat from Changi Point'],w:'Village houses, quarry lakes and the Chek Jawa wetlands. This was the most repeated tip in the forum threads.',i:'Bring cash. The boat is about S$4 each way, leaves with 12 people and runs about 6am to 7pm. Bike hire is extra. Eat on the island.',s:['ta1','ta2','ta3','ta4','ub','wn']},
  {id:'coney',n:'Coney Island and Punggol Waterway',a:'Punggol',p:[1.4090,103.9130],t:['nature','kids'],m:150,o:[7,19],$:0,g:[4.5,2649],gn:'Punggol Waterway',w:'A rustic island park and a riverside walk where Punggol families cycle at weekends.',i:'There is little shade or drinking water on Coney Island.',s:['ta1','ta2','ta3','wn']},
- {id:'bukittimah',n:'Bukit Timah Nature Reserve',a:'Bukit Timah',p:[1.3485,103.7768],t:['nature'],m:120,o:[7,19],$:0,g:[4.6,8442],b:'am',h:1,w:'A short, steep climb through primary rainforest to Singapore’s highest natural point.',i:'One trail was under maintenance at our last check.',s:['wn']},
+ {id:'bukittimah',n:'Bukit Timah Nature Reserve',a:'Bukit Timah',p:[1.3485,103.7768],t:['nature'],m:150,o:[7,19],$:0,g:[4.6,8442],b:'am',h:1,w:'A short, steep climb through primary rainforest to Singapore’s highest natural point.',i:'One trail was under maintenance at our last check.',s:['wn']},
  {id:'thomson',n:'Thomson Nature Park',a:'Upper Thomson',p:[1.3806,103.8290],t:['nature','heritage','kids'],m:90,o:[7,19],$:0,g:[4.5,1164],w:'Easy trails through the ruins of an old Hainanese village, with a good chance of seeing langurs.',i:'Pair it with a meal along Upper Thomson Road.',s:['wn']},
  {id:'pasirris',n:'Pasir Ris Park mangrove boardwalk',a:'Pasir Ris',p:[1.3813,103.9500],t:['nature','kids'],m:120,o:[7,19],$:0,w:'Mangrove boardwalk, a big playground and the beach, all a short walk from the MRT.',i:'Look for mudskippers and herons near low tide.',s:['ta1','ta3','ta4']},
  {id:'changipt',n:'Changi Point Coastal Walk',a:'Changi Village',p:[1.3905,103.9850],t:['nature','heritage'],m:75,o:[7,20],$:0,g:[4.4,251],w:'Sea-facing boardwalk beside Changi Village, with fishermen, kelongs and sunset views.',i:'One section was closed for slope works at our last check.',s:['ta1','ta4','wq']},
@@ -132,10 +637,10 @@ const DO=[
  {id:'jlg',n:'Jurong Lake Gardens and Clusia Cove',a:'Jurong',p:[1.3400,103.7260],t:['nature','kids'],m:150,o:[8,19],c:[1],$:0,g:[4.6,6514],w:'Lakeside grasslands, otters and a free tidal water playground, without the downtown crowds.',i:'The water play closes on Mondays, except public holidays. Pack a change of clothes.',s:['ta1','ta4','bk','wn']},
  {id:'guilin',n:'Little Guilin',a:'Bukit Gombak',p:[1.3590,103.7540],t:['nature','kids'],m:60,o:[7,19],$:0,g:[4.4,1528],w:'A granite quarry turned lake beside a housing estate, five minutes from the MRT.',i:'Best light is early or late in the day.',s:['ta4','wq']},
  {id:'fortcanning',n:'Fort Canning Park',a:'City Hall',p:[1.2944,103.8460],t:['nature','heritage','kids'],m:75,o:[7,21],$:0,g:[4.6,12078],w:'Spice gardens, old fort walls and a children’s play garden on a shady hill in the city.',i:'Weekday mornings are quietest.',s:['wn','ws']},
- {id:'botanic',n:'Singapore Botanic Gardens',a:'Tanglin',p:[1.3138,103.8159],t:['nature','heritage'],x:1,m:120,o:[5,23.9],$:0,g:[4.7,46891],b:'am',w:'A UNESCO World Heritage garden that is free to enter and full of joggers at dawn.',i:'The National Orchid Garden inside costs about S$15.',s:['rs','wn','ss']},
+ {id:'botanic',n:'Singapore Botanic Gardens',a:'Tanglin',p:[1.3138,103.8159],t:['nature','heritage'],x:1,m:150,o:[5,23.9],$:0,g:[4.7,46891],b:'am',w:'A UNESCO World Heritage garden that is free to enter and full of joggers at dawn.',i:'The National Orchid Garden inside costs about S$15.',s:['rs','wn','ss']},
  {id:'ballas',n:'Jacob Ballas Children’s Garden',a:'Botanic Gardens',p:[1.3218,103.8160],t:['kids','nature'],m:90,o:[8,18],c:[1],$:0,w:'Free garden made for children, with water play, a treehouse and a small farm.',i:'Adults enter only with a child. Closed on Mondays.',k:1,s:['bk']},
  {id:'playgrove',n:'Coastal PlayGrove',a:'East Coast',p:[1.3010,103.9080],t:['kids','nature'],m:90,o:[8,20],c:[1],$:0,w:'A tall climbing tower with slides, plus free water play beside the beach.',i:'Closed on Mondays. Bring swimwear and sun cream.',s:['bk']},
- {id:'barrage',n:'Marina Barrage rooftop',a:'Marina South',p:[1.2807,103.8711],t:['kids','nature'],m:75,o:[9,22],$:0,b:'pm',w:'Families fly kites on the grass roof, with the whole skyline behind them for free.',i:'Come an hour before sunset. The water play can close after rain.',s:['ta1','bk','ss']},
+ {id:'barrage',n:'Marina Barrage rooftop',a:'Marina South',p:[1.2807,103.8711],t:['kids','nature'],m:90,o:[9,22],$:0,b:'pm',w:'Families fly kites on the grass roof, with the whole skyline behind them for free.',i:'Come an hour before sunset. The water play can close after rain.',s:['ta1','bk','ss']},
  {id:'bishan',n:'Bishan-Ang Mo Kio Park',a:'Bishan',p:[1.3634,103.8436],t:['nature','kids'],m:90,o:[7,21],$:0,w:'A naturalised river park with otters, playgrounds and neighbourhood life.',i:'The water playground runs about 8 to 11am and 4 to 8pm.',s:['ta2','bk']},
  {id:'tiongbahru',n:'Tiong Bahru estate walk',a:'Tiong Bahru',p:[1.2850,103.8320],t:['heritage','shopping'],m:90,o:[10,19],$:0,w:'1930s curved flats, murals, bakeries and small independent shops.',i:'Several shops close on Mondays.',s:['ta2','ta4','ml']},
  {id:'joochiat',n:'Joo Chiat and Katong shophouses',a:'Katong',p:[1.3103,103.9010],t:['heritage','shopping'],m:120,o:[10,19],$:0,w:'Painted Peranakan shophouses, beaded slippers, kueh shops and tiled five-foot ways.',i:'Koon Seng Road has the best-known row of houses. Many shops close on Mondays.',s:['ta1','ta2','ta4','ml']},
@@ -155,18 +660,29 @@ const DO=[
  {id:'orchard',n:'Orchard Road and ION',a:'Orchard',p:[1.3040,103.8320],t:['shopping'],x:1,m:120,o:[10,21.5],$:0,g:[4.5,30262],gn:'ION Orchard',w:'The main mall belt, from luxury labels to basement food halls.',i:'Side streets such as Emerald Hill are worth a detour.',s:['rs','ta4','wm']},
  {id:'peranakan',n:'Peranakan Museum',a:'City Hall',p:[1.2944,103.8490],t:['heritage'],x:1,m:90,o:[10,19],$:18,w:'Beadwork, wedding costumes and family stories of Peranakan culture.',i:'Open until 9pm on Fridays.',s:['ss']},
  {id:'natmus',n:'National Museum of Singapore',a:'Bras Basah',p:[1.2966,103.8485],t:['heritage','kids'],x:1,m:120,o:[10,19],$:0,F:'ticketed',g:[4.5,16560],w:'The best single overview of Singapore’s history. A forum member recommends the guided tours.',i:'Check the ticket price for current exhibitions.',s:['rs','ws']},
- {id:'gallery',n:'National Gallery Singapore',a:'City Hall',p:[1.2903,103.8515],t:['heritage','kids'],x:1,m:120,o:[10,19],$:20,g:[4.6,16997],w:'Southeast Asian art in the old Supreme Court and City Hall.',i:'Good choice for a rainy afternoon.',s:['ws','ss']},
+ {id:'gallery',n:'National Gallery Singapore',a:'City Hall',p:[1.2903,103.8515],t:['heritage','kids'],x:1,m:150,o:[10,19],$:20,g:[4.6,16997],w:'Southeast Asian art in the old Supreme Court and City Hall.',i:'Good choice for a rainy afternoon.',s:['ws','ss']},
  {id:'gbtb',n:'Gardens by the Bay domes',a:'Marina Bay',p:[1.2816,103.8636],t:['nature','kids'],x:1,m:180,o:[9,21],$:46,g:[4.7,159767],b:'pm',w:'Flower Dome and Cloud Forest, both cooled and rain-proof.',i:'Each dome closes one day a month, so check before you book.',s:['rs','ss','wn']},
  {id:'supertree',n:'Supertree light show',a:'Marina Bay',p:[1.2818,103.8638],t:['nature','kids'],x:1,m:60,o:[19.5,21.25],$:0,g:[4.7,159767],gn:'Gardens by the Bay',b:'eve',w:'The free Garden Rhapsody show under the Supertrees.',i:'Shows at 7.45pm and 8.45pm.',s:['ss']},
  {id:'spectra',n:'Merlion and Spectra light show',a:'Marina Bay',p:[1.2868,103.8545],t:['kids'],x:1,m:60,o:[19.5,21.5],$:0,g:[4.6,75785],gn:'Merlion Park',b:'eve',w:'The classic bay view, then a free water and light show.',i:'Shows at 8pm and 9pm, plus 10pm on Fridays and Saturdays.',s:['ws','ss']},
- {id:'skypark',n:'Marina Bay Sands SkyPark',a:'Marina Bay',p:[1.2838,103.8607],t:['shopping'],x:1,m:75,o:[11,21],$:35,w:'High view over the bay, with the mall below.',i:'About S$39 from 5pm.',s:['ss']},
- {id:'zoo',n:'Singapore Zoo',a:'Mandai',p:[1.4043,103.7930],t:['kids','nature'],x:1,m:240,o:[8.5,18],$:49,g:[4.6,52053],L:1,w:'Open enclosures and a children’s splash area. Easily fills most of a day.',i:'A shuttle bus runs from Khatib MRT. Food is sold inside.',s:['ta5','ws','ss']},
- {id:'bird',n:'Bird Paradise',a:'Mandai',p:[1.4050,103.7870],t:['kids','nature'],x:1,m:210,o:[9,18],$:49,L:1,w:'Eight walk-through aviaries. One forum member says it is worth a full day.',i:'A shuttle bus runs from Khatib MRT. Food is sold inside.',s:['ta5','ss']},
+ {id:'skypark',n:'Marina Bay Sands SkyPark',a:'Marina Bay',p:[1.2838,103.8607],t:['shopping'],x:1,m:60,o:[11,21],$:35,w:'High view over the bay, with the mall below.',i:'About S$39 from 5pm.',s:['ss']},
+ {id:'zoo',n:'Singapore Zoo',a:'Mandai',p:[1.4043,103.7930],t:['kids','nature'],x:1,m:300,o:[8.5,18],$:49,g:[4.6,52053],L:1,w:'Open enclosures and a children’s splash area. Easily fills most of a day.',i:'A shuttle bus runs from Khatib MRT. Food is sold inside.',s:['ta5','ws','ss']},
+ {id:'bird',n:'Bird Paradise',a:'Mandai',p:[1.4050,103.7870],t:['kids','nature'],x:1,m:240,o:[9,18],$:49,L:1,w:'Eight walk-through aviaries. One forum member says it is worth a full day.',i:'A shuttle bus runs from Khatib MRT. Food is sold inside.',s:['ta5','ss']},
  {id:'nightsafari',n:'Night Safari',a:'Mandai',p:[1.4022,103.7880],t:['kids','nature'],x:1,m:180,o:[19,24],$:58,g:[4.3,35182],b:'eve',w:'Tram ride and walking trails among nocturnal animals.',i:'Forum tip: avoid Friday and Saturday nights.',s:['ta5','ws','ss']},
- {id:'oceanarium',n:'Singapore Oceanarium',a:'Sentosa',p:[1.2583,103.8206],t:['kids'],x:1,m:150,o:[10,19],$:55,w:'The rebuilt and much larger aquarium at Resorts World Sentosa.',i:'Book a time slot. Peak-day prices are higher.',s:['ta5','ss']},
+ {id:'oceanarium',n:'Singapore Oceanarium',a:'Sentosa',p:[1.2583,103.8206],t:['kids'],x:1,m:180,o:[10,19],$:55,w:'The rebuilt and much larger aquarium at Resorts World Sentosa.',i:'Book a time slot. Peak-day prices are higher.',s:['ta5','ss']},
  {id:'siloso',n:'Fort Siloso and Sentosa beaches',a:'Sentosa',p:[1.2585,103.8100],t:['heritage','kids','nature'],x:1,m:180,o:[10,18],$:4,g:[4.7,9639],gn:'Sentosa',w:'A free wartime fort that stays quiet even when the island is busy, then the beach.',i:'The Sentosa Express costs about S$4 from VivoCity.',s:['ta5','ws','ss']},
- {id:'uss',n:'Universal Studios Singapore',a:'Sentosa',p:[1.2540,103.8238],t:['kids'],x:1,m:330,o:[10,19],$:76,g:[4.6,111419],b:'am',L:1,w:'Theme park with Minion Land and big coasters.',i:'Prices start at about S$76 and rise at peak times.',s:['ws','ss']},
- {id:'jewel',n:'Jewel Changi Airport',a:'Changi Airport',p:[1.3603,103.9894],t:['shopping','kids'],x:1,m:120,o:[10,22],$:0,g:[4.8,99183],w:'The indoor waterfall, forest terraces and a large mall. Good for your first or last day.',i:'The Rain Vortex runs 10am to 10pm. Canopy Park costs about S$8.',s:['rs','ws','ss']}
+ {id:'uss',n:'Universal Studios Singapore',a:'Sentosa',p:[1.2540,103.8238],t:['kids'],x:1,m:420,o:[10,19],$:76,g:[4.6,111419],b:'am',L:1,w:'Theme park with Minion Land and big coasters.',i:'Prices start at about S$76 and rise at peak times.',s:['ws','ss']},
+ {id:'jewel',n:'Jewel Changi Airport',a:'Changi Airport',p:[1.3603,103.9894],t:['shopping','kids'],x:1,m:120,o:[10,22],$:0,g:[4.8,99183],w:'The indoor waterfall, forest terraces and a large mall. Good for your first or last day.',i:'The Rain Vortex runs 10am to 10pm. Canopy Park costs about S$8.',s:['rs','ws','ss']},
+ // Party places. Closing hours after midnight count on from 24, so 27 is 3am. All checked as open in December 2026.
+ {id:'clubst',n:'Ann Siang and Club Street bars',a:'Chinatown',p:[1.2815,103.8462],t:['night'],m:120,o:[18,25],$:0,F:'Pay for drinks',b:'eve',w:'Heritage shophouses turned into cocktail bars, close enough to walk between.',i:'Most bars close at about 1 to 2am. Bring ID.',s:['nl']},
+ {id:'blujaz',n:'Blu Jaz and the Haji Lane bars',a:'Kampong Glam',p:[1.3005,103.8591],t:['night'],m:120,o:[18,24],$:0,F:'Pay for drinks',b:'eve',w:'Live jazz and open mic nights at Blu Jaz on Bali Lane, with small indie bars around the corner.',i:'Check the gig calendar first. Bring ID.',s:['bj','nl']},
+ {id:'jigger',n:'Jigger & Pony',a:'Tanjong Pagar',p:[1.2748,103.8437],t:['night'],m:90,o:[18,24],$:0,F:'Pay for drinks',b:'eve',w:'A Singapore cocktail bar with a magazine-style menu and years near the top of Asia’s best bars list.',i:'Open until 1am on Wednesdays and Thursdays, and 2am on Fridays and Saturdays. Bring ID.',s:['jp','nl']},
+ {id:'baes',n:'Bae’s Cocktail Club',a:'Tanjong Pagar',p:[1.2795,103.8441],t:['night'],m:150,o:[22,27],c:[0,1],$:0,F:'Free entry, pay for drinks',b:'eve',w:'A relaxed shophouse bar that turns into a hip-hop and R&B club after 11pm.',i:'The bar opens at 6pm. Dancing runs until about 3am, or 4am on Saturdays. Bring ID.',s:['nc','bc']},
+ {id:'exit',n:'Exit Reality',a:'Boat Quay',p:[1.2877,103.8492],t:['night'],m:180,o:[22.5,27],c:[0,1,2,3,4],$:25,b:'eve',w:'A 100-person house and techno room by the river, opened in July 2026 by the team behind the now-closed Headquarters.',i:'Ages 21 and over. It also opens on some weeknights, so check the event listing. Bring ID.',s:['uf','hc']},
+ {id:'rasa',n:'RASA',a:'Raffles Place',p:[1.2830,103.8508],t:['night'],m:180,o:[22,27],c:[0,1,2,3,4],$:30,b:'eve',w:'A club and cocktail hall in Republic Plaza, with house on Fridays and wider electronic music on Saturdays.',i:'Ages 21 and over. Listed as free before 10pm, then S$27 to 30. Check the event listing and bring ID.',s:['nc','uf']},
+ {id:'cherry',n:'Cherry Discotheque',a:'Telok Ayer',p:[1.2802,103.8490],t:['night'],m:180,o:[22,27],c:[0,1,2,4],$:30,b:'eve',w:'2000s hits and hip-hop in the business district.',i:'Open until 4am on Saturdays. Entry is about S$15 to 30 depending on the night. Bring ID.',s:['nc']},
+ {id:'tuff',n:'Tuff Club',a:'Robinson Road',p:[1.2787,103.8484],t:['night'],m:180,o:[22.5,27],c:[0,1,2,3,4],$:38,b:'eve',w:'House, techno and drum and bass on the 19th floor of an office tower.',i:'Buy a ticket first, because walk-ins are not accepted. Bring ID.',s:['hc','uf']},
+ {id:'zouk',n:'Zouk',a:'Clarke Quay',p:[1.2907,103.8460],t:['night'],x:1,m:180,o:[22,27],c:[0,1,2,4],$:30,b:'eve',w:'Singapore’s best-known club, reopened in June 2026 after a big renovation, in the lively and touristy Clarke Quay.',i:'Open until 4am on Saturdays. Women pay less online and enter free on Wednesdays, if there is room. Bring ID.',s:['cc','nc']},
+ {id:'marquee',n:'Marquee',a:'Marina Bay',p:[1.2836,103.8590],t:['night'],x:1,m:180,o:[22,30],c:[0,1,2,3,4],$:80,b:'eve',w:'A huge club inside Marina Bay Sands with big-name DJs, a Ferris wheel and a slide.',i:'Arrive before 11.30pm. Entry varies a lot by night, from about S$20 online to S$80. Bring ID.',s:['hc','cc']}
 ];
 // f food tags, e meals (b,l,d), d what to order, $ [low, high] per person, M MICHELIN listed
 const EAT=[
@@ -224,58 +740,95 @@ const dayDate=i=>{const [y,m,d]=S.date.split('-').map(Number);return new Date(y,
 
 // ---- Where the traveller starts ----
 const SPOTS={'Changi Airport (arrivals)':[1.3570,103.9880],'Marina Bay Sands':[1.2838,103.8607],'Raffles Hotel':[1.2949,103.8545],'Orchard Road hotels':[1.3040,103.8320],'Bugis hotels':[1.3000,103.8560],'Chinatown hotels':[1.2830,103.8440],'Clarke Quay hotels':[1.2900,103.8450],'Little India hotels':[1.3080,103.8530],'Lavender hotels':[1.3075,103.8620],'Kampong Glam hotels':[1.3015,103.8590],'Katong and East Coast hotels':[1.3060,103.9060],'Sentosa resorts':[1.2510,103.8200],'Novena hotels':[1.3204,103.8438],'Marina Bay Cruise Centre':[1.2680,103.8610],'HarbourFront Cruise Centre':[1.2645,103.8205],'Woodlands Checkpoint':[1.4455,103.7690],'Tuas Checkpoint':[1.3480,103.6360]};
-const START={...SPOTS};
-for(const k in ST)START[k+' MRT']=ST[k];
-for(const k in LRT)START[k]=LRT[k];
-const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const START=[];
+for(const k in SPOTS)START.push({n:k,p:SPOTS[k],kind:'Area'});
+for(const [n,x,y,pc] of HOTELS)START.push({n,p:[x,y],pc,kind:'Hotel'});
+for(const k in ST)START.push({n:k+' MRT',p:ST[k],kind:'Station'});
+for(const k in LRT)START.push({n:k,p:LRT[k],kind:'Station'});
+const FILL=new Set(['the','hotel','hotels','singapore','sg','by','at','and','a','of','in']);
+const words=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’.]/g,'').replace(/\bsaint\b/g,'st').replace(/\bmbs\b/g,'marina bay sands').split(/[^a-z0-9]+/).filter(Boolean);
+START.forEach((x,i)=>{x.w=words(x.n);x.j=x.w.join('');x.i=i});
+const norm=t=>words(t).join('');
+// True when two words differ by one letter added, dropped, changed or swapped
+function near1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);
+  return x.slice(1)===y||x===y.slice(1)||x.slice(1)===y.slice(1)||(x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2))}
+function searchStart(q,max=8){
+  const all=words(q),key=all.filter(w=>!FILL.has(w)),use=key.length?key:all,j=all.join('');
+  if(j.length<2)return[];
+  return START.map(x=>{let v=0;
+    for(const w of use){let b=0;for(const c of x.w)b=Math.max(b,c===w?10:c.startsWith(w)?7:w.length>4&&near1(c,w)?4:0);if(!b){v=-1;break}v+=b}
+    if(v<0&&j.length>3&&x.j.includes(j))v=6;
+    if(v>0){v-=x.w.filter(c=>!FILL.has(c)).length*.6;if(x.j===j)v+=30;else if(x.j.startsWith(j))v+=3}
+    return{x,v}}).filter(o=>o.v>0).sort((a,b)=>b.v-a.v||a.x.i-b.x.i).slice(0,max).map(o=>o.x)}
 function findStart(q){
+  const exact=START.find(x=>x.n===q);if(exact)return exact;
   const pc=q.match(/\b(\d{2})\d{4}\b/);
-  if(pc)return SECT[pc[1]]?{n:'Postal code '+pc[0],p:SECT[pc[1]],rough:1}:null;
-  const n=norm(q);if(n.length<3)return null;
-  const ks=Object.keys(START),k=ks.find(x=>norm(x)===n)||ks.find(x=>norm(x).startsWith(n))||ks.find(x=>norm(x).includes(n));
-  if(k)return{n:k,p:START[k]};
-  const pl=Object.values(ALL).find(x=>norm(x.n).includes(n)||norm(x.a)===n);
+  if(pc){const h=START.find(x=>x.pc===pc[0]);if(h)return h;return SECT[pc[1]]?{n:'Postal code '+pc[0],p:SECT[pc[1]],rough:1}:null}
+  const m=searchStart(q,1)[0];if(m)return m;
+  const n=norm(q),pl=n.length>2&&Object.values(ALL).find(x=>norm(x.n).includes(n)||norm(x.a)===n);
   return pl?{n:pl.n,p:pl.p}:null;
 }
 
 // ---- Public transport estimate: shortest path over the rail map, or a direct bus ----
 const NODE={},AT={};
-for(const l in LINES){const q=LINES[l];q.forEach((s,i)=>{const k=s+'|'+l;NODE[k]??=[];(AT[s]??=new Set).add(k);
-  if(i){const p=q[i-1]+'|'+l,d=km(ST[s],ST[q[i-1]])*1.15,t=d/45*60+0.9;NODE[k].push([p,t,d]);NODE[p].push([k,t,d])}})}
+const nodeOf=(st,l)=>{const k=st+'|'+l;NODE[k]??=[];(AT[st]??=new Set).add(k);return k};
+for(const [l,from,at,short] of LAST){let q=LINES[l];
+  // The Circle Line list passes Promenade twice, so pick the right stretch for each direction
+  if(l==='Circle Line'){const hf=q.indexOf('HarbourFront');q=from==='HarbourFront'?q.slice(0,hf+1).reverse():from==='Promenade'?q.slice(hf).reverse():q}
+  else if(q[0]!==from)q=[...q].reverse();
+  for(let i=0;i+1<q.length;i++){const u=nodeOf(q[i],l),v=nodeOf(q[i+1],l),dist=km(ST[q[i]],ST[q[i+1]])*1.15;
+    const extra=Math.max(0,...short.filter(([x])=>q.lastIndexOf(x)>i).map(x=>x[1]));
+    NODE[u].push([v,Math.max(1,(at[i+1]??at[i]+2.5)-at[i]),dist,at[i],extra])}}
 const walkMin=d=>d*1.3/4.6*60;
 const reach=d=>{const w=walkMin(d);return w<=14?{t:w,bus:0}:{t:Math.min(w,7+d*1.35/19*60),bus:1}};
 const near=p=>Object.keys(ST).map(s=>[s,km(p,ST[s])]).sort((a,b)=>a[1]-b[1]).slice(0,4);
 const FARE=[[3.2,1.40],[4.2,1.51],[5.2,1.62],[6.2,1.72],[7.2,1.81],[8.2,1.88],[9.2,1.95],[10.2,1.99],[11.2,2.03],[12.2,2.07],[13.2,2.11],[14.2,2.15],[15.2,2.20],[16.2,2.24],[17.2,2.28],[18.2,2.33],[19.2,2.37],[20.2,2.40],[22.2,2.46],[24.2,2.51],[26.2,2.55],[30.2,2.59],[35.2,2.64],[40.2,2.69],[999,2.70]];
 const fare=d=>FARE.find(f=>d<=f[0])[1];
-const memo={};
-function transit(a,b){
-  const key=a+'>'+b;if(memo[key])return memo[key];
-  const d=km(a,b);let best={t:walkMin(d),fare:0,how:'Walk'};
-  if(best.t<=13)return memo[key]=best;
-  const bt=12+d*1.45/15*60;if(bt<best.t)best={t:bt,fare:fare(d*1.35),how:'By bus, if a direct one runs on this route'};
+const memo={},BUS_END=1395; // most last buses leave their terminals between 11pm and 11.45pm
+// Trains run later on the eves of Christmas and New Year (rounded down from the operators' notices)
+const eveExtra=d=>{const k=iso(d).slice(5);return k==='12-24'?70:k==='12-31'?120:0};
+const lastAt=(e,l,x)=>Math.max(e[3]+e[4],l.includes('airport')?0:e[3]+x);
+// With no time given this is a daytime trip. With one, trains and buses that have stopped are left out.
+function transit(a,b,at,date){
+  const late=at>=1320,day=!late&&(at===undefined||at>=330),x=late?eveExtra(date):0;
+  const key=a+'>'+b+(day?'':'@'+Math.round(at)+'/'+x);if(memo[key])return memo[key];
+  const d=km(a,b),w=walkMin(d);let best={t:w,fare:0,how:'Walk'};
+  if(w<=13)return memo[key]=best;
+  if(!day)best={t:1e9,none:1,how:'Trains and buses have stopped'};
+  const bus=day||late&&at<BUS_END;
+  const bt=12+d*1.45/15*60;if(bus&&bt<best.t&&(day||bt<=50))best={t:bt,fare:fare(d*1.35),how:'By bus, if a direct one runs on this route'};
+  if(!day&&!late)return memo[key]=best;
+  const get=(q,time)=>{const r=reach(q);return !r.bus||day||time<BUS_END?r:walkMin(q)<=25?{t:walkMin(q),bus:0}:null};
   const D={},P={},open=new Set,ends={};
-  near(a).forEach(([s,x])=>{const r=reach(x);for(const n of AT[s]){D[n]=r.t+3.5;P[n]={d:r.bus?x*1.35:0,bus:r.bus,s};open.add(n)}});
-  near(b).forEach(([s,x])=>{const r=reach(x);for(const n of AT[s])ends[n]={...r,x}});
+  near(a).forEach(([s,q])=>{const r=get(q,at);if(r)for(const n of AT[s]){D[n]=r.t+3.5;P[n]={d:r.bus?q*1.35:0,bus:r.bus,s};open.add(n)}});
+  near(b).forEach(([s,q])=>{for(const n of AT[s])ends[n]=q});
   while(open.size){let u;for(const n of open)if(u===undefined||D[n]<D[u])u=n;open.delete(u);
-    const [s]=u.split('|');
-    if(ends[u]){const e=ends[u],t=D[u]+e.t;if(t<best.t-2&&P[u].from){best={t,fare:fare(P[u].d+(e.bus?e.x*1.35:0)),end:u,bus:e.bus}}}
-    const go=(v,t,x)=>{if(D[v]===undefined||D[u]+t<D[v]-1e-6){D[v]=D[u]+t;P[v]={from:u,d:P[u].d+x};open.add(v)}};
-    NODE[u].forEach(([v,t,x])=>go(v,t,x));
+    const [s,l]=u.split('|');
+    if(ends[u]!==undefined){const q=ends[u],e=get(q,at+D[u]);if(e){const t=D[u]+e.t;if(t<best.t-2&&P[u].from)best={t,fare:fare(P[u].d+(e.bus?q*1.35:0)),end:u,bus:e.bus,rail:1}}}
+    const go=(v,t,q)=>{if(D[v]===undefined||D[u]+t<D[v]-1e-6){D[v]=D[u]+t;P[v]={from:u,d:P[u].d+q};open.add(v)}};
+    for(const e of NODE[u])if(day||at+D[u]<=lastAt(e,l,x)+.5)go(e[0],e[1],e[2]);
     for(const v of AT[s])if(v!==u)go(v,5,0);
   }
   if(best.end){const path=[];let n=best.end;while(n){path.unshift(n);n=P[n].from}
     const segs=[];path.forEach(x=>{const [s,l]=x.split('|'),L=l.replace(' (airport branch)','');const z=segs.at(-1);if(z&&z.l===L)z.to=s;else segs.push({l:L,from:s,to:s})});
     const real=segs.filter(s=>s.from!==s.to);
-    best.how=(P[path[0]].bus?'Bus to '+real[0].from+', then ':'')+real.map((s,i)=>(i?'change to ':'')+s.l+(i?'':' from '+s.from)+' to '+s.to).join(', ')+(best.bus?', then bus':'');
+    if(real.length)best.how=(P[path[0]].bus?'Bus to '+real[0].from+', then ':'')+real.map((s,i)=>(i?'change to ':'')+s.l+(i?'':' from '+s.from)+' to '+s.to).join(', ')+(best.bus?', then bus':'');
   }
   delete best.end;return memo[key]=best;
 }
+// Latest time someone can leave a place and still get back by train
+const lastMemo={};
+function lastHome(a,b,date){const x=eveExtra(date),k=a+'>'+b+x;if(k in lastMemo)return lastMemo[k];
+  if(walkMin(km(a,b))<=13)return lastMemo[k]=null;
+  for(let t=1650;t>=1320;t-=5)if(transit(a,b,t,date).rail)return lastMemo[k]=t;
+  return lastMemo[k]=null}
+
 // ---- Taxi estimate: standard metered fare plus time-based surcharges ----
 const inCity=p=>p[0]>1.268&&p[0]<1.307&&p[1]>103.832&&p[1]<103.868;
 function taxi(a,b,at,date){
   const r=km(a,b)*1.35+0.3,h=(at/60)%24,wd=date.getDay(),we=wd===0||wd===6;
   const peak=(!we&&h>=6&&h<9.5)||(we&&h>=10&&h<14)||h>=17,rush=!we&&((h>=7.5&&h<9.5)||(h>=17&&h<20));
-  const speed=(r<5?21:r<12?30:42)*(rush?.8:1),drive=r/speed*60;
+  const speed=(r<5?21:r<12?30:42)*(rush?.8:h>=22||h<6?1.15:1),drive=r/speed*60;
   let f=4.8+Math.max(0,Math.min(r,10)-1)/.4*.28+Math.max(0,r-10)/.35*.28+drive*.15/.75*.28;
   f*=h<6?1.5:peak?1.25:1;
   if(inCity(a)&&h>=17)f+=3;
@@ -285,17 +838,21 @@ function taxi(a,b,at,date){
   return{t:drive+5,f};
 }
 function leg(a,b,at,date,extra){
-  const x=extra?extra[0]:0,p=transit(a.p,b.p),c=taxi(a.p,b.p,at,date),cabs=Math.ceil((S.adults+S.kids)/4)||1,ppl=S.adults+S.kids;
-  return{from:a,to:b,walk:p.how==='Walk',pt:Math.round(p.t+x),pf:p.fare*ppl,how:p.how,tt:Math.round(c.t+x),lo:c.f*.9*cabs,hi:c.f*1.2*cabs,extra};
+  const x=extra?extra[0]:0,p=transit(a.p,b.p,at,date),c=taxi(a.p,b.p,at,date),cabs=Math.ceil((S.adults+S.kids)/4)||1,ppl=S.adults+S.kids;
+  return{from:a,to:b,at,date,walk:p.how==='Walk',none:!!p.none,pt:p.none?0:Math.round(p.t+x),pf:p.none?0:p.fare*ppl,how:p.how,tt:Math.round(c.t+x),lo:c.f*.9*cabs,hi:c.f*1.2*cabs,extra};
 }
+// Minutes for a leg: the chosen way to travel, or a taxi once trains and buses have stopped
+const legMin=l=>!l.walk&&(S.mode==='taxi'||l.none)?l.tt:l.pt;
 
 // ---- State ----
-const DEF=()=>{const d=new Date;d.setDate(d.getDate()+7);return{start:'Bugis hotels',date:iso(d),days:2,t0:540,pace:'balanced',adults:2,kids:0,mode:'pt',mix:'mostly',see:['nature','shopping'],eat:['hawker'],seed:7,plan:null}};
+const DEF=()=>{const d=new Date;d.setDate(d.getDate()+7);return{start:'Bugis hotels',date:iso(d),days:2,t0:540,home:1320,max:3,stay:1,adults:2,kids:0,mode:'pt',mix:'mostly',see:['nature','shopping'],eat:['hawker'],seed:7,plan:null}};
 let S=DEF(),undo=[];
 const KEY='sg-local-itinerary-1';
 function valid(o){if(!o||typeof o!=='object')return null;const s={...DEF(),...o};
   if(!/^\d{4}-\d\d-\d\d$/.test(s.date)||s.date<iso(new Date))s.date=DEF().date;
   s.days=Math.min(5,Math.max(1,s.days|0));s.adults=Math.min(12,Math.max(1,s.adults|0));s.kids=Math.min(10,Math.max(0,s.kids|0));
+  if(!o.max&&o.pace)s.max={relaxed:2,balanced:3,packed:4}[o.pace]||3;delete s.pace;
+  s.max=Math.min(5,Math.max(1,s.max|0));if(![.75,1,1.3].includes(s.stay))s.stay=1;s.t0=Math.min(1020,Math.max(420,+s.t0||540));s.home=+s.home||0;if(s.home&&s.home<s.t0+180)s.home=1320;
   if(!Array.isArray(s.see)||!Array.isArray(s.eat))return null;
   if(!Array.isArray(s.plan)||s.plan.some(d=>!Array.isArray(d)||d.some(x=>!ALL[x.id])))s.plan=null;
   return s}
@@ -305,10 +862,16 @@ let origin={n:'Bugis hotels',p:SPOTS['Bugis hotels']};
 // ---- Choosing places ----
 let rnd=1;const rand=()=>{rnd=(rnd*16807)%2147483647;return rnd/2147483647};
 const closed=(p,d)=>(p.c||[]).includes(d.getDay())||(p.off||[]).some(([a,b])=>iso(d)>=a&&iso(d)<=b);
-const fits=(p,t,d,dur=p.m)=>{const s=p.o[0]*60,e=p.o[1]*60;return !closed(p,d)&&t>=s-1&&t+Math.min(dur,45)<=e&&!(p.z&&t>=p.z[0]*60-20&&t<p.z[1]*60)};
+const fits=(p,t,d,dur=stay(p))=>{const s=p.o[0]*60,e=p.o[1]*60;return !closed(p,d)&&t>=s-1&&t+Math.min(dur,45)<=e&&!(p.z&&t>=p.z[0]*60-20&&t<p.z[1]*60)};
+// Minutes at a stop: the person's own choice, or the normal visit scaled by 'Time at each place'
+const stay=(p,x)=>x&&x.m?x.m:p.k2==='eat'?p.m:Math.max(30,Math.min(Math.round(p.m*S.stay/15)*15,(p.o[1]-p.o[0])*60-30));
+const nightOut=()=>S.see.includes('night')&&!S.kids;
+const homeAt=()=>S.home||(nightOut()?1740:1439);
+const dinnerAt=()=>Math.max(1020,Math.min(1070,homeAt()-110));
 const kidMode=()=>S.kids>0||S.see.includes('kids');
 function score(p,kind,ctx){
   let v=rand()*2.4+(p.g?(p.g[0]-4)*2.5:0)-km(ctx.pos,p.p)*(kind==='do'?.2:.95)-km(origin.p,p.p)*(kind==='do'?.06:.1);
+  if(ctx.night)return v+(p.t.includes('night')?0:-1e9)+((p.o[0]>=22)===(homeAt()>=1530)?5:0)+(p.x?S.mix==='mix'?0:-2:0);
   if(kind==='do'){
     const hit=p.t.filter(x=>S.see.includes(x)).length;
     if(S.see.length)v+=hit?4+hit:-7;
@@ -316,7 +879,7 @@ function score(p,kind,ctx){
     if(p.k&&!kidMode())return -1e9;
     if(kidMode()&&p.h)v-=5;
     if(p.x)v+=S.mix==='mix'?1.5:-1;
-    if(p.m>200&&S.pace==='relaxed')v-=2;
+    if(p.m>200&&S.max<3)v-=2;
   }else{
     if(S.eat.length)v+=p.f.some(x=>S.eat.includes(x))?5:-5;
     if(p.M)v+=.8;if(p.x)v-=1.5;if(p.$[0]>=60)v-=5;
@@ -331,93 +894,107 @@ function pick(kind,meal,t,date,ctx,used,limit){
     if(kind==='eat'&&!p.e.includes(meal))continue;
     if(p.x&&(S.mix==='local'||ctx.tour>=(S.mix==='mostly'?1:9)))continue;
     if(kind==='do'){
+      if(p.t.includes('night')!==!!ctx.night)continue;
       if(p.b==='am'&&t>690||p.b==='pm'&&t<840||p.b==='eve'&&t<1080)continue;
-      if(limit&&t+p.m>limit+(p.m>180?60:0)&&!p.L)continue;
+      if(limit&&t+stay(p)>limit+(p.m>180?60:0)&&!p.L)continue;
       if(p.L&&(ctx.ate||t>720))continue;
     }
-    const eta=t+Math.min(75,transit(ctx.pos,p.p).t);
+    let eta=t+Math.min(75,legMin(leg({p:ctx.pos},p,t,date)));if(ctx.night)eta=Math.max(eta,p.o[0]*60,1170);
     if(!fits(p,eta,date))continue;
-    if(kind==='do'&&eta+p.m>p.o[1]*60+10)continue;
+    if(kind==='do'&&eta+stay(p)>p.o[1]*60+10)continue;
+    // Leave time to get back by the 'home by' time, and for dinner on the way
+    const boat=p.E?p.E[0]:0,arrive=Math.max(eta,p.b==='eve'?1080:0)+boat;
+    if(arrive+stay(p)+10+legMin(leg(p,origin,arrive+stay(p)+10,date))+boat>homeAt()-(kind==='do'&&limit&&homeAt()>=1130?60:0))continue;
     const v=score(p,kind,ctx);if(v>bs){bs=v;best=p}
   }
   return best;
 }
-const travel=(a,b,t,d,e)=>{const l=leg(a,b,t,d,e);return S.mode==='taxi'&&!l.walk?l.tt:l.pt};
+const travel=(a,b,t,d,e)=>legMin(leg(a,b,t,d,e));
 function buildDay(i,used,pins){
-  const date=dayDate(i),out=[],ctx={pos:origin.p,tour:0,ate:0},max={relaxed:2,balanced:3,packed:4}[S.pace];
-  let t=S.t0,acts=0,L=0,D=0,B=t>=600,here=origin;
-  const put=p=>{t+=travel(here,p,t,date,p.E);t=Math.max(t,p.o[0]*60);t+=ALL[p.id].m+10;here=p;ctx.pos=p.p;used.add(p.id);if(p.x)ctx.tour++;out.push({id:p.id,pin:pins.some(x=>x.id===p.id)||undefined})};
+  const date=dayDate(i),out=[],ctx={pos:origin.p,tour:0,ate:0},max=S.max,night=nightOut()&&homeAt()>=1380,eve=night||max>3&&homeAt()>=1290?1:0,dinner=dinnerAt();
+  let t=S.t0,acts=0,L=0,D=homeAt()<1110,B=t>=600,here=origin;
+  const put=(p,meal)=>{t+=travel(here,p,t,date,p.E);t=Math.max(t,p.o[0]*60);t+=stay(ALL[p.id],pins.find(x=>x.id===p.id))+10;here=p;ctx.pos=p.p;used.add(p.id);if(p.x)ctx.tour++;out.push({...(pins.find(x=>x.id===p.id)||{id:p.id}),meal})};
   const pinned=(kind,meal)=>{const q=pins.find(x=>!used2.has(x.id)&&ALL[x.id].k2===kind&&(kind==='do'||ALL[x.id].e.includes(meal)));if(q){used2.add(q.id);return ALL[q.id]}};
   const used2=new Set;
-  for(let n=0;n<12;n++){
+  for(let n=0;n<16;n++){
     ctx.focus=S.see.length?S.see[(i+acts)%S.see.length]:null;ctx.ate=L;
     if(!B){B=1;const p=pinned('eat','b')||pick('eat','b',t,date,ctx,used);if(p)put(p);else t+=1;continue}
-    if(!L&&t>=670){L=1;if(t<935){const p=pinned('eat','l')||pick('eat','l',t,date,ctx,used);if(p)put(p)}continue}
-    if(!D&&(t>=1035||(acts>=max&&L)||(acts>=max-(S.pace==='packed'?1:0)&&L&&t>=960))){D=1;t=Math.max(t,1070);const p=pinned('eat','d')||pick('eat','d',t,date,ctx,used);if(p)put(p);continue}
-    if(D){if(S.pace==='packed'&&acts<max&&t<1260){const p=pinned('do')||pick('do',0,t,date,ctx,used);if(p){acts++;put(p);continue}}break}
-    if(acts>=max){t=Math.max(t,L?1070:690);continue}
-    const p=pinned('do')||pick('do',0,t,date,ctx,used,L?1140:825);
+    if(!L&&t>=670){L=1;if(t<935){const p=pinned('eat','l')||pick('eat','l',t,date,ctx,used);if(p)put(p,'l')}continue}
+    if(!D&&(t>=dinner-35||(acts>=max-(night?1:0)&&L)||(acts>=max-eve&&L&&t>=960))){D=1;t=Math.max(t,dinner);const p=pinned('eat','d')||pick('eat','d',t,date,ctx,used);if(p)put(p,'d');continue}
+    if(D&&homeAt()>=1110){if(eve&&acts<max&&t<(night?1380:1260)){ctx.night=night;const p=pinned('do')||pick('do',0,t,date,ctx,used);if(p){acts++;put(p);continue}}break}
+    if(D&&L&&(acts>=max||t>homeAt()-75))break;
+    if(acts>=max-(night?1:0)){t=Math.max(t,L?dinner:690);continue}
+    const p=pinned('do')||pick('do',0,t,date,ctx,used,L?dinner+70:825);
     if(p){acts+=p.m>200?2:1;if(p.L)L=1;put(p)}else t+=45;
   }
-  pins.filter(x=>!used2.has(x.id)).forEach(x=>{out.splice(Math.max(0,out.length-1),0,{id:x.id,pin:true})});
+  pins.filter(x=>!used2.has(x.id)).forEach(x=>{out.splice(Math.max(0,out.length-1),0,x)});
   return out;
 }
 function generate(){
   rnd=S.seed*7919%2147483647||1;const old=S.plan||[],pins=[];
   for(let i=0;i<S.days;i++)pins.push((old[i]||[]).filter(x=>x.pin));
   const used=new Set(pins.flat().map(x=>x.id));S.plan=[];
-  for(let i=0;i<S.days;i++)S.plan.push(buildDay(i,used,pins[i]));
+  for(let i=0;i<S.days;i++){S.plan.push(buildDay(i,used,pins[i]));
+    // Drop stops that aren't kept, activities first, until the day ends in time
+    if(S.home)while(timeline(i).home>S.home){const D=S.plan[i];let k=D.findLastIndex(x=>!x.pin&&ALL[x.id].k2==='do');if(k<0||D.length<3)k=D.findLastIndex(x=>!x.pin);if(k<0)break;D.splice(k,1)}}
 }
 // Times and legs for a day, worked out from the list of stops
 function timeline(i){
   const date=dayDate(i);let t=S.t0,here=origin;const rows=[];
-  S.plan[i].forEach((s,j)=>{const p=ALL[s.id],l=leg(here,p,t,date,p.E);t+=S.mode==='taxi'&&!l.walk?l.tt:l.pt;
+  S.plan[i].forEach((s,j)=>{const p=ALL[s.id],l=leg(here,p,t,date,p.E);t+=legMin(l);
     let from=t,gap=0;const open=p.o[0]*60;
     let want=Math.max(from,open);
-    if(p.k2==='eat'&&!p.e.includes('b')&&!p.e.includes('l')&&want<1050&&!p.e.includes('s'))want=1070;
-    if(p.k2==='eat'&&j===S.plan[i].length-1&&j>1&&want>900&&want<1050)want=1070;
-    if(p.b==='eve')want=Math.max(want,1080);
+    if(p.k2==='eat'&&!p.e.includes('b')&&!p.e.includes('l')&&want<dinnerAt()&&!p.e.includes('s'))want=dinnerAt();
+    if(s.meal)want=Math.max(want,s.meal==='d'?dinnerAt():690);
+    if(p.b==='eve')want=Math.max(want,p.t.includes('night')?1170:1080);
     if(p.z&&want>=p.z[0]*60-20&&want<p.z[1]*60)want=p.z[1]*60;
-    gap=want-from;from=want;const to=from+p.m;
+    gap=want-from;from=want;const to=from+stay(p,s);
     let warn='';if(closed(p,date))warn='Closed on this date. Swap it or change the day.';else if(to-15>p.o[1]*60)warn='This may be closed by the time you arrive. Move it earlier or swap it.';
     rows.push({p,l,from,to,gap,warn,s});t=to+10;here=p});
   const back=rows.length?leg(here,origin,t,date,here.E&&here.E):null;
-  return{date,rows,back,end:t};
+  const ride=back?legMin(back):0,lastT=back&&!back.walk&&t>=1260?lastHome(here.p,origin.p,date):null;
+  return{date,rows,back,lastT,home:t-10+ride,see:rows.reduce((a,x)=>a+(x.p.k2==='do'?x.to-x.from:0),0),n:rows.filter(x=>x.p.k2==='do').length};
 }
 
 // ---- Drawing the page ----
-const TAG={nature:'Nature',kids:'Kids-friendly',shopping:'Shopping',heritage:'Heritage'};
+const TAG={nature:'Nature',kids:'Kids-friendly',shopping:'Shopping',heritage:'Heritage',night:'Party'};
 const FTAG={hawker:'Hawker',cafe:'Cafe and dim sum',peranakan:'Peranakan',indian:'Indian',malay:'Malay',zichar:'Zi char and local classics',seafood:'Seafood',supper:'Supper',veg:'Vegetarian'};
 const gmap=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n.split(',')[0]+' Singapore');
 const gdir=(a,b,m)=>'https://www.google.com/maps/dir/?api=1&origin='+a.p.join(',')+'&destination='+b.p.join(',')+'&travelmode='+m;
 const stars=p=>p.g?`<span class="g"><b>${p.g[0].toFixed(1)}</b> on Google${p.g[1]?', '+p.g[1].toLocaleString('en-SG')+' reviews':''}${p.gn?' ('+esc(p.gn)+')':''}</span>`:'';
-const price=p=>p.k2==='eat'?`S$${p.$[0]} to ${p.$[1]} a person`:p.F?'Ticketed':p.$?`About S$${p.$} an adult`:'Free';
+const price=p=>p.k2==='eat'?`S$${p.$[0]} to ${p.$[1]} a person`:p.F?(p.F==='ticketed'?'Ticketed':p.F):p.$?`About S$${p.$} an adult`:'Free';
 const badge=p=>p.x?'<span class="b tour">Touristy</span>':'<span class="b loc">Local pick</span>';
 const srcs=p=>p.s.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>`).join(', ');
 function legHTML(l){
   if(l.walk)return`<div class="leg"><p class="walk">Walk about ${l.pt} min</p></div>`;
+  const lateTaxi=l.at>=1440;
   const m=Math.max(l.pt,l.tt,1),save=l.pt-l.tt;
   const say=save<=8?'Take public transport. It is almost as quick.':save>=25?`A taxi saves about ${save} min.`:`A taxi is about ${save} min quicker.`;
   const bar=(c,n,t,f,u)=>`<a class="row ${c}${(S.mode==='taxi')===(c==='tx')?' on':''}" href="${u}" target="_blank" rel="noopener" aria-label="${n}, about ${t} min, ${f}. Open live directions in Google Maps"><span>${n}</span><i><em style="width:${Math.max(6,t/m*100)}%"></em></i><b>${mins(t)}</b><small>${f}</small></a>`;
-  return`<div class="leg">${bar('pt','Public transport',l.pt,money(l.pf),gdir(l.from,l.to,'transit'))}${bar('tx','Taxi',l.tt,`S$${Math.round(l.lo)} to ${Math.round(l.hi)}`,gdir(l.from,l.to,'driving'))}<p>${esc(l.how)}.${l.extra?' Both include '+l.extra[0]+' min for the '+esc(l.extra[1])+'.':''} ${say}</p></div>`;
+  const tx=bar('tx','Taxi',l.tt,`S$${Math.round(l.lo)} to ${Math.round(l.hi)}`,gdir(l.from,l.to,'driving')),wk=walkMin(km(l.from.p,l.to.p));
+  if(l.none)return`<div class="leg">${tx}<p><b>Trains and buses have stopped, so take a taxi or a ride-hailing car.</b> ${lateTaxi?'The fare includes the 50% midnight to 6am surcharge. ':''}Ride-hailing prices can jump when the clubs close.${wk<=35?` You could also walk in about ${Math.round(wk)} min.`:''} Trains start again at about 5.30am, or a little later on Sundays.</p></div>`;
+  return`<div class="leg">${bar('pt','Public transport',l.pt,money(l.pf),gdir(l.from,l.to,'transit'))}${tx}<p>${esc(l.how)}.${l.extra?' Both include '+l.extra[0]+' min for the '+esc(l.extra[1])+'.':''} ${say}</p></div>`;
 }
 const DN=d=>d.toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'long'});
-function totals(T){let f0=0,f1=0,tk=0,pt=0,x0=0,x1=0,mp=0,mt=0;const n=S.adults+S.kids;
+function totals(T){let f0=0,f1=0,tk=0,pt=0,x0=0,x1=0,mp=0,mt=0,n0=0,n1=0;const n=S.adults+S.kids;
   T.rows.forEach(r=>{if(r.p.k2==='eat'){f0+=r.p.$[0]*n;f1+=r.p.$[1]*n}else tk+=r.p.$*n});
-  [...T.rows.map(r=>r.l),T.back].filter(Boolean).forEach(l=>{pt+=l.pf;mp+=l.pt;x0+=l.walk?0:l.lo;x1+=l.walk?0:l.hi;mt+=l.walk?l.pt:l.tt});
-  return{f0,f1,tk,pt,x0,x1,mp,mt}}
+  [...T.rows.map(r=>r.l),T.back].filter(Boolean).forEach(l=>{pt+=l.pf;mp+=l.pt;x0+=l.walk?0:l.lo;x1+=l.walk?0:l.hi;mt+=l.walk?l.pt:l.tt;if(l.none){mp+=l.tt;n0+=l.lo;n1+=l.hi}});
+  return{n0,n1,f0,f1,tk,pt,x0,x1,mp,mt}}
+const stays=v=>{const o=[15,30,45,60,75,90,105,120,150,180,210,240,270,300,330,360,420,480];if(!o.includes(v))o.push(v);return o.sort((a,b)=>a-b).map(m=>`<option value="${m}"${m===v?' selected':''}>${mins(m)}</option>`).join('')};
 function draw(){
   $('trip').innerHTML=S.plan.map((_,i)=>{const T=timeline(i),z=totals(T);
     return`<section class="day" aria-labelledby="d${i}"><header><h2 id="d${i}">Day ${i+1}</h2><p>${DN(T.date)}, starting ${clock(S.t0)} from ${esc(origin.n)}</p></header>
+    ${!T.rows.length?'':S.home&&T.home>S.home?`<p class="warn">You would get back at about ${clock(T.home)}, later than your ${clock(S.home)} limit. Shorten or remove a stop.</p>`:`<p class="fit">Back at about ${clock(T.home)}. ${mins(Math.round(T.see/5)*5)} at ${T.n} ${T.n===1?'activity':'activities'}, ${mins(S.mode==='taxi'?z.mt:z.mp)} travelling.</p>`}
     ${T.rows.length?'':'<p class="empty">Nothing planned yet. Add places from the list below.</p>'}
     ${T.rows.map((r,j)=>`${legHTML(r.l)}${r.gap>=30?`<p class="gap">Free time, about ${mins(Math.round(r.gap/5)*5)}</p>`:''}<article class="${r.p.x?'tour':''}"><div class="when"><b>${clock(r.from)}</b><span>to ${clock(r.to)}</span></div><div class="what">
       <h3>${esc(r.p.n)}</h3><p class="meta">${badge(r.p)}<span>${esc(r.p.a)}</span><span>${price(r.p)}</span>${r.p.M?'<span>MICHELIN-listed stall</span>':''}</p>
       <p>${r.p.k2==='eat'?'<b>Order:</b> '+esc(r.p.d)+'.':esc(r.p.w)}</p>${stars(r.p)?'<p class="rate">'+stars(r.p)+'</p>':''}
       ${r.p.i?`<p class="tip">${esc(r.p.i)}</p>`:''}${r.warn?`<p class="warn">${r.warn}</p>`:''}
+      <div class="stay"><label for="m${i}-${j}">Time here</label><select id="m${i}-${j}" data-d="${i}" data-j="${j}">${stays(r.to-r.from)}</select>${r.p.k2==='do'?`<span${r.to-r.from<r.p.m*.7?' class="short"':''}>${r.to-r.from<r.p.m*.7?'Shorter than most visits, which take':'Most visits take'} about ${mins(r.p.m)}</span>`:''}</div>
       <p class="src">Sources: ${srcs(r.p)}. <a href="${gmap(r.p)}" target="_blank" rel="noopener">See it on Google Maps</a></p>
       <div class="acts"><button data-a="swap" data-d="${i}" data-j="${j}">Swap</button><button data-a="pin" data-d="${i}" data-j="${j}" aria-pressed="${!!r.s.pin}">${r.s.pin?'Kept':'Keep'}</button><button data-a="up" data-d="${i}" data-j="${j}" ${j?'':'disabled'}>Earlier</button><button data-a="down" data-d="${i}" data-j="${j}" ${j<T.rows.length-1?'':'disabled'}>Later</button><button data-a="del" data-d="${i}" data-j="${j}" aria-label="Remove ${esc(r.p.n)}">Remove</button></div></div></article>`).join('')}
-    ${T.back?`<h4>Back to ${esc(origin.n)}</h4>${legHTML(T.back)}`:''}
-    <dl><div><dt>Food</dt><dd>S$${z.f0} to ${z.f1}</dd></div><div><dt>Tickets</dt><dd>${z.tk?'S$'+z.tk:'Free'}</dd></div><div><dt>Public transport</dt><dd>${money(z.pt)}, ${mins(z.mp)}</dd></div><div><dt>Taxi all day</dt><dd>S$${Math.round(z.x0)} to ${Math.round(z.x1)}, ${mins(z.mt)}</dd></div></dl></section>`}).join('');
+    ${T.back?`<h4>Back to ${esc(origin.n)}</h4>${legHTML(T.back)}${T.lastT?`<p class="last">${T.back.none?'To catch the last train instead, leave':'Last train back: leave'} ${esc(T.rows.at(-1).p.n)} by about ${clock(T.lastT-5)}.${eveExtra(T.date)?' Trains run later than usual on this date.':''}</p>`:''}`:''}
+    <dl><div><dt>Food</dt><dd>S$${z.f0} to ${z.f1}</dd></div><div><dt>Tickets</dt><dd>${z.tk?'S$'+z.tk:'Free'}</dd></div><div><dt>Public transport${z.n1?', then a late taxi':''}</dt><dd>${z.n1?`S$${Math.round(z.pt+z.n0)} to ${Math.round(z.pt+z.n1)}`:money(z.pt)}, ${mins(z.mp)}</dd></div><div><dt>Taxi all day</dt><dd>S$${Math.round(z.x0)} to ${Math.round(z.x1)}, ${mins(z.mt)}</dd></div></dl></section>`}).join('');
   $('undo').disabled=!undo.length;
   const q=S.plan.flat(),loc=q.filter(x=>!ALL[x.id].x).length;
   $('sum').textContent=`${q.length} stops, ${loc} of them local picks${q.length-loc?' and '+(q.length-loc)+' touristy':''}`;
@@ -436,23 +1013,40 @@ let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTim
 // ---- Form ----
 const chips=(id,o,cur)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<label><input type="checkbox" id="${id}-${k}" value="${k}" ${cur.includes(k)?'checked':''}><span>${v}</span></label>`).join('');
 function fill(){
-  $('from').value=S.start;$('date').value=S.date;$('days').value=S.days;$('t0').value=S.t0;$('pace').value=S.pace;$('adults').value=S.adults;$('kidsn').value=S.kids;
+  $('from').value=S.start;$('date').value=S.date;$('days').value=S.days;$('t0').value=S.t0;$('home').value=S.home;$('max').value=S.max;$('stay').value=S.stay;$('adults').value=S.adults;$('kidsn').value=S.kids;
   document.querySelectorAll('input[name=mode]').forEach(e=>e.checked=e.value===S.mode);document.querySelectorAll('input[name=mix]').forEach(e=>e.checked=e.value===S.mix);
   chips('see',TAG,S.see);chips('eat',FTAG,S.eat);
 }
-function locate(quiet){const o=findStart($('from').value);if(!o){$('where').textContent='We could not find that. Try an MRT station, a hotel area or a 6-digit postal code.';$('where').className='bad';return false}
-  origin=o;S.start=$('from').value;const n=near(o.p)[0],w=Math.round(walkMin(n[1]));$('where').className='';$('where').textContent=`${o.n}. Nearest MRT: ${n[0]}, ${w<=25?'about '+Math.max(1,w)+' min on foot':'best reached by bus'}.${o.rough?' Position is approximate, based on the postal district.':''}`;return true}
+function locate(){const o=findStart($('from').value);if(!o){$('where').textContent=`We could not find that. Try the hotel’s name, an MRT station or a 6-digit postal code. Your plan still starts from ${origin.n}.`;$('where').className='bad';return false}
+  origin=o;S.start=o.i===undefined?$('from').value:o.n;$('from').value=S.start;const n=near(o.p)[0],w=Math.round(walkMin(n[1]));$('where').className='';$('where').textContent=`${o.kind==='Hotel'?'Hotel found':o.n}. Nearest MRT: ${n[0]}, ${w<=25?'about '+Math.max(1,w)+' min on foot':'best reached by bus'}.${o.rough?' Position is approximate, based on the postal district.':''}`;return true}
 function change(regen){if(regen){snap();generate()}draw()}
 document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!locate())return $('from').focus();snap();S.seed=(S.seed*31+17)%99991;generate();draw();toast('New itinerary ready. Stops you kept are still in it.');$('plan').scrollIntoView({block:'start'})});
-$('from').addEventListener('change',()=>{if(locate())change(1)});
+// Suggestions under the starting point field
+let opts=[],cur=-1,last='';
+const closeOpts=()=>{$('opts').hidden=true;$('from').setAttribute('aria-expanded','false');$('from').removeAttribute('aria-activedescendant');cur=-1};
+const showOpts=()=>{opts=searchStart($('from').value);if(!opts.length)return closeOpts();
+  $('opts').innerHTML=opts.map((o,i)=>`<li role="option" id="opt${i}" aria-selected="${i===cur}">${esc(o.n)}<small>${o.kind}</small></li>`).join('');$('opts').hidden=false;$('from').setAttribute('aria-expanded','true');
+  if(cur>=0){$('from').setAttribute('aria-activedescendant','opt'+cur);$('opt'+cur).scrollIntoView({block:'nearest'})}};
+const commit=()=>{closeOpts();if($('from').value===last)return;const was=origin.n;if(locate()&&origin.n!==was)change(1);last=$('from').value};
+$('from').addEventListener('focus',e=>e.target.select());
+$('from').addEventListener('input',()=>{cur=-1;showOpts()});
+$('from').addEventListener('keydown',e=>{const open=!$('opts').hidden;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!open)return showOpts();cur=e.key==='ArrowDown'?(cur+1)%opts.length:(cur<=0?opts.length:cur)-1;showOpts()}
+  else if(e.key==='Enter'){e.preventDefault();if(open&&cur>=0)$('from').value=opts[cur].n;$('from').blur()}
+  else if(e.key==='Escape')closeOpts()});
+$('from').addEventListener('blur',commit);
+$('opts').addEventListener('mousedown',e=>e.preventDefault());
+$('opts').addEventListener('click',e=>{const li=e.target.closest('li');if(li){$('from').value=opts[+li.id.slice(3)].n;$('from').blur()}});
 $('form').addEventListener('change',e=>{const t=e.target,v=t.value;
   if(t.id==='from')return;
   if(t.name==='mode'){S.mode=v;return draw()}
   if(t.id==='adults'||t.id==='kidsn'){S.adults=Math.min(12,Math.max(1,$('adults').value|0));const k=Math.min(10,Math.max(0,$('kidsn').value|0)),flip=!k!==!S.kids;S.kids=k;$('adults').value=S.adults;$('kidsn').value=k;return change(flip)}
   if(t.name==='mix')S.mix=v;
   if(t.id==='date'){if(!v||v<iso(new Date)){t.value=S.date;return toast('Choose today or a later date.')}S.date=v}
-  if(t.id==='days')S.days=+v;if(t.id==='t0')S.t0=+v;if(t.id==='pace')S.pace=v;
+  if(t.id==='days')S.days=+v;if(t.id==='max')S.max=+v;if(t.id==='stay')S.stay=+v;
+  if(t.id==='t0'||t.id==='home'){const a=+$('t0').value,b=+$('home').value;if(b&&b<a+180){$('t0').value=S.t0;$('home').value=S.home;return toast('Leave at least 3 hours between your start time and getting home.')}S.t0=a;S.home=b}
   S.see=[...$('see').querySelectorAll(':checked')].map(x=>x.value);S.eat=[...$('eat').querySelectorAll(':checked')].map(x=>x.value);
+  if(t.id==='see-night'&&t.checked){if(S.kids){toast('Nights out are left off while there are children in the group.')}else if(S.home&&S.home<1500){S.home=1620;$('home').value=1620;toast('“Home by” is now 3am so there is time for a night out. Change it if you like.')}}
   change(1)});
 $('trip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.d,j=+b.dataset.j,D=S.plan[i],a=b.dataset.a;snap();
   if(a==='del'){const [x]=D.splice(j,1);toast(ALL[x.id].n+' removed.')}
@@ -460,13 +1054,14 @@ $('trip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(a==='down')[D[j+1],D[j]]=[D[j],D[j+1]];
   if(a==='pin')D[j].pin=!D[j].pin;
   if(a==='swap'){const T=timeline(i),r=T.rows[j],prev=j?T.rows[j-1]:null,p=r.p,used=new Set(S.plan.flat().map(x=>x.id));(S.gone??=[]).push(p.id);S.gone=S.gone.slice(-12);S.gone.forEach(x=>used.add(x));
-    const t=r.from-(r.l.pt||0),ctx={pos:prev?prev.p.p:origin.p,tour:D.filter((x,k)=>k!==j&&ALL[x.id].x).length,ate:T.rows.some((x,k)=>k<j&&x.p.k2==='eat'&&x.from>660)?1:0,focus:p.k2==='do'?p.t[0]:null};
+    const t=r.from-(r.l.pt||0),ctx={pos:prev?prev.p.p:origin.p,night:p.t?.includes('night'),tour:D.filter((x,k)=>k!==j&&ALL[x.id].x).length,ate:T.rows.some((x,k)=>k<j&&x.p.k2==='eat'&&x.from>660)?1:0,focus:p.k2==='do'?p.t[0]:null};
     const meal=r.from<630?'b':r.from<960?'l':'d',go=()=>pick(p.k2,meal,t,T.date,ctx,used,p.k2==='do'?Math.max(r.to+50,t+130):0);
     let n=go();if(!n){S.gone=[];n=(used.clear(),S.plan.flat().forEach(x=>used.add(x.id)),go())}
-    if(n){D[j]={id:n.id};toast('Swapped for '+n.n+'.')}else{undo.pop();toast('Nothing else fits that time. Try more interests, or add a place from the list.')}}
+    if(n){D[j]={id:n.id,meal:D[j].meal};toast('Swapped for '+n.n+'.')}else{undo.pop();toast('Nothing else fits that time. Try more interests, or add a place from the list.')}}
   draw();const f=$('trip').querySelector(`[data-a="${a}"][data-d="${i}"][data-j="${a==='up'?j-1:a==='down'?j+1:Math.min(j,D.length-1)}"]`);f?.focus({preventScroll:true})});
+$('trip').addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT')return;snap();const x=S.plan[+t.dataset.d][+t.dataset.j];x.m=+t.value;x.pin=true;draw();$(t.id)?.focus({preventScroll:true})});
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;snap();const D=S.plan[+b.dataset.d],p=ALL[b.dataset.add],T=timeline(+b.dataset.d);
-  let at=T.rows.findIndex(r=>r.from>(p.b==='eve'?1200:p.k2==='eat'?(p.e==='b'?500:p.e.includes('l')?690:1050):p.b==='am'?600:840));if(at<0)at=D.length;
+  let at=T.rows.findIndex(r=>r.from>(p.t?.includes('night')?1700:p.b==='eve'?1200:p.k2==='eat'?(p.e==='b'?500:p.e.includes('l')?690:1050):p.b==='am'?600:840));if(at<0)at=D.length;
   D.splice(at,0,{id:p.id,pin:true});draw();toast(p.n+' added to day '+(+b.dataset.d+1)+'.')});
 $('lib').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lib=b.value;$('lib').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawList()});
 $('q').addEventListener('input',drawList);
@@ -482,9 +1077,9 @@ function makePDF(){
   doc.setFillColor(...PINK).rect(0,0,W,44,'F');y=13;text('Singapore, the local way',M,R-M,24,'bold',INK);y+=1;
   text(`${S.days} ${S.days>1?'days':'day'} from ${DN(dayDate(0))}. ${S.adults} ${S.adults>1?'adults':'adult'}${S.kids?', '+S.kids+(S.kids>1?' children':' child'):''}. Starting from ${origin.n}.`,M,R-M,10.5,'normal',INK);y=52;
   const legP=l=>{need(12);if(l.walk)return text(`Walk about ${l.pt} min`,TX,R-TX,9,'normal',SOFT),y+=3;
-    text(`Public transport ${mins(l.pt)}, ${money(l.pf)}   |   Taxi ${mins(l.tt)}, S$${Math.round(l.lo)} to ${Math.round(l.hi)}`,TX,R-TX,9,'bold',JADE);text(l.how+'.'+(l.extra?` Includes ${l.extra[0]} min for the ${l.extra[1]}.`:''),TX,R-TX,8.5,'normal',SOFT);y+=3};
+    text(`${l.none?'':`Public transport ${mins(l.pt)}, ${money(l.pf)}   |   `}Taxi ${mins(l.tt)}, S$${Math.round(l.lo)} to ${Math.round(l.hi)}`,TX,R-TX,9,'bold',JADE);if(l.none){text('Trains and buses have stopped, so take a taxi or a ride-hailing car.',TX,R-TX,8.5,'normal',SOFT);y+=3;return}text(l.how+'.'+(l.extra?` Includes ${l.extra[0]} min for the ${l.extra[1]}.`:''),TX,R-TX,8.5,'normal',SOFT);y+=3};
   S.plan.forEach((_,i)=>{const T=timeline(i),z=totals(T);if(i){y+=8;need(75)}
-    text(`Day ${i+1}`,M,R-M,18,'bold',INK);text(DN(T.date),M,R-M,10.5,'normal',SOFT);y+=4;
+    text(`Day ${i+1}`,M,R-M,18,'bold',INK);text(`${DN(T.date)}. ${T.rows.length?`Back at about ${clock(T.home)}.`:''}`,M,R-M,10.5,'normal',SOFT);y+=4;
     T.rows.forEach(r=>{legP(r.l);need(34);const top=y;
       doc.setFont('helvetica','bold').setFontSize(11);col(INK);doc.text(clock(r.from),M,top+4);doc.setFont('helvetica','normal').setFontSize(9);col(SOFT);doc.text('to '+clock(r.to),M,top+8.5);
       text(r.p.n,TX,R-TX,12.5,'bold',INK,1.32,gmap(r.p));
@@ -493,8 +1088,8 @@ function makePDF(){
       if(r.p.g)text(`${r.p.g[0].toFixed(1)} on Google${r.p.g[1]?', '+r.p.g[1].toLocaleString('en-SG')+' reviews':''}${r.p.gn?' ('+r.p.gn+')':''}`,TX,R-TX,9,'normal',SOFT);
       if(r.p.i)text(r.p.i,TX,R-TX,9,'italic',SOFT);if(r.warn)text(r.warn,TX,R-TX,9,'bold',[176,30,30]);
       y+=2;doc.setDrawColor(230,205,210).line(TX,y,R,y);y+=3});
-    if(T.back){text('Back to '+origin.n,TX,R-TX,10.5,'bold',INK);legP(T.back)}
-    need(16);y+=1;text(`Estimated for your group: food S$${z.f0} to ${z.f1}, tickets ${z.tk?'S$'+z.tk:'free'}, public transport ${money(z.pt)} or taxis S$${Math.round(z.x0)} to ${Math.round(z.x1)}.`,M,R-M,10,'bold',INK)});
+    if(T.back){text('Back to '+origin.n,TX,R-TX,10.5,'bold',INK);legP(T.back);if(T.lastT)text(`Last train back: leave by about ${clock(T.lastT-5)}.`,TX,R-TX,9,'bold',INK)}
+    need(16);y+=1;text(`Estimated for your group: food S$${z.f0} to ${z.f1}, tickets ${z.tk?'S$'+z.tk:'free'}, public transport ${money(z.pt)}${z.n1?` plus a late taxi at S$${Math.round(z.n0)} to ${Math.round(z.n1)},`:''} or taxis S$${Math.round(z.x0)} to ${Math.round(z.x1)}.`,M,R-M,10,'bold',INK)});
   y+=5;need(20);text('Travel times and fares are estimates, not live. Opening hours, prices and ratings were gathered in December 2026 and can change, so check before you go. Place names link to Google Maps.',M,R-M,8.5,'normal',SOFT);
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i).setFont('helvetica','normal').setFontSize(8);col(SOFT);doc.text(`Page ${i} of ${n}`,R,291,{align:'right'})}
   return doc;
@@ -510,7 +1105,7 @@ $('pdf').addEventListener('click',async()=>{
     if(!dl)return toast('PDF download is not available in this view. Use Copy as text instead.');
     await dl.save({filename:name,data:doc.output('blob')});toast('PDF ready.')}
   catch(e){console.error(e);toast('The PDF was not saved. Try again, or use Copy as text.')}});
-$('copy').addEventListener('click',async()=>{const o=S.plan.map((_,i)=>{const T=timeline(i);return`Day ${i+1}, ${DN(T.date)}\n`+T.rows.map(r=>`  ${r.l.walk?'Walk '+r.l.pt+' min':`Public transport ${r.l.pt} min or taxi ${r.l.tt} min`}\n${clock(r.from)} ${r.p.n} (${r.p.x?'touristy':'local pick'}, ${r.p.a})\n  ${r.p.k2==='eat'?'Order: '+r.p.d:r.p.w}`).join('\n')}).join('\n\n');
+$('copy').addEventListener('click',async()=>{const o=S.plan.map((_,i)=>{const T=timeline(i);return`Day ${i+1}, ${DN(T.date)}\n`+T.rows.map(r=>`  ${r.l.walk?'Walk '+r.l.pt+' min':r.l.none?`Taxi ${r.l.tt} min`:`Public transport ${r.l.pt} min or taxi ${r.l.tt} min`}\n${clock(r.from)} ${r.p.n} (${r.p.x?'touristy':'local pick'}, ${r.p.a})\n  ${r.p.k2==='eat'?'Order: '+r.p.d:r.p.w}`).join('\n')}).join('\n\n');
   try{await navigator.clipboard.writeText(o);toast('Itinerary copied.')}catch{toast('Your browser blocked copying.')}});
 
 // ---- Shophouse row ----
@@ -520,13 +1115,14 @@ $('copy').addEventListener('click',async()=>{const o=S.plan.map((_,i)=>{const T=
  $('row').innerHTML=Array.from({length:20},(_,i)=>h(i*120,C[i%10])).join('')}
 
 // ---- Start ----
-$('starts').innerHTML=Object.keys(START).map(k=>`<option value="${esc(k)}">`).join('');
 $('t0').innerHTML=Array.from({length:21},(_,i)=>420+i*30).map(m=>`<option value="${m}">${clock(m)}</option>`).join('');
+$('home').innerHTML='<option value="0">No limit</option>'+[...Array.from({length:15},(_,i)=>1020+i*30),1500,1560,1620,1680].map(m=>`<option value="${m}">${m===1440?'Midnight':clock(m)}</option>`).join('');
 $('srcs').innerHTML=Object.values(SRC).map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
 $('date').min=iso(new Date);
 self.claude?.hot?.snapshot?.(()=>S);
 const boot=d=>{let o=d&&d.start?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
-  S=valid(o)||DEF();fill();if(!locate()){S.start='Bugis hotels';fill();locate()}if(!S.plan||S.plan.length!==S.days)generate();draw()};
+  S=valid(o)||DEF();fill();if(!locate()){S.start='Bugis hotels';fill();locate()}
+  last=$('from').value;if(!S.plan||S.plan.length!==S.days)generate();draw()};
 self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data);
 }
 </script></body></html>

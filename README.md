@@ -17,3 +17,6 @@ In the repository, open Settings, then Pages. Choose "Deploy from a branch", pic
 - Travel times and fares are estimates.
 - Google ratings, prices and opening hours were gathered in December 2026 and do not update themselves.
 - Station and hawker centre positions come from LTA and NEA open data on data.gov.sg.
+- Hotel names come from the Singapore Tourism Board's list of licensed hotels on data.gov.sg (`const HOTELS`).
+- Last train times are in `const LAST`, gathered in December 2026. Last bus times are a general cut-off at 11.15pm, not per route. The later trains on 24 and 31 December follow the 2026 operator notices.
+- Clubs open, move and close often. The ones listed were checked in December 2026.
