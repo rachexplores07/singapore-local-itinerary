@@ -30,20 +30,21 @@ button:hover:not(:disabled){border-color:var(--jade)}button:disabled{opacity:.4;
 button.main{background:var(--jadebg);border-color:var(--jadebg);color:#fff}form .main{width:100%;margin-top:20px;font-size:17px;min-height:50px}
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.top p{flex:1 1 220px;font-weight:600}
 .day{margin-top:28px}.day>header{border-bottom:3px solid var(--ink);padding-bottom:8px}.day h2{font-size:34px}.day>header p{color:var(--soft)}
-article{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px;background:var(--blush);border-radius:12px}article.tour{background:light-dark(#fff3cf,#40300d)}
+article{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px 16px 6px;background:var(--blush);border-radius:12px}article.tour{background:light-dark(#fff3cf,#40300d)}
 .when b{display:block;font:700 19px Gabarito,sans-serif}.when span{color:var(--soft);font-size:14px}
 article h3{font-size:22px}.meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:7px 0 6px;font-size:14px;color:var(--soft)}
 .b{font-weight:700;padding:2px 9px;border-radius:5px}.loc{background:var(--jadebg);color:#fff}.tour .b,.b.tour{background:var(--gold);color:#341022}
 .rate{font-size:15px;margin-top:4px}.tip{margin-top:6px;color:var(--soft);font-size:15px}.warn{margin-top:8px;padding:8px 12px;border-radius:8px;background:light-dark(#a51c2c,#8f2130);color:#fff;font-weight:600;font-size:15px}
 .src{font-size:13px;color:var(--soft);margin-top:8px}.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.leg{margin-left:42px;padding:12px 0 12px 26px;border-left:3px dotted var(--line);font-size:14px}.leg p{color:var(--soft);margin-top:4px;max-width:70ch}.leg .walk{margin:0;font-weight:600}
-.row{display:grid;grid-template-columns:118px minmax(30px,1fr) 88px 92px;gap:10px;align-items:center;min-height:30px;color:inherit;text-decoration:none}.row:hover span{text-decoration:underline}
-.row i{display:block;height:12px}.row em{display:block;height:100%;border-radius:3px;background:var(--jade)}.tx em{background:var(--gold)}.row small{font-size:14px;color:var(--soft);white-space:nowrap}.row b{white-space:nowrap;font-weight:600}.row.on span{font-weight:700}
+.leg{margin-left:42px;padding:8px 0 8px 26px;border-left:3px dotted var(--line);font-size:15px;color:var(--soft)}.leg p{margin-top:2px;max-width:70ch}details.leg p:last-child{margin-bottom:6px}.leg a{display:inline-block;padding:6px 14px 6px 0}
+summary{cursor:pointer;display:flex;align-items:center;list-style:none;min-height:44px;width:fit-content}summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:7px;height:7px;margin:-4px 4px 0 10px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}[open]>summary::after{margin-top:4px;transform:rotate(225deg)}summary:hover{text-decoration:underline}
+.ways{display:flex;flex-wrap:wrap;gap:0 18px}.leg summary:hover{text-decoration:none}[open].more-of{padding-bottom:10px}.way.on{color:var(--ink)}.way b{margin-inline:3px}@media(max-width:600px){.leg{font-size:14px}.ways{gap:0 12px}.leg summary::after{margin-left:6px}.way b{margin-inline:1px}}
+.more-of{margin-top:2px;font-size:15px}.more-of summary{color:var(--jade);font-weight:600}.more-of p{color:var(--soft)}.more-of .src{margin-top:12px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tip.short{color:light-dark(#a51c2c,#ff9aa5);font-weight:600}
 .combo{position:relative}#opts{position:absolute;z-index:5;left:0;right:0;top:50px;margin:0;padding:4px;list-style:none;background:var(--field);border:1.5px solid var(--line);border-radius:9px;box-shadow:0 8px 24px #34102233;max-height:320px;overflow:auto}#opts li{padding:10px;border-radius:6px;cursor:pointer;line-height:1.25}#opts li:hover,#opts [aria-selected=true]{background:var(--jadebg);color:#fff}#opts small{display:block;font-size:13px;opacity:.8}
 .last{font-weight:600;margin-top:4px;font-size:15px}.fit{padding:12px 0 2px;font-weight:600}.stay{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:15px}.stay label{font-weight:600}.stay select{width:auto;height:44px}.stay span{color:var(--soft);font-size:14px}.stay .short{color:light-dark(#a51c2c,#ff9aa5);font-weight:600}
 .gap{margin:0 0 12px 71px;font-size:14px;font-weight:600}h4{font-size:18px;margin:18px 0 0}.day h4+.leg{margin-left:0;padding-left:0;border:0}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 0;padding-top:14px;border-top:1.5px solid var(--line)}dt{font-size:14px;color:var(--soft)}dd{margin:0;font-weight:700}.empty{padding:24px 0}
-@media(max-width:600px){article{grid-template-columns:minmax(0,1fr);gap:6px}.when{display:flex;gap:8px;align-items:baseline}.leg{margin-left:10px;padding-left:14px}.gap{margin-left:27px}.row{grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;padding-block:4px}.row i{grid-column:1/-1;grid-row:2;height:8px}form{padding:16px}}
+@media(max-width:600px){article{grid-template-columns:minmax(0,1fr);gap:6px}.when{display:flex;gap:8px;align-items:baseline}.leg{margin-left:10px;padding-left:14px}.gap{margin-left:27px}form{padding:16px}}
 .more{background:var(--pink)}.more .wrap{padding-block:36px 44px}.more h2,.about h2{font-size:32px}.more>.wrap>p{margin:8px 0 16px;max-width:65ch}
 #lib{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#lib [aria-pressed=true],.acts [aria-pressed=true]{background:var(--jadebg);border-color:var(--jadebg);color:#fff}#q{max-width:380px}
 #list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}#list li{background:var(--bg);border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;font-size:15px}#list h3{font-size:19px}
@@ -965,15 +966,20 @@ const stars=p=>p.g?`<span class="g"><b>${p.g[0].toFixed(1)}</b> on Google${p.g[1
 const price=p=>p.k2==='eat'?`S$${p.$[0]} to ${p.$[1]} a person`:p.F?(p.F==='ticketed'?'Ticketed':p.F):p.$?`About S$${p.$} an adult`:'Free';
 const badge=p=>p.x?'<span class="b tour">Touristy</span>':'<span class="b loc">Local pick</span>';
 const srcs=p=>p.s.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>`).join(', ');
-function legHTML(l){
-  if(l.walk)return`<div class="leg"><p class="walk">Walk about ${l.pt} min</p></div>`;
-  const lateTaxi=l.at>=1440;
-  const m=Math.max(l.pt,l.tt,1),save=l.pt-l.tt;
-  const say=save<=8?'Take public transport. It is almost as quick.':save>=25?`A taxi saves about ${save} min.`:`A taxi is about ${save} min quicker.`;
-  const bar=(c,n,t,f,u)=>`<a class="row ${c}${(S.mode==='taxi')===(c==='tx')?' on':''}" href="${u}" target="_blank" rel="noopener" aria-label="${n}, about ${t} min, ${f}. Open live directions in Google Maps"><span>${n}</span><i><em style="width:${Math.max(6,t/m*100)}%"></em></i><b>${mins(t)}</b><small>${f}</small></a>`;
-  const tx=bar('tx','Taxi',l.tt,`S$${Math.round(l.lo)} to ${Math.round(l.hi)}`,gdir(l.from,l.to,'driving')),wk=walkMin(km(l.from.p,l.to.p));
-  if(l.none)return`<div class="leg">${tx}<p><b>Trains and buses have stopped, so take a taxi or a ride-hailing car.</b> ${lateTaxi?'The fare includes the 50% midnight to 6am surcharge. ':''}Ride-hailing prices can jump when the clubs close.${wk<=35?` You could also walk in about ${Math.round(wk)} min.`:''} Trains start again at about 5.30am, or a little later on Sundays.</p></div>`;
-  return`<div class="leg">${bar('pt','Public transport',l.pt,money(l.pf),gdir(l.from,l.to,'transit'))}${tx}<p>${esc(l.how)}.${l.extra?' Both include '+l.extra[0]+' min for the '+esc(l.extra[1])+'.':''} ${say}</p></div>`;
+// Which details are open, so they stay open when the plan is redrawn
+const opened=new Set;
+const fold=(key,cls,sum,body)=>`<details class="${cls}" data-k="${key}"${opened.has(key)?' open':''}><summary>${sum}</summary>${body}</details>`;
+// One line for each trip. The route, advice and map links are inside.
+function legHTML(l,key){
+  if(l.walk)return`<div class="leg"><p>Walk <b>${l.pt} min</b></p></div>`;
+  const save=l.pt-l.tt,cab=`S$${Math.round(l.lo)} to ${Math.round(l.hi)}`,wk=walkMin(km(l.from.p,l.to.p));
+  const link=(m,t)=>`<a href="${gdir(l.from,l.to,m)}" target="_blank" rel="noopener">${t}</a>`;
+  if(l.none)return fold(key,'leg',`<span class="ways"><span class="way on">Taxi <b>${mins(l.tt)}</b> ${cab}</span><span class="way">Trains and buses have stopped</span></span>`,
+    `<p>Take a taxi or a ride-hailing car. ${l.at>=1440?'The fare includes the 50% midnight to 6am surcharge. ':''}Ride-hailing prices can jump when the clubs close.${wk<=35?` You could also walk in about ${Math.round(wk)} min.`:''} Trains start again at about 5.30am, or a little later on Sundays.</p><p>${link('driving','Taxi route on Google Maps')}</p>`);
+  const rail=/ Line /.test(l.how),name=rail?(/bus/i.test(l.how)?'Train and bus':'Train'):'Bus',tx=S.mode==='taxi';
+  const say=save<=8?'Public transport is almost as quick as a taxi.':save>=25?`A taxi saves about ${save} min.`:`A taxi is about ${save} min quicker.`;
+  const ways=[`<span class="way${tx?'':' on'}">${name} <b>${mins(l.pt)}</b> ${money(l.pf)}</span>`,`<span class="way${tx?' on':''}">Taxi <b>${mins(l.tt)}</b> ${cab}</span>`];if(tx)ways.reverse();
+  return fold(key,'leg',`<span class="ways">${ways.join("")}</span>`,`<p>${esc(l.how)}.${l.extra?' Both include '+l.extra[0]+' min for the '+esc(l.extra[1])+'.':''} ${say}</p><p>${link('transit','Public transport on Google Maps')} ${link('driving','Taxi route on Google Maps')}</p>`);
 }
 const DN=d=>d.toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'long'});
 function totals(T){let f0=0,f1=0,tk=0,pt=0,x0=0,x1=0,mp=0,mt=0,n0=0,n1=0;const n=S.adults+S.kids;
@@ -986,14 +992,15 @@ function draw(){
     return`<section class="day" aria-labelledby="d${i}"><header><h2 id="d${i}">Day ${i+1}</h2><p>${DN(T.date)}, starting ${clock(S.t0)} from ${esc(origin.n)}</p></header>
     ${!T.rows.length?'':S.home&&T.home>S.home?`<p class="warn">You would get back at about ${clock(T.home)}, later than your ${clock(S.home)} limit. Shorten or remove a stop.</p>`:`<p class="fit">Back at about ${clock(T.home)}. ${mins(Math.round(T.see/5)*5)} at ${T.n} ${T.n===1?'activity':'activities'}, ${mins(S.mode==='taxi'?z.mt:z.mp)} travelling.</p>`}
     ${T.rows.length?'':'<p class="empty">Nothing planned yet. Add places from the list below.</p>'}
-    ${T.rows.map((r,j)=>`${legHTML(r.l)}${r.gap>=30?`<p class="gap">Free time, about ${mins(Math.round(r.gap/5)*5)}</p>`:''}<article class="${r.p.x?'tour':''}"><div class="when"><b>${clock(r.from)}</b><span>to ${clock(r.to)}</span></div><div class="what">
-      <h3>${esc(r.p.n)}</h3><p class="meta">${badge(r.p)}<span>${esc(r.p.a)}</span><span>${price(r.p)}</span>${r.p.M?'<span>MICHELIN-listed stall</span>':''}</p>
-      <p>${r.p.k2==='eat'?'<b>Order:</b> '+esc(r.p.d)+'.':esc(r.p.w)}</p>${stars(r.p)?'<p class="rate">'+stars(r.p)+'</p>':''}
-      ${r.p.i?`<p class="tip">${esc(r.p.i)}</p>`:''}${r.warn?`<p class="warn">${r.warn}</p>`:''}
-      <div class="stay"><label for="m${i}-${j}">Time here</label><select id="m${i}-${j}" data-d="${i}" data-j="${j}">${stays(r.to-r.from)}</select>${r.p.k2==='do'?`<span${r.to-r.from<r.p.m*.7?' class="short"':''}>${r.to-r.from<r.p.m*.7?'Shorter than most visits, which take':'Most visits take'} about ${mins(r.p.m)}</span>`:''}</div>
-      <p class="src">Sources: ${srcs(r.p)}. <a href="${gmap(r.p)}" target="_blank" rel="noopener">See it on Google Maps</a></p>
-      <div class="acts"><button data-a="swap" data-d="${i}" data-j="${j}">Swap</button><button data-a="pin" data-d="${i}" data-j="${j}" aria-pressed="${!!r.s.pin}">${r.s.pin?'Kept':'Keep'}</button><button data-a="up" data-d="${i}" data-j="${j}" ${j?'':'disabled'}>Earlier</button><button data-a="down" data-d="${i}" data-j="${j}" ${j<T.rows.length-1?'':'disabled'}>Later</button><button data-a="del" data-d="${i}" data-j="${j}" aria-label="Remove ${esc(r.p.n)}">Remove</button></div></div></article>`).join('')}
-    ${T.back?`<h4>Back to ${esc(origin.n)}</h4>${legHTML(T.back)}${T.lastT?`<p class="last">${T.back.none?'To catch the last train instead, leave':'Last train back: leave'} ${esc(T.rows.at(-1).p.n)} by about ${clock(T.lastT-5)}.${eveExtra(T.date)?' Trains run later than usual on this date.':''}</p>`:''}`:''}
+    ${T.rows.map((r,j)=>{const p=r.p,at=`data-d="${i}" data-j="${j}"`,short=p.k2==='do'&&r.to-r.from<p.m*.7,late=p.t?.includes('night');
+      return`${legHTML(r.l,'leg'+i+p.id)}${r.gap>=30?`<p class="gap">Free time, about ${mins(Math.round(r.gap/5)*5)}</p>`:''}<article class="${p.x?'tour':''}"><div class="when"><b>${clock(r.from)}</b><span>to ${clock(r.to)}</span></div><div class="what">
+      <h3>${esc(p.n)}</h3><p class="meta">${badge(p)}<span>${esc(p.a)}</span><span>${price(p)}</span>${p.g?`<span><b>${p.g[0].toFixed(1)}</b> on Google</span>`:''}${r.s.pin?'<span><b>Kept</b></span>':''}</p>
+      <p>${p.k2==='eat'?'<b>Order:</b> '+esc(p.d)+'.':esc(p.w)}</p>${late&&p.i?`<p class="tip">${esc(p.i)}</p>`:''}${r.warn?`<p class="warn">${r.warn}</p>`:''}${short?`<p class="tip short">Shorter than most visits, which take about ${mins(p.m)}.</p>`:''}
+      ${fold(p.id,'more-of',`Change or see details<span class="vh"> for ${esc(p.n)}</span>`,`${!late&&p.i?`<p>${esc(p.i)}</p>`:''}${p.g&&p.g[1]||p.M?`<p>${[p.g&&p.g[1]?stars(p):'',p.M?'MICHELIN-listed stall':''].filter(Boolean).join('. ')}.</p>`:''}
+      <div class="stay"><label for="m${i}-${j}">Time here</label><select id="m${i}-${j}" ${at}>${stays(r.to-r.from)}</select>${p.k2==='do'?`<span>Most visits take about ${mins(p.m)}</span>`:''}</div>
+      <div class="acts"><button data-a="swap" ${at}>Swap</button><button data-a="pin" ${at} aria-pressed="${!!r.s.pin}">${r.s.pin?'Kept':'Keep'}</button><button data-a="up" ${at} ${j?'':'disabled'}>Earlier</button><button data-a="down" ${at} ${j<T.rows.length-1?'':'disabled'}>Later</button><button data-a="del" ${at} aria-label="Remove ${esc(p.n)}">Remove</button></div>
+      <p class="src"><a href="${gmap(p)}" target="_blank" rel="noopener">See it on Google Maps</a>. Recommended by ${srcs(p)}.</p>`)}</div></article>`}).join('')}
+    ${T.back?`<h4>Back to ${esc(origin.n)}</h4>${legHTML(T.back,'back'+i)}${T.lastT?`<p class="last">${T.back.none?'To catch the last train instead, leave':'Last train back: leave'} ${esc(T.rows.at(-1).p.n)} by about ${clock(T.lastT-5)}.${eveExtra(T.date)?' Trains run later than usual on this date.':''}</p>`:''}`:''}
     <dl><div><dt>Food</dt><dd>S$${z.f0} to ${z.f1}</dd></div><div><dt>Tickets</dt><dd>${z.tk?'S$'+z.tk:'Free'}</dd></div><div><dt>Public transport${z.n1?', then a late taxi':''}</dt><dd>${z.n1?`S$${Math.round(z.pt+z.n0)} to ${Math.round(z.pt+z.n1)}`:money(z.pt)}, ${mins(z.mp)}</dd></div><div><dt>Taxi all day</dt><dd>S$${Math.round(z.x0)} to ${Math.round(z.x1)}, ${mins(z.mt)}</dd></div></dl></section>`}).join('');
   $('undo').disabled=!undo.length;
   const q=S.plan.flat(),loc=q.filter(x=>!ALL[x.id].x).length;
@@ -1057,8 +1064,9 @@ $('trip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
     const t=r.from-(r.l.pt||0),ctx={pos:prev?prev.p.p:origin.p,night:p.t?.includes('night'),tour:D.filter((x,k)=>k!==j&&ALL[x.id].x).length,ate:T.rows.some((x,k)=>k<j&&x.p.k2==='eat'&&x.from>660)?1:0,focus:p.k2==='do'?p.t[0]:null};
     const meal=r.from<630?'b':r.from<960?'l':'d',go=()=>pick(p.k2,meal,t,T.date,ctx,used,p.k2==='do'?Math.max(r.to+50,t+130):0);
     let n=go();if(!n){S.gone=[];n=(used.clear(),S.plan.flat().forEach(x=>used.add(x.id)),go())}
-    if(n){D[j]={id:n.id,meal:D[j].meal};toast('Swapped for '+n.n+'.')}else{undo.pop();toast('Nothing else fits that time. Try more interests, or add a place from the list.')}}
-  draw();const f=$('trip').querySelector(`[data-a="${a}"][data-d="${i}"][data-j="${a==='up'?j-1:a==='down'?j+1:Math.min(j,D.length-1)}"]`);f?.focus({preventScroll:true})});
+    if(n){if(opened.has(p.id))opened.add(n.id);D[j]={id:n.id,meal:D[j].meal};toast('Swapped for '+n.n+'.')}else{undo.pop();toast('Nothing else fits that time. Try more interests, or add a place from the list.')}}
+  draw();const f=$('trip').querySelector(`[data-a="${a}"][data-d="${i}"][data-j="${a==='up'?j-1:a==='down'?j+1:Math.min(j,D.length-1)}"]`);const box=f?.closest('details');(box&&!box.open?box.querySelector('summary'):f)?.focus({preventScroll:true})});
+$('trip').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)opened[e.target.open?'add':'delete'](k)},true);
 $('trip').addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT')return;snap();const x=S.plan[+t.dataset.d][+t.dataset.j];x.m=+t.value;x.pin=true;draw();$(t.id)?.focus({preventScroll:true})});
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;snap();const D=S.plan[+b.dataset.d],p=ALL[b.dataset.add],T=timeline(+b.dataset.d);
   let at=T.rows.findIndex(r=>r.from>(p.t?.includes('night')?1700:p.b==='eve'?1200:p.k2==='eat'?(p.e==='b'?500:p.e.includes('l')?690:1050):p.b==='am'?600:840));if(at<0)at=D.length;
