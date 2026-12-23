@@ -666,6 +666,8 @@ const SRC={
  e1:['Eatbook: 75 local dishes','https://eatbook.sg/best-singapore-food/'],
  e2:['Eatbook: 2-day food guide','https://eatbook.sg/singapore-food-guide-for-tourists/'],
  e3:['Eatbook: best eateries of 2026','https://eatbook.sg/best-eateries-singapore-2026/'],
+ h3:['Seth Lui: Bedok 85','https://sethlui.com/bedok-85-fengshan-food-centre-singapore/'],
+ fs:['Kopitiam: Bedok 85','https://kopitiam.com.sg/2026/04/17/85-fengshan-food-centre-must-try-hawker-stalls-at-bedok/'],
  h1:['Seth Lui: best hawker stalls of 2026','https://sethlui.com/best-hawker-stalls-2026-food-guide-singapore/'],
  h2:['Seth Lui: 30 local foods','https://sethlui.com/best-local-famous-foods-to-eat-singapore/'],
  m1:['Miss Tam Chiak: Heng Kee','https://www.misstamchiak.com/heng-kee-laksa-prawn-noodle/'],
@@ -798,6 +800,7 @@ const EAT=[
  {id:'tekka',n:'Tekka Centre',a:'Little India',p:[1.3062,103.8506],f:['hawker','indian'],e:'bld',d:'Biryani, thosai, 545 Whampoa prawn noodles (weekdays only)',o:[7,20],$:[4,8],g:[4.2,22995],s:['ta5','wm','sm']},
  {id:'amoy',n:'Amoy Street Food Centre',a:'Tanjong Pagar',p:[1.2792,103.8466],f:['hawker'],e:'l',d:'A Noodle Story, Han Kee fish soup',o:[10.5,15],c:[0,6],$:[6,18],g:[4.2,6380],M:1,s:['e1','h2','ta4','sl','bt','sm']},
  {id:'chompchomp',n:'Chomp Chomp Food Centre',a:'Serangoon Gardens',p:[1.3642,103.8665],f:['hawker','seafood','supper'],e:'d',d:'Barbecued stingray, Hokkien mee, chicken wings, sugar cane juice',o:[17,24],$:[8,20],g:[4.2,4575],s:['h2','mb','bt']},
+ {id:'bedok85',n:'Bedok 85 (Fengshan Market and Food Centre)',a:'Bedok',p:[1.3321,103.9388],f:['hawker','seafood','supper'],e:'d',d:'Hokkien mee at Ah Bee (#01-43, until 8.30pm), then bak chor mee, oyster omelette or barbecued stingray for supper',o:[16,24],$:[5,15],off:[['2026-12-28','2026-12-29'],['2027-02-22','2027-02-23']],by:'Singapore',s:['h3','fs']},
  {id:'whampoa',n:'Whampoa Makan Place',a:'Whampoa',p:[1.3231,103.8550],f:['hawker'],e:'l',d:'Singapore Fried Hokkien Mee, Hoover Rojak (closed Mondays and Tuesdays)',o:[10,20],$:[4,8],g:[4.2,4894],M:1,s:['h2','mb','sl','sm']},
  {id:'adam',n:'Adam Road Food Centre',a:'Bukit Timah',p:[1.3242,103.8142],f:['hawker','malay'],e:'bl',d:'Selera Rasa nasi lemak (closed Fridays)',o:[7,21],c:[5],$:[4,8],g:[4.1,7553],s:['mb','bt','sm']},
  {id:'tpwest',n:'Toa Payoh West Market',a:'Toa Payoh',p:[1.3381,103.8447],f:['hawker'],e:'bl',d:'Chey Sua carrot cake, Come Daily Hokkien prawn mee',o:[7,13],c:[1,2],$:[3,7],g:[4.2,649],gn:'Come Daily',M:1,s:['h2','sl','sm','wh']},
@@ -992,7 +995,7 @@ const homeAt=()=>S.home||(nightOut()?1740:1439);
 const dinnerAt=()=>Math.max(1020,Math.min(1070,homeAt()-110));
 const kidMode=()=>S.kids>0||S.see.includes('kids');
 // Local food and activity guides. Places they recommend come up more often, touristy ones aside.
-const GUIDES=new Set(['tf','tu','tn','tw','th','e1','e2','e3','h1','h2','m1','m2','m3']);
+const GUIDES=new Set(['tf','tu','tn','tw','th','e1','e2','e3','h1','h2','h3','m1','m2','m3']);
 function score(p,kind,ctx){
   let v=rand()*2.4+(p.g?(p.g[0]-4)*2.5:.5)+(p.x||!p.s?0:Math.min(2,p.s.filter(k=>GUIDES.has(k)).length))-km(ctx.pos,p.p)*(kind==='do'?ctx.close?.8:.2:.95)-km(origin.p,p.p)*(kind==='do'?.06:.1);
   if(ctx.night)return v+(p.t.includes('night')?0:-1e9)+((p.o[0]>=22)===(homeAt()>=1530)?5:0)+(p.x?S.mix==='mix'?0:-2:0);
@@ -1387,7 +1390,7 @@ const boot=d=>{let o=d&&d.start?d:null;if(!o)try{o=JSON.parse(localStorage.getIt
   last=$('from').value;if(!S.plan||S.plan.length!==S.days)generate();draw()};
 self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data);
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='598625dbf980';
+const BUILD='35d19a554930';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{
