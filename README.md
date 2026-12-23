@@ -36,3 +36,4 @@ In the repository, open Settings, then Pages. Choose "Deploy from a branch", pic
 - `CHECKED` is when all places were last checked. `ck:'January 2027'` on a place overrides it.
 - Use `s:[]` if no guide or article recommends the place.
 - PDFs are made with jsPDF 4.2.1 (MIT licence), kept in `vendor/` so the site does not depend on an outside service for it. Check now and then for a newer release with security fixes.
+- Visitor counting is off until a GoatCounter site code is put in `const COUNTER` near the end of `index.html`.
