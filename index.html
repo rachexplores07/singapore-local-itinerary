@@ -794,7 +794,7 @@ const EAT=[
  {id:'mohgan',n:'Mr & Mrs Mohgan’s Crispy Roti Prata',a:'Joo Chiat',p:[1.3098,103.9020],f:['indian'],e:'bl',d:'Plain, egg or coin prata',o:[6.5,13.5],c:[3],$:[3,8],s:['e2','h2']},
  {id:'janggut',n:'Janggut Laksa, Roxy Square',a:'Katong',p:[1.3044,103.9041],f:['peranakan'],e:'l',d:'Nyonya laksa, from about S$6',o:[10.5,16.5],$:[6,9],s:['e2','h2']},
  {id:'berempah',n:'Berempah Bros, Beauty World Food Centre',a:'Beauty World',p:[1.3424,103.7764],f:['hawker','malay'],e:'ld',d:'Ayam berempah, spiced fried chicken with rice, about S$7.50',o:[10,21],$:[8,13],s:['e2','h1']},
- {id:'britishhainan',n:'British Hainan',a:'Tiong Bahru',p:[1.2843,103.8325],f:['zichar'],e:'ld',d:'Hainanese pork chop, curry rice or oxtail stew',o:[11,21.5],z:[14.5,17.5],c:[1],$:[18,35],s:['hw']},
+ {id:'britishhainan',n:'British Hainan Heritage Kobi Diam',a:'Tiong Bahru',p:[1.2843,103.8325],f:['zichar'],e:'ld',d:'Hainanese pork chop, curry rice or oxtail stew',o:[11,21.5],z:[14.5,17.5],c:[1],$:[18,35],g:[4.5,1695],s:['hw']},
  {id:'goldenmile',n:'Golden Mile Food Centre',a:'Kampong Glam',p:[1.3029,103.8639],f:['hawker','malay','supper'],e:'ld',d:'Sup tulang merah at Haji Kadir, a red bone marrow stew, or Dragon Curry at lunch (closed Tuesdays)',o:[11.5,22.5],$:[6,15],off:[['2027-01-18','2027-01-19']],s:['h1','tn']},
  {id:'ctcomplex',n:'Chinatown Complex Food Centre',a:'Chinatown',p:[1.2823,103.8429],f:['hawker'],also:['shopping'],e:'l',d:'Popcorn chicken nasi lemak at Warmhouse (#02-223), wah kueh at Ah Kong (#02-116)',o:[10.5,14],c:[0,1,2],$:[5,9],off:[['2027-03-29','2027-03-31']],s:['h1','e1','tn']},
  {id:'cheffoong',n:'Chef Foong Noodles, Pasir Panjang Food Centre',a:'Pasir Panjang',p:[1.2757,103.7916],f:['hawker'],e:'ld',d:'Dry curry chicken noodles or pig’s organ noodle soup',o:[10,19],$:[4,8],off:[['2027-02-22','2027-02-22']],s:['h1']},
@@ -887,7 +887,7 @@ function rank(list,q,max=8){
     return{x,v}}).filter(o=>o.v>0).sort((a,b)=>b.v-a.v||a.x.i-b.x.i).slice(0,max).map(o=>o.x)}
 const searchStart=(q,max)=>rank(START,q,max);
 // Other names people use for a place
-const ALSO={gbtb:'gardens by the bay flower dome cloud forest',supertree:'gardens by the bay supertree grove garden rhapsody',spectra:'merlion',oceanarium:'sea aquarium',jewel:'rain vortex',uss:'uss',skypark:'mbs',satayst:'lau pa sat',ubin:'chek jawa'};
+const ALSO={britishhainan:'kopi tiam kopitiam',gbtb:'gardens by the bay flower dome cloud forest',supertree:'gardens by the bay supertree grove garden rhapsody',spectra:'merlion',oceanarium:'sea aquarium',jewel:'rain vortex',uss:'uss',skypark:'mbs',satayst:'lau pa sat',ubin:'chek jawa'};
 const WISH=Object.values(ALL).filter(p=>!p.hide).map((p,i)=>{const w=words(p.n);return{id:p.id,n:p.n,i,j:w.join(''),l:w,w:[...w,...words((ALSO[p.id]||'')+' '+(p.d||''))],kind:p.br?'Eat, the branch closest to your route':(p.k2==='eat'?'Eat':p.kind||'See and do')+', '+p.a}});
 function findStart(q){
   const exact=START.find(x=>x.n===q);if(exact)return exact;
@@ -1478,7 +1478,7 @@ const count=()=>{
 };
 count();addEventListener('hashchange',count);$('counted').hidden=!COUNTER;
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='a1ae20963fe1';
+const BUILD='64a96538a57c';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{
