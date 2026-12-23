@@ -57,7 +57,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 .hint{margin-top:10px}.hint button{border:0;background:none;padding:0;color:var(--jade);font-size:inherit;text-decoration:underline;text-underline-offset:3px}
 .add{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.add span{font-weight:600;margin-right:4px}.in{font-weight:700;color:var(--jade)}
 .about .wrap{padding-block:36px 56px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:16px}.about h4{font-size:20px;margin-bottom:8px}.about .big{font-size:26px;margin-top:36px}.about .big+p{margin-top:6px}.fresh{margin-top:18px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;max-width:75ch}.fresh b{font-size:19px}.about p+p{margin-top:10px}.about ul{margin:14px 0 0;padding-left:18px;font-size:15px;columns:3 280px;column-gap:28px}.about li{break-inside:avoid;margin-bottom:5px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;width:max-content;max-width:calc(100vw - 32px);z-index:9}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;width:max-content;max-width:calc(100vw - 32px);z-index:9}#toast button{margin-left:10px;border:0;background:none;color:inherit;padding:0 6px;text-decoration:underline;text-underline-offset:3px}
 .tabs{border-bottom:1.5px solid var(--line)}.tabs .wrap{display:flex;gap:26px}.tabs a{display:flex;align-items:center;min-height:52px;font-weight:600;font-size:17px;color:var(--soft);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1.5px}.tabs a:hover{color:var(--ink)}.tabs [aria-current]{color:var(--ink);border-color:var(--jade)}@media(max-width:600px){.tabs .wrap{gap:16px}.tabs a{font-size:14px;white-space:nowrap}}
 .bill{margin-top:14px;padding-top:16px;border-top:1.5px solid var(--line)}.bill h4{margin:0}.bill{margin-top:20px}.bill .sum{font-size:18px;margin-top:6px}.bill .sum b{font-size:20px}.bill .note{margin-top:2px}.bill dl{border:0;padding-top:4px}.bill dl+.note{margin-top:8px}
 .go .wrap{padding-block:32px 40px}.go h2{font-size:34px;outline:0}.lead{font-size:17px;max-width:65ch;margin-top:8px}.go h3,.ride h3{font-size:22px;margin:0 0 8px}.map{margin:20px 0 30px}.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:9px;background:var(--jadebg);color:#fff;font-weight:600;font-size:17px;text-decoration:none}.btn:hover{text-decoration:underline}.go h4,.ride h4{margin:0;font-size:20px}
@@ -91,7 +91,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <h3 class="big">How the numbers are worked out</h3><div class="cols">
 <div><h4>Travel times are estimates</h4><p>Public transport times follow the MRT map, with allowances for walking, waiting, changing lines and buses. Taxi times use typical road speeds and the metered fare, including peak, city and airport surcharges. Bookings, road tolls and ride-hailing prices can differ.</p><p>Tap a trip to see the route and open live directions in Google Maps. MRT and bus fares are the adult card fares from 26 December 2026. The map includes the stations opening that day.</p></div>
 <div><h4>Getting home late</h4><p>Last trains leave most city stations between about 11.30pm and 12.30am, depending on the line and direction. The plan checks each part of the trip against the operators’ last train times, and allows extra on Christmas Eve and New Year’s Eve. It treats buses as finished from 11.15pm, although some routes run later.</p><p>The old NightRider and Nite Owl night buses were withdrawn in 2022. From midnight to 6am, metered taxis add 50%. Check the board at the station on the night.</p></div>
-<div><h4>Time at each place</h4><p>Visit lengths are typical ones, checked against travel guides for the big sights and estimated for smaller stops. Change the time on any stop and the rest of the day moves with it. You can also add a stop after any other, or replace one you remove. To stay in one area, open “What else is nearby?” on any stop. Places within about a 20-minute walk come first, then short rides. “Home by” includes the trip back to where you started, and meals don’t count as activities.</p><p>Hotels come from the Singapore Tourism Board’s list of licensed hotels. For a home stay or serviced apartment, use its postal code.</p></div>
+<div><h4>Time at each place</h4><p>Visit lengths are typical ones, checked against travel guides for the big sights and estimated for smaller stops. Change the time on any stop and the rest of the day moves with it. You can also add a stop after any other, swap one for another, or remove it. To stay in one area, open “What else is nearby?” on any stop. Places within about a 20-minute walk come first, then short rides. “Home by” includes the trip back to where you started, and meals don’t count as activities.</p><p>Hotels come from the Singapore Tourism Board’s list of licensed hotels. For a home stay or serviced apartment, use its postal code.</p></div>
 <div><h4>Must-visit places</h4><p>Places you ask for go in first, on a day when they are open and near your other stops. The rest of the plan is filled in around them. For chains, the plan uses the branch closest to that day’s route.</p><p>Positions of chains, malls and other extra places are <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>. “Search the map” sends the words you typed to OpenStreetMap’s search service.</p></div>
 <div><h4>Ratings and hours can change</h4><p>Google ratings are copies taken from travel and food guides in late 2026, not a live feed. Hours and prices were last refreshed in <span class="checked"></span>. Some hours are typical for the place, since individual stalls keep their own times. Check anything you would hate to miss, especially around public holidays.</p><p>“Touristy” marks places visitors make up much of the crowd. It is our own judgement, not a rating.</p></div>
 <div><h4>What “Local pick” means</h4><p>Somewhere people living here go regularly, not mainly for visitors. We go by local guides, travel forums and suggestions from people who use this site. Singaporeans won’t all agree on what counts as local, so treat it as a starting point.</p><p>“Trending” marks food people are queuing for or talking about now, taken from recent food guides. We note when each one was added, because crazes fade.</p><p>Suggestions sent through the form are checked by a person. Places that several people suggest come first, and adverts are left out. <a href="https://docs.google.com/forms/d/e/1FAIpQLSfFOLZSDjUzr_QqDsWQ-Ma-cGwd8rnts2H_j4Fq678g9HwpxA/viewform" target="_blank" rel="noopener">Suggest a place</a>.</p></div>
@@ -1243,24 +1243,29 @@ function nearHTML(T,i,j){
   return panel('near-'+T.rows[j].p.id,'near',part('do','Things to do','activity')+part('eat','Food','meal'))}
 // ---- Adding or replacing a stop at one point in the day ----
 function slotHTML(i,j){if(!slot||slot.d!==i||slot.j!==j)return'';
-  return`<section class="slot" id="slot" aria-label="${slot.swap?'Replace':'Add'} a stop"><h4>${slot.swap?`Replace ${esc(slot.name)} with…`:slot.name?`Add a stop after ${esc(slot.name)}`:'Add a stop'}</h4>
+  return`<section class="slot" id="slot" aria-label="${slot.swap?'Swap':'Add'} a stop"><h4>${slot.swap?`Swap ${esc(slot.name)} for…`:slot.name?`Add a stop after ${esc(slot.name)}`:'Add a stop'}</h4>
     ${slot.ideas.length?`<div class="ideas">${slot.ideas.map(id=>`<button data-idea="${id}"><b>${esc(ALL[id].n)}</b><small>${esc(ALL[id].k2==='eat'?ALL[id].d||'Food':ALL[id].a)}</small></button>`).join('')}</div>`:''}
     <label class="l" for="sq">${slot.ideas.length?'Or name your own place':'Name a place'}</label><div class="combo"><input id="sq" role="combobox" aria-expanded="false" aria-controls="sopts" aria-autocomplete="list" aria-describedby="ssay" autocomplete="off" placeholder="Ya Kun, a cafe, a mall"><ul id="sopts" class="opts" role="listbox" aria-label="Matching places" hidden></ul></div><p id="ssay" class="note" role="status">For a chain, you get the branch closest to this part of your day.</p>
-    <button data-a="shut">${slot.swap?'Leave it out':'Cancel'}</button></section>`}
+    ${slot.swap&&slot.ideas.length?'<button data-a="more">Show other ideas</button> ':''}<button data-a="shut">${slot.swap?`Keep ${esc(slot.name)}`:'Cancel'}</button></section>`}
 // A few places that suit this time and spot
-function ideasFor(d,j,like){const T=timeline(d),prev=T.rows[j-1],next=T.rows[j],t=prev?prev.to+10:S.t0,pos=prev?prev.p.p:origin.p;
+// 'like' is the stop being swapped, still in the plan at position j, so suggestions match its kind and time
+function ideasFor(d,j,like){const T=timeline(d),prev=T.rows[j-1],next=T.rows[j],t=like?next.from-(next.l.pt||0):prev?prev.to+10:S.t0,pos=prev?prev.p.p:origin.p;
   const used=new Set([...S.plan.flat().map(x=>x.id),...S.gone||[]]),out=[],night=!!like?.t?.includes('night')||!like&&nightOut()&&t>=1260;
-  const ctx={pos,night,close:1,tour:T.rows.filter(r=>r.p.x).length,ate:T.rows.some((r,k)=>k<j&&r.p.k2==='eat'&&r.from>660)?1:0,focus:like?.k2==='do'?like.t[0]||null:null};
-  const get=(kind,n)=>{while(n-->0){const p=pick(kind,t<630?'b':t<960?'l':'d',t,T.date,ctx,used,kind==='do'&&!night?t+(like?Math.max(130,like.m+60):130):0);if(!p)break;used.add(p.id);out.push(p.id)}};
+  const ctx={pos,night,close:1,tour:T.rows.filter(r=>r.p.x&&r.p!==like).length,ate:T.rows.some((r,k)=>k<j&&r.p.k2==='eat'&&r.from>660)?1:0,focus:like?.k2==='do'?like.t[0]||null:null};
+  const get=(kind,n)=>{while(n-->0){const at=like?next.from:t,p=pick(kind,like?.e==='s'?'s':at<630?'b':at<960?'l':'d',t,T.date,ctx,used,kind==='do'&&!night?t+(like?Math.max(130,like.m+60):130):0);if(!p)break;used.add(p.id);out.push(p.id)}};
   if(like)get(like.k2,3);
   else{if(t>=840&&t<1050||t<660&&prev)for(const c of ['c0','c1','c20'])if(out.length<1){const id=branch(ALL[c],pos,next?.s);if(!used.has(id)&&fits(ALL[id],t+15,T.date))out.push(id)}
     if(!out.length)get('eat',1);get('do',2)}
   return out}
-function putStop(id){const {d,j,swap}=slot,T=timeline(d),prev=T.rows[j-1],p=ALL[id];snap();
+// Tidy up after a stop that is being replaced or removed: it is no longer a must-visit, and is not suggested again soon
+function leave(x){if(x.must)S.must=S.must.filter(k=>k!==x.must);opened.delete(x.id);opened.delete('near-'+x.id);S.gone=[...S.gone||[],x.id].slice(-12)}
+function swapIdeas(d,j,p){let L=ideasFor(d,j,p);if(!L.length){S.gone=[];L=ideasFor(d,j,p)}return L}
+function putStop(id){const {d,swap}=slot,j=swap?slot.j-1:slot.j,T=timeline(d),prev=T.rows[j-1],p=ALL[id];snap();
   if(p.br)id=branch(p,prev?prev.p.p:origin.p,S.plan[d][j]);
   if(S.plan[d].some(x=>x.id===id)){undo.pop();return toast('That one is already in this day.')}
-  S.plan[d].splice(j,0,{id,pin:true,at:prev?prev.to:S.t0,...prev&&{after:prev.p.id},...swap&&slot.meal&&p.k2==='eat'&&p.e!=='n'&&{meal:slot.meal},...swap&&slot.x&&{was:past(slot.x,id)}});slot=null;draw();
-  const N=timeline(d),x=N.rows[j];toast(`${x.p.n} added at ${clock(x.from)}.${S.home&&N.home>S.home?` You would now get back at about ${clock(N.home)}.`:''}`);
+  if(swap)leave(slot.x);
+  S.plan[d].splice(j,swap?1:0,{id,pin:true,at:prev?prev.to:S.t0,...prev&&{after:prev.p.id},...swap&&slot.meal&&p.k2==='eat'&&p.e!=='n'&&{meal:slot.meal},...swap&&slot.x&&{was:past(slot.x,id)}});slot=null;draw();
+  const N=timeline(d),x=N.rows[j];toast(`${swap?`Swapped for ${x.p.n}`:`${x.p.n} added`} at ${clock(x.from)}.${S.home&&N.home>S.home?` You would now get back at about ${clock(N.home)}.`:''}`);
   $('trip').querySelector(`[data-a="add"][data-d="${d}"][data-j="${j}"]`)?.focus({preventScroll:true})}
 function bindSlot(){if(slot&&$('sq'))placeSearch('sq','sopts','ssay',()=>S.plan[slot.d].map(x=>x.id),putStop)}
 const addHTML=(i,j,T)=>`<button class="plus" data-a="add" data-d="${i}" data-j="${j}" aria-label="Add a stop after ${esc(T.rows[j].p.n)}">+ Add a stop</button>`;
@@ -1296,7 +1301,8 @@ function drawList(){
   $('list').innerHTML=(cut?L.slice(0,FEW):L).map(p=>`<li><div><h3>${esc(p.n)}</h3><p class="meta">${badge(p)}${dots([types(p),esc(p.a),price(p).replace(/ /g,'&nbsp;'),p.g&&p.g[0].toFixed(1)+' on Google'])}</p><p>${esc(p.w||p.d+'.')}</p></div>${inPlan.has(p.id)?'<span class="in">In your plan</span>':`<div class="add"><span>Add to</span>${S.plan.map((_,i)=>`<button data-add="${p.id}" data-d="${i}" aria-label="Add ${esc(p.n)} to day ${i+1}">Day ${i+1}</button>`).join('')}</div>`}</li>`).join('')||'<li>No places match. Try another word.</li>';
 }
 const snap=()=>{undo.push(JSON.stringify([S.plan,S.must]));if(undo.length>30)undo.shift()};
-let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
+// With 'back', the message also offers Undo and stays up longer
+let tt;const toast=(m,back)=>{$('toast').textContent=m;if(back){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>$('undo').click();$('toast').append(' ',b)}$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,back?9000:3500)};
 
 // ---- Form ----
 const chips=(id,o,cur)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<label><input type="checkbox" id="${id}-${k}" value="${k}" ${cur.includes(k)?'checked':''}><span>${v}</span></label>`).join('');
@@ -1389,9 +1395,11 @@ $('trip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(b.dataset.idea)return putStop(b.dataset.idea);
   if(a==='shut'){const {d,j}=slot;slot=null;draw();$('trip').querySelector(`[data-a="add"][data-d="${d}"][data-j="${Math.max(0,j-1)}"]`)?.focus({preventScroll:true});return}
   if(a==='add'){slot={d:i,j:j+1,name:D[j]&&ALL[D[j].id].n,ideas:ideasFor(i,j+1)};draw();return openSlot()}
+  if(a==='swap'){const x=D[j],p=ALL[x.id];slot={d:i,j:j+1,x,name:p.n,swap:1,meal:x.meal,ideas:swapIdeas(i,j,p)};draw();return openSlot()}
+  if(a==='more'){const {d,j,x,ideas}=slot;S.gone=[...S.gone||[],...ideas].slice(-12);slot.ideas=swapIdeas(d,j-1,ALL[x.id]);draw();return openSlot()}
   slot=null;snap();
   const drop=x=>{if(x.must)S.must=S.must.filter(k=>k!==x.must)};
-  if(a==='del'){const [x]=D.splice(j,1);drop(x);const p=ALL[x.id];(S.gone??=[]).push(p.id);S.gone=S.gone.slice(-12);slot={d:i,j,x,name:p.n,swap:1,meal:x.meal,ideas:ideasFor(i,j,p)};draw();toast(p.n+' removed.');return openSlot()}
+  if(a==='del'){const [x]=D.splice(j,1);leave(x);draw();toast(ALL[x.id].n+' removed.',1);const f=D.length?`[data-a="add"][data-d="${i}"][data-j="${Math.max(0,j-1)}"]`:`[data-a="add"][data-d="${i}"]`;return $('trip').querySelector(f)?.focus({preventScroll:true})}
   if(a==='near'){const T=timeline(i),id=b.dataset.id,k=b.dataset.k?+b.dataset.k:j+1,prev=T.rows[k-1],old=b.dataset.k&&D[k];
     D.splice(k,old?1:0,{id,pin:true,at:prev.to,after:prev.p.id,...old&&{was:past(old,id),...old.meal&&{meal:old.meal}}});opened.delete('near-'+T.rows[j].p.id);draw();
     const N=timeline(i),n=ALL[id].n;toast((old?`${n} replaces ${ALL[old.id].n}.`:`${n} added at ${clock(N.rows[k].from)}.`)+(S.home&&N.home>S.home?` You would now get back at about ${clock(N.home)}.`:''));
@@ -1401,11 +1409,6 @@ $('trip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(a==='pin')D[j].pin=!D[j].pin;
   if(a==='back'){const k=+b.dataset.k,w=D[j].was,x=w[k];if(opened.has(D[j].id))opened.add(x.id);drop(D[j]);D[j]={...x,...k&&{was:w.slice(0,k)}};
     if(x.must&&!S.must.includes(x.must))S.must.push(x.must);S.gone=(S.gone||[]).filter(g=>g!==x.id);toast(ALL[x.id].n+' is back in your plan.')}
-  if(a==='swap'){const T=timeline(i),r=T.rows[j],prev=j?T.rows[j-1]:null,p=r.p,used=new Set(S.plan.flat().map(x=>x.id));(S.gone??=[]).push(p.id);S.gone=S.gone.slice(-12);S.gone.forEach(x=>used.add(x));
-    const t=r.from-(r.l.pt||0),ctx={pos:prev?prev.p.p:origin.p,night:p.t?.includes('night'),tour:D.filter((x,k)=>k!==j&&ALL[x.id].x).length,ate:T.rows.some((x,k)=>k<j&&x.p.k2==='eat'&&x.from>660)?1:0,focus:p.k2==='do'?p.t[0]||null:null};
-    const meal=p.e==='s'?'s':r.from<630?'b':r.from<960?'l':'d',go=()=>pick(p.k2,meal,t,T.date,ctx,used,p.k2==='do'?Math.max(r.to+50,t+130):0);
-    let n=go();if(!n){S.gone=[];n=(used.clear(),S.plan.flat().forEach(x=>used.add(x.id)),go())}
-    if(n){if(opened.has(p.id))opened.add(n.id);drop(D[j]);D[j]={id:n.id,meal:D[j].meal,was:past(D[j],n.id)};toast('Swapped for '+n.n+'.')}else{undo.pop();toast('Nothing else fits that time. Try more interests, or add a place from the list.')}}
   draw();const f=$('trip').querySelector(`[data-a="${a}"][data-d="${i}"][data-j="${a==='up'?j-1:a==='down'?j+1:Math.min(j,D.length-1)}"]`)||$('trip').querySelector(`[data-a="add"][data-d="${i}"][data-j="${j}"]`);const box=f?.closest('.panel');(box?.hidden?$('trip').querySelector(`[data-t="${box.dataset.p}"]`):f)?.focus({preventScroll:true})});
 function openSlot(){const e=$('slot');e.scrollIntoView({block:'nearest'});(e.querySelector('[data-idea]')||$('sq')).focus({preventScroll:true})}
 $('trip').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)opened[e.target.open?'add':'delete'](k)},true);
@@ -1525,7 +1528,7 @@ const count=()=>{
 };
 count();addEventListener('hashchange',count);$('counted').hidden=!COUNTER;
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='a1157611c973';
+const BUILD='7932b8ba23e9';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{
