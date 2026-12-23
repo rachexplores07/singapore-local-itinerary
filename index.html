@@ -31,10 +31,10 @@ button:hover:not(:disabled){border-color:var(--jade)}button:disabled{opacity:.4;
 button.main{background:var(--jadebg);border-color:var(--jadebg);color:#fff}form .main{width:100%;margin-top:20px;font-size:17px;min-height:50px}
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.top p{flex:1 1 220px;font-weight:600}
 .day{margin-top:28px}.day>header{border-bottom:3px solid var(--ink);padding-bottom:8px}.day h2{font-size:34px}.day>header p{color:var(--soft)}
-article{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px 16px 6px;background:var(--blush);border-radius:12px}article.tour{background:light-dark(#fff3cf,#40300d)}
+article{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px 16px 6px;background:var(--blush);border-radius:12px}
 .when b{display:block;font:700 19px Gabarito,sans-serif}.when strong{display:block;margin-top:6px;font-size:15px}.when span{color:var(--soft);font-size:14px}
 article h3{font-size:22px}.meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:7px 0 6px;font-size:14px;color:var(--soft)}
-.b{font-weight:700;padding:2px 9px;border-radius:5px}.loc{background:var(--jadebg);color:#fff}.mine{border:1.5px solid var(--jade);color:var(--jade)}.tour .b,.b.tour{background:var(--gold);color:#341022}
+.b{font-weight:700;padding:2px 9px;border-radius:5px}.loc{background:var(--jadebg);color:#fff}.mine{border:1.5px solid var(--jade);color:var(--jade)}.b.tour{background:var(--gold);color:#341022}
 .rate{font-size:15px;margin-top:4px}.tip{margin-top:6px;color:var(--soft);font-size:15px}.warn{margin-top:8px;padding:8px 12px;border-radius:8px;background:light-dark(#a51c2c,#8f2130);color:#fff;font-weight:600;font-size:15px}
 .src{font-size:13px;color:var(--soft);margin-top:8px}.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .leg{margin-left:42px;padding:8px 0 8px 26px;border-left:3px dotted var(--line);font-size:15px;color:var(--soft)}.leg p{margin-top:2px;max-width:70ch}details.leg p:last-child{margin-bottom:6px}.leg a{display:inline-block;padding:6px 14px 6px 0}
@@ -1155,7 +1155,7 @@ function draw(){
     ${T.rows.length||slot?.d===i?'':`<p class="empty">Nothing planned yet. <button data-a="add" data-d="${i}" data-j="-1">+ Add a stop</button></p>`}
     ${slotHTML(i,0)}
     ${T.rows.map((r,j)=>{const p=r.p,at=`data-d="${i}" data-j="${j}"`,short=p.k2==='do'&&r.to-r.from<p.m*.7,late=p.t?.includes('night');
-      return`${legHTML(r.l,'leg'+i+p.id)}${r.gap>=30?`<p class="gap">Free time, about ${mins(Math.round(r.gap/5)*5)}</p>`:''}<article class="${p.x?'tour':''}"><div class="when"><b>${clock(r.from)}</b><span>to ${clock(r.to)}</span>${r.meal?`<strong>${r.meal}</strong>`:''}</div><div class="what">
+      return`${legHTML(r.l,'leg'+i+p.id)}${r.gap>=30?`<p class="gap">Free time, about ${mins(Math.round(r.gap/5)*5)}</p>`:''}<article><div class="when"><b>${clock(r.from)}</b><span>to ${clock(r.to)}</span>${r.meal?`<strong>${r.meal}</strong>`:''}</div><div class="what">
       <h3>${esc(p.n)}</h3><p class="meta">${badge(p)}<span>${esc(p.a)}</span><span>${price(p)}</span>${p.g?`<span><b>${p.g[0].toFixed(1)}</b> on Google</span>`:''}${r.s.must&&!p.u?'<span><b>Must-visit</b></span>':r.s.pin?'<span><b>Kept</b></span>':''}</p>
       <p>${p.d?'<b>Order:</b> '+esc(p.d)+'.':esc(p.w)}</p>${late&&p.i?`<p class="tip">${esc(p.i)}</p>`:''}${r.warn?`<p class="warn">${r.warn}</p>`:''}${short?`<p class="tip short">Shorter than most visits, which take about ${mins(p.m)}.</p>`:''}
       <div class="foot"><button class="plus" data-a="add" ${at} aria-label="Add a stop after ${esc(p.n)}">+ Add a stop</button>${fold(p.id,'more-of',`Change or see details<span class="vh"> for ${esc(p.n)}</span>`,`${!late&&p.i?`<p>${esc(p.i)}</p>`:''}${p.g&&p.g[1]||p.M?`<p>${[p.g&&p.g[1]?stars(p):'',p.M?'MICHELIN-listed stall':''].filter(Boolean).join('. ')}.</p>`:''}
