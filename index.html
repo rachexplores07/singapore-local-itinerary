@@ -42,7 +42,7 @@ summary{cursor:pointer;display:flex;align-items:center;list-style:none;min-heigh
 .ways{display:flex;flex-wrap:wrap;gap:0 18px}.leg summary:hover{text-decoration:none}[open].more-of{padding-bottom:10px}.way.on{color:var(--ink)}.way b{margin-inline:3px}@media(max-width:600px){.leg{font-size:14px}.ways{gap:0 12px}.leg summary::after{margin-left:6px}.way b{margin-inline:1px}}
 .was{margin:8px 0 2px;display:flex;flex-wrap:wrap;gap:8px}.was button{min-height:40px;padding:6px 14px;font-size:15px;text-align:left}.foot{position:relative}.plus{position:absolute;right:-6px;top:0;border:0;background:none;color:var(--jade);padding:0 6px}.plus:hover{text-decoration:underline}
 .slot{margin:10px 0;padding:18px;border:2px dashed var(--jade);border-radius:12px}.slot h4{margin:0 0 12px;font-size:20px}.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-bottom:16px}.ideas button{text-align:left;padding:10px 14px;line-height:1.3}.ideas small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:2px}.slot .combo{max-width:440px}.slot>button{margin-top:12px}
-.more-of{margin-top:2px;font-size:15px}.more-of summary{color:var(--jade);font-weight:600}.more-of p{color:var(--soft)}.more-of .src{margin-top:12px}.near ul{list-style:none;margin:10px 0 0;padding:0}.near li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid var(--line)}.near li>div:first-child{flex:1 1 220px}.near small{display:block;font-size:14px;color:var(--soft)}.near .acts{margin:0}.near .acts button{font-size:15px;text-align:left}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tip.short{color:light-dark(#a51c2c,#ff9aa5);font-weight:600}
+.more-of{margin-top:2px;font-size:15px}.more-of summary{color:var(--jade);font-weight:600}.more-of p{color:var(--soft)}.more-of .src{margin-top:12px}.near>summary{border:1.5px solid var(--jade);border-radius:9px;padding:0 14px;margin:8px 0 10px;background:var(--bg)}.near>summary:hover{background:var(--blush);text-decoration:none}.near h4{font-size:18px;margin:10px 0 2px}.near ul+h4{margin-top:18px}.near ul{list-style:none;margin:8px 0 0;padding:0}.near li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid var(--line)}.near li>div:first-child{flex:1 1 220px}.near small{display:block;font-size:14px;color:var(--soft)}.near .acts{margin:0}.near .acts button{font-size:15px;text-align:left}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tip.short{color:light-dark(#a51c2c,#ff9aa5);font-weight:600}
 .combo{position:relative}#opts,.opts{position:absolute;z-index:5;left:0;right:0;top:50px;margin:0;padding:4px;list-style:none;background:var(--field);border:1.5px solid var(--line);border-radius:9px;box-shadow:0 8px 24px #34102233;max-height:320px;overflow:auto}#opts li,.opts li{padding:10px;border-radius:6px;cursor:pointer;line-height:1.25}#opts li:hover,#opts [aria-selected=true],.opts li:hover,.opts [aria-selected=true]{background:var(--jadebg);color:#fff}#opts small,.opts small{display:block;font-size:13px;opacity:.8}
 .last{font-weight:600;margin-top:4px;font-size:15px}.fit{padding:12px 0 2px;font-weight:600}.stay{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:15px}.stay label{font-weight:600}.stay select{width:auto;height:44px}.stay span{color:var(--soft);font-size:14px}.stay .short{color:light-dark(#a51c2c,#ff9aa5);font-weight:600}
 .gap{margin:0 0 12px 71px;font-size:14px;font-weight:600}h4{font-size:18px;margin:18px 0 0}.day h4+.leg{margin-left:0;padding-left:0;border:0}
@@ -84,7 +84,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <section class="about"><div class="wrap"><h2>How the numbers are worked out</h2><div class="cols">
 <div><h3>Travel times are estimates</h3><p>Public transport times follow the MRT map, with allowances for walking, waiting, changing lines and buses. Taxi times use typical road speeds and the metered fare, including peak, city and airport surcharges. Bookings, road tolls and ride-hailing prices can differ.</p><p>Tap a trip to see the route and open live directions in Google Maps. MRT and bus fares are the adult card fares from 26 December 2026. The map includes the stations opening that day.</p></div>
 <div><h3>Getting home late</h3><p>Last trains leave most city stations between about 11.30pm and 12.30am, depending on the line and direction. The plan checks each part of the trip against the operators’ last train times, and allows extra on Christmas Eve and New Year’s Eve. It treats buses as finished from 11.15pm, although some routes run later.</p><p>The old NightRider and Nite Owl night buses were withdrawn in 2022. From midnight to 6am, metered taxis add 50%. Check the board at the station on the night.</p></div>
-<div><h3>Time at each place</h3><p>Visit lengths are typical ones, checked against travel guides for the big sights and estimated for smaller stops. Change the time on any stop and the rest of the day moves with it. You can also add a stop after any other, or replace one you remove. To stay in one area, open “More to do nearby” for places within about a 20-minute walk. “Home by” includes the trip back to where you started, and meals don’t count as activities.</p><p>Hotels come from the Singapore Tourism Board’s list of licensed hotels. For a home stay or serviced apartment, use its postal code.</p></div>
+<div><h3>Time at each place</h3><p>Visit lengths are typical ones, checked against travel guides for the big sights and estimated for smaller stops. Change the time on any stop and the rest of the day moves with it. You can also add a stop after any other, or replace one you remove. To stay in one area, open “What else is nearby?” on any stop. Places within about a 20-minute walk come first, then short rides. “Home by” includes the trip back to where you started, and meals don’t count as activities.</p><p>Hotels come from the Singapore Tourism Board’s list of licensed hotels. For a home stay or serviced apartment, use its postal code.</p></div>
 <div><h3>Must-visit places</h3><p>Places you ask for go in first, on a day when they are open and near your other stops. The rest of the plan is filled in around them. For chains, the plan uses the branch closest to that day’s route.</p><p>Positions of chains, malls and other extra places are <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>. “Search the map” sends the words you typed to OpenStreetMap’s search service.</p></div>
 <div><h3>Ratings and hours can change</h3><p>Google ratings are copies taken from travel and food guides in late 2026, not a live feed. Hours and prices were gathered in December 2026. Some hours are typical for the place, since individual stalls keep their own times. Check anything you would hate to miss, especially around public holidays.</p><p>“Touristy” marks places visitors make up much of the crowd. It is our own judgement, not a rating.</p></div>
 <div><h3>What “Local pick” means</h3><p>Somewhere people living here go regularly, not mainly for visitors. We go by local guides, travel forums and suggestions from people who use this site. Singaporeans won’t all agree on what counts as local, so treat it as a starting point.</p><p>Suggestions sent through the form are checked by a person. Places that several people suggest come first, and adverts are left out. <a href="https://docs.google.com/forms/d/e/1FAIpQLSfFOLZSDjUzr_QqDsWQ-Ma-cGwd8rnts2H_j4Fq678g9HwpxA/viewform" target="_blank" rel="noopener">Suggest a place</a>.</p></div>
@@ -1169,21 +1169,35 @@ const stays=v=>{const o=[15,30,45,60,75,90,105,120,150,180,210,240,270,300,330,3
 const past=(x,id)=>{const {was=[],...y}=x,w=[...was,y],k=w.findIndex(q=>q.id===id);return k<0?w:w.slice(0,k)};
 function wasHTML(x,at){const w=x.was||[],here=new Set(S.plan.flat().map(q=>q.id)),ks=[...new Set([w.length-1,0])].filter(k=>w[k]&&ALL[w[k].id]&&!here.has(w[k].id));
   return ks.length?`<p class="was">${ks.map(k=>`<button data-a="back" ${at} data-k="${k}">Bring back ${esc(ALL[w[k].id].n)}${w.length>1&&!k?' (original)':''}</button>`).join('')}</p>`:''}
-// ---- Other things to do within a 20-minute walk of a stop, for people who would rather stay in one area ----
-function nearby(T,j){
-  const r=T.rows[j],taken=new Set([...S.plan.flat().map(x=>x.id),...S.must]),late=r.to>=1200&&!S.kids,out=[];
-  if(r.p.L||r.p.E)return out;
+// ---- Things to do and eat near a stop, for people who would rather stay in one area ----
+// Places within a 20-minute walk come first. If there are fewer than three, the closest ones by a short ride fill the gap.
+function nearby(T,j,kind){
+  const r=T.rows[j],taken=new Set([...S.plan.flat().map(x=>x.id),...S.must]),late=r.to>=1200&&!S.kids,walks=[],rides=[],eat=kind==='eat',max=eat?2:4,want=eat?2:3;
   const isle=p=>p.p[0]<1.262&&p.p[1]>103.8&&p.p[1]<103.85,me=norm(r.p.n); // Sentosa looks close on a map, but water is in the way
+  const open=(p,m)=>fits(p,Math.max(r.to+10+m,p.b==='eve'?p.o[0]*60:0),T.date)&&!(p.b==='eve'&&r.to+m<p.o[0]*60-60);
   for(const p of Object.values(ALL)){
-    if(p.k2!=='do'||p.hide||p.u&&!p.kind||taken.has(p.id)||p.L||p.E||p.k&&!kidMode()||p.x&&S.mix==='local'||p.t.includes('night')&&!late||isle(p)!==isle(r.p)||me.includes(norm(p.n))||norm(p.n).includes(me))continue;
-    const w=walkMin(km(r.p.p,p.p));if(w>20||p.kind&&r.p.k2==='do'&&w<1.5)continue;
-    if(!fits(p,Math.max(r.to+10+w,p.b==='eve'?p.o[0]*60:0),T.date)||p.b==='eve'&&r.to+w<p.o[0]*60-60)continue;
-    out.push({p,w:Math.max(1,Math.round(w)),v:w+(p.kind?8:0)+(p.x?3:0)-(p.t.some(x=>S.see.includes(x))?5:0)});
+    if(p.k2!==kind||p.hide||p.u&&!p.kind||taken.has(p.id)||p.L||p.E||p.k&&!kidMode()||p.x&&S.mix==='local'||p.t?.includes('night')&&!late||me.includes(norm(p.n))||norm(p.n).includes(me))continue;
+    const far=km(r.p.p,p.p),w=walkMin(far);if(far>9||p.kind&&r.p.k2==='do'&&w<1.5)continue;
+    const v=(p.kind?8:0)+(p.x?3:0)+(eat&&p.$[0]>=60?12:0)-((eat?p.f:p.t).some(x=>(eat?S.eat:S.see).includes(x))?5:0);
+    if(w<=20&&isle(p)===isle(r.p)){if(open(p,w))walks.push({p,how:`about ${Math.max(1,Math.round(w))} min walk`,v:v+w})}
+    else rides.push({p,far,v});
   }
-  let malls=0;return out.sort((a,b)=>a.v-b.v).filter(x=>x.p.kind!=='Shopping mall'||malls++<2).slice(0,4)}
-function nearHTML(T,i,j){const L=nearby(T,j);if(!L.length)return'';
-  const at=`data-d="${i}" data-j="${j}"`,k=T.rows.findIndex((r,n)=>n>j&&r.p.k2==='do'),nx=k>0&&k-j<3&&!T.rows[k].s.must?T.rows[k]:null;
-  return fold('near-'+T.rows[j].p.id,'more-of near',`More to do nearby<span class="vh"> ${esc(T.rows[j].p.n)}</span>`,`<p>${nx?`Add one after this stop, or swap it in to replace ${esc(nx.p.n)}.`:'Add one after this stop.'}</p><ul>${L.map(({p,w})=>`<li><div><b>${esc(p.n)}</b><small>${[p.x?'Touristy':'',types(p),`about ${w} min walk`,price(p)].filter(Boolean).join(', ')}</small></div><div class="acts"><button data-a="near" ${at} data-id="${p.id}" aria-label="Add ${esc(p.n)} after ${esc(T.rows[j].p.n)}">Add</button>${nx&&fits(p,nx.from,T.date)?`<button data-a="near" ${at} data-id="${p.id}" data-k="${k}" aria-label="Do ${esc(p.n)} instead of ${esc(nx.p.n)}">Swap in</button>`:''}</div></li>`).join('')}</ul>`)}
+  let malls=0;const few=L=>L.sort((a,b)=>a.v-b.v).filter(x=>x.p.kind!=='Shopping mall'||malls++<2),out=few(walks).slice(0,max);
+  if(out.length<want){
+    const near=rides.sort((a,b)=>a.far-b.far).slice(0,25).map(x=>{const l=leg(r.p,x.p,r.to+10,T.date);return{...x,m:l.none?l.tt:Math.max(l.pt,l.tt),v:x.v+l.tt,how:l.none?`about ${l.tt} min by taxi`:`about ${l.pt} min by public transport or ${l.tt} min by taxi`,ok:l.tt<=20}});
+    out.push(...few(near.filter(x=>x.ok&&open(x.p,x.m))).slice(0,want-out.length))}
+  // No food pick close enough: offer the nearest branch of a chain or two
+  if(eat&&!out.length)for(const c of Object.values(ALL).filter(p=>p.br).map(c=>c.br.reduce((a,b)=>km(r.p.p,ALL[a].p)<=km(r.p.p,ALL[b].p)?a:b)).sort((a,b)=>km(r.p.p,ALL[a].p)-km(r.p.p,ALL[b].p)).slice(0,6)){
+    const p=ALL[c],l=leg(r.p,p,r.to+10,T.date),m=l.none?l.tt:Math.max(l.pt,l.tt);
+    if(out.length<2&&!taken.has(c)&&l.tt<=20&&open(p,m))out.push({p,how:l.walk?`about ${Math.max(1,l.pt)} min walk`:l.none?`about ${l.tt} min by taxi`:`about ${l.pt} min by public transport or ${l.tt} min by taxi`})}
+  if(r.p.E)out.forEach(x=>x.how+=' after the boat back');
+  return out}
+function nearHTML(T,i,j){
+  const at=`data-d="${i}" data-j="${j}"`,here=esc(T.rows[j].p.n);
+  const part=(kind,title,word)=>{const L=nearby(T,j,kind),k=T.rows.findIndex((r,n)=>n>j&&r.p.k2===kind),nx=k>0&&k-j<3&&!T.rows[k].s.must?T.rows[k]:null;
+    const rows=L.map(({p,how})=>{const swap=nx&&fits(p,nx.from,T.date);return{swap,h:`<li><div><b>${esc(p.n)}</b><small>${[p.x?'Touristy':'',p.br||/^c\d/.test(p.id)?'Chain':types(p),how,price(p)].filter(Boolean).join(', ')}</small></div><div class="acts"><button data-a="near" ${at} data-id="${p.id}" aria-label="Add ${esc(p.n)} after ${here}">Add</button>${swap?`<button data-a="near" ${at} data-id="${p.id}" data-k="${k}" aria-label="Go to ${esc(p.n)} instead of ${esc(nx.p.n)}">Swap in</button>`:''}</div></li>`}});
+    return`<h4>${title}</h4>${L.length?`${rows.some(x=>x.swap)?`<p>“Swap in” replaces your next ${word}, ${esc(nx.p.n)}.</p>`:''}<ul>${rows.map(x=>x.h).join('')}</ul>`:`<p>Nothing else on our list is close by and open at this time.</p>`}`};
+  return fold('near-'+T.rows[j].p.id,'more-of near',`<span>What else is nearby?<span class="vh"> Near ${here}</span></span>`,part('do','Things to do','activity')+part('eat','Food','meal'))}
 // ---- Adding or replacing a stop at one point in the day ----
 function slotHTML(i,j){if(!slot||slot.d!==i||slot.j!==j)return'';
   return`<section class="slot" id="slot" aria-label="${slot.swap?'Replace':'Add'} a stop"><h4>${slot.swap?`Replace ${esc(slot.name)} with…`:slot.name?`Add a stop after ${esc(slot.name)}`:'Add a stop'}</h4>
@@ -1330,7 +1344,7 @@ $('trip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   const drop=x=>{if(x.must)S.must=S.must.filter(k=>k!==x.must)};
   if(a==='del'){const [x]=D.splice(j,1);drop(x);const p=ALL[x.id];(S.gone??=[]).push(p.id);S.gone=S.gone.slice(-12);slot={d:i,j,x,name:p.n,swap:1,meal:x.meal,ideas:ideasFor(i,j,p)};draw();toast(p.n+' removed.');return openSlot()}
   if(a==='near'){const T=timeline(i),id=b.dataset.id,k=b.dataset.k?+b.dataset.k:j+1,prev=T.rows[k-1],old=b.dataset.k&&D[k];
-    D.splice(k,old?1:0,{id,pin:true,at:prev.to,after:prev.p.id,...old&&{was:past(old,id)}});opened.delete('near-'+T.rows[j].p.id);draw();
+    D.splice(k,old?1:0,{id,pin:true,at:prev.to,after:prev.p.id,...old&&{was:past(old,id),...old.meal&&{meal:old.meal}}});opened.delete('near-'+T.rows[j].p.id);draw();
     const N=timeline(i),n=ALL[id].n;toast((old?`${n} replaces ${ALL[old.id].n}.`:`${n} added at ${clock(N.rows[k].from)}.`)+(S.home&&N.home>S.home?` You would now get back at about ${clock(N.home)}.`:''));
     return $('trip').querySelector(`[data-a="add"][data-d="${i}"][data-j="${k}"]`)?.focus({preventScroll:true})}
   if(a==='up')[D[j-1],D[j]]=[D[j],D[j-1]];
@@ -1427,7 +1441,7 @@ const count=()=>{
 };
 count();addEventListener('hashchange',count);$('counted').hidden=!COUNTER;
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='10d1bd50ba2e';
+const BUILD='a82473ff6995';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{
