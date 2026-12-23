@@ -17,6 +17,7 @@ In the repository, open Settings, then Pages. Choose "Deploy from a branch", pic
 - Travel times and fares are estimates.
 - Google ratings, prices and opening hours were gathered in December 2026 and do not update themselves.
 - `ad` is a place's street address and `st` its stall numbers, checked in December 2026. They show under "Change or see details" and in the PDF. Parks, streets and areas have none.
+- Food crazes are the places in `EAT` with `tr` (the month added) and `trend` in `f`. They show as "Trending", not "Local pick". Plans get one afternoon snack from this list per trip, or one a day if "Trending" is ticked. Take out ones that have faded or closed.
 - Station and hawker centre positions come from LTA and NEA open data on data.gov.sg.
 - Hotel names come from the Singapore Tourism Board's list of licensed hotels on data.gov.sg (`const HOTELS`).
 - Last train times are in `const LAST`, gathered in December 2026. Last bus times are a general cut-off at 11.15pm, not per route. The later trains on 24 and 31 December follow the 2026 operator notices.
