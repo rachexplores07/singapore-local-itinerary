@@ -20,3 +20,5 @@ In the repository, open Settings, then Pages. Choose "Deploy from a branch", pic
 - Hotel names come from the Singapore Tourism Board's list of licensed hotels on data.gov.sg (`const HOTELS`).
 - Last train times are in `const LAST`, gathered in December 2026. Last bus times are a general cut-off at 11.15pm, not per route. The later trains on 24 and 31 December follow the 2026 operator notices.
 - Clubs open, move and close often. The ones listed were checked in December 2026.
+- Must-visit places: `CHAINS` lists chain branches and `MORE` lists extra malls, museums, parks and sights. Their positions are © OpenStreetMap contributors (ODbL). Chain hours and prices are rough.
+- "Search the map" uses OpenStreetMap's free Nominatim service, which allows light use only (one search a second across the whole site). If the site gets busy, switch to a paid place search.

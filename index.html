@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Singapore local itinerary</title>
-<meta name="claude:search" content="A Singapore trip planner that builds a day-by-day itinerary of mostly local places, with touristy stops marked. People enter a hotel or other starting point, dates, a home-by time, an activity limit and interests such as nature, kids, shopping or party, compare taxi and public transport times, get hawker and restaurant picks, edit stops and save a PDF. Pink page with a drawn row of Peranakan shophouses. Also known as a travel itinerary generator or trip builder.">
+<meta name="claude:search" content="A Singapore trip planner that builds a day-by-day itinerary of mostly local places, with touristy stops marked. People enter a hotel or other starting point, dates, a home-by time, an activity limit, must-visit places and optional interests such as nature, kids, shopping or party, compare taxi and public transport times, get hawker and restaurant picks, edit stops and save a PDF. Pink page with a drawn row of Peranakan shophouses. Also known as a travel itinerary generator or trip builder.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1f0d17);--ink:light-dark(#341022,#fbe9ec);--soft:light-dark(#6d4a59,#d0a9b6);--pink:light-dark(#f7aab2,#6b2440);--blush:light-dark(#fdeaec,#33162a);--line:light-dark(#ecc8ce,#57293f);--jade:light-dark(#00625c,#6fd3c8);--jadebg:light-dark(#00625c,#0b6b66);--gold:light-dark(#ffc83d,#ffc83d);--field:light-dark(#fff,#2a1120)}
@@ -21,6 +21,7 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend,.l{font-weight:600;padding:0;
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 input:not([type=checkbox],[type=radio]),select{width:100%;height:46px;padding:0 12px;font:inherit;color:inherit;background:var(--field);border:1.5px solid var(--line);border-radius:9px}
 #where{font-size:14px;color:var(--soft);margin-top:6px}#where.bad{color:light-dark(#a51c2c,#ff9aa5);font-weight:600}
+.note{font-size:14px;color:var(--soft);margin-top:6px}legend+.note{margin:-4px 0 8px}.bad{color:light-dark(#a51c2c,#ff9aa5)!important}.l span,legend span{font-weight:400;color:var(--soft)}.wish{margin-top:18px}#musts{list-style:none;margin:8px 0 0;padding:0}#musts li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0 4px 2px;border-top:1.5px solid var(--line);line-height:1.3}#musts small{display:block;font-size:14px;color:var(--soft)}#musts button{flex:none;width:44px;padding:0;font-size:22px;border:0;background:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .chips span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:9px;background:var(--field);font-size:15px}
 .chips :checked+span{background:var(--jadebg);border-color:var(--jadebg);color:#fff;font-weight:600}
@@ -33,14 +34,14 @@ button.main{background:var(--jadebg);border-color:var(--jadebg);color:#fff}form 
 article{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px 16px 6px;background:var(--blush);border-radius:12px}article.tour{background:light-dark(#fff3cf,#40300d)}
 .when b{display:block;font:700 19px Gabarito,sans-serif}.when span{color:var(--soft);font-size:14px}
 article h3{font-size:22px}.meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:7px 0 6px;font-size:14px;color:var(--soft)}
-.b{font-weight:700;padding:2px 9px;border-radius:5px}.loc{background:var(--jadebg);color:#fff}.tour .b,.b.tour{background:var(--gold);color:#341022}
+.b{font-weight:700;padding:2px 9px;border-radius:5px}.loc{background:var(--jadebg);color:#fff}.mine{border:1.5px solid var(--jade);color:var(--jade)}.tour .b,.b.tour{background:var(--gold);color:#341022}
 .rate{font-size:15px;margin-top:4px}.tip{margin-top:6px;color:var(--soft);font-size:15px}.warn{margin-top:8px;padding:8px 12px;border-radius:8px;background:light-dark(#a51c2c,#8f2130);color:#fff;font-weight:600;font-size:15px}
 .src{font-size:13px;color:var(--soft);margin-top:8px}.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .leg{margin-left:42px;padding:8px 0 8px 26px;border-left:3px dotted var(--line);font-size:15px;color:var(--soft)}.leg p{margin-top:2px;max-width:70ch}details.leg p:last-child{margin-bottom:6px}.leg a{display:inline-block;padding:6px 14px 6px 0}
 summary{cursor:pointer;display:flex;align-items:center;list-style:none;min-height:44px;width:fit-content}summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:7px;height:7px;margin:-4px 4px 0 10px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}[open]>summary::after{margin-top:4px;transform:rotate(225deg)}summary:hover{text-decoration:underline}
 .ways{display:flex;flex-wrap:wrap;gap:0 18px}.leg summary:hover{text-decoration:none}[open].more-of{padding-bottom:10px}.way.on{color:var(--ink)}.way b{margin-inline:3px}@media(max-width:600px){.leg{font-size:14px}.ways{gap:0 12px}.leg summary::after{margin-left:6px}.way b{margin-inline:1px}}
 .more-of{margin-top:2px;font-size:15px}.more-of summary{color:var(--jade);font-weight:600}.more-of p{color:var(--soft)}.more-of .src{margin-top:12px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tip.short{color:light-dark(#a51c2c,#ff9aa5);font-weight:600}
-.combo{position:relative}#opts{position:absolute;z-index:5;left:0;right:0;top:50px;margin:0;padding:4px;list-style:none;background:var(--field);border:1.5px solid var(--line);border-radius:9px;box-shadow:0 8px 24px #34102233;max-height:320px;overflow:auto}#opts li{padding:10px;border-radius:6px;cursor:pointer;line-height:1.25}#opts li:hover,#opts [aria-selected=true]{background:var(--jadebg);color:#fff}#opts small{display:block;font-size:13px;opacity:.8}
+.combo{position:relative}#opts,.opts{position:absolute;z-index:5;left:0;right:0;top:50px;margin:0;padding:4px;list-style:none;background:var(--field);border:1.5px solid var(--line);border-radius:9px;box-shadow:0 8px 24px #34102233;max-height:320px;overflow:auto}#opts li,.opts li{padding:10px;border-radius:6px;cursor:pointer;line-height:1.25}#opts li:hover,#opts [aria-selected=true],.opts li:hover,.opts [aria-selected=true]{background:var(--jadebg);color:#fff}#opts small,.opts small{display:block;font-size:13px;opacity:.8}
 .last{font-weight:600;margin-top:4px;font-size:15px}.fit{padding:12px 0 2px;font-weight:600}.stay{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:15px}.stay label{font-weight:600}.stay select{width:auto;height:44px}.stay span{color:var(--soft);font-size:14px}.stay .short{color:light-dark(#a51c2c,#ff9aa5);font-weight:600}
 .gap{margin:0 0 12px 71px;font-size:14px;font-weight:600}h4{font-size:18px;margin:18px 0 0}.day h4+.leg{margin-left:0;padding-left:0;border:0}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 0;padding-top:14px;border-top:1.5px solid var(--line)}dt{font-size:14px;color:var(--soft)}dd{margin:0;font-weight:700}.empty{padding:24px 0}
@@ -60,8 +61,9 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <div><label class="l" for="t0">Start time</label><select id="t0"></select></div><div><label class="l" for="home">Home by</label><select id="home"></select></div>
 <div><label class="l" for="max">Activities a day</label><select id="max"><option value="1">1 at most</option><option value="2">2 at most</option><option value="3">3 at most</option><option value="4">4 at most</option><option value="5">5 at most</option></select></div><div><label class="l" for="stay">Time at each</label><select id="stay"><option value="0.75">Quick look</option><option value="1">Normal visit</option><option value="1.3">Take it slow</option></select></div>
 <div><label class="l" for="adults">Adults</label><input type="number" id="adults" min="1" max="12" inputmode="numeric"></div><div><label class="l" for="kidsn">Children</label><input type="number" id="kidsn" min="0" max="10" inputmode="numeric"></div></div>
-<fieldset><legend>Things to do</legend><div class="chips" id="see"></div></fieldset>
-<fieldset><legend>Food to eat</legend><div class="chips" id="eat"></div></fieldset>
+<div class="wish"><label class="l" for="want">Must-visit places <span>(optional)</span></label><div class="combo"><input id="want" role="combobox" aria-expanded="false" aria-controls="wopts" aria-autocomplete="list" aria-describedby="wsay" autocomplete="off" placeholder="Gardens by the Bay, Ya Kun"><ul id="wopts" class="opts" role="listbox" aria-label="Matching places" hidden></ul></div><p id="wsay" class="note" role="status">Sights, malls, restaurants or chains. We plan each day around them.</p><ul id="musts"></ul></div>
+<fieldset><legend>Things to do <span>(optional)</span></legend><p class="note">Pick any that suit you, or none for a general mix.</p><div class="chips" id="see"></div></fieldset>
+<fieldset><legend>Food to eat <span>(optional)</span></legend><div class="chips" id="eat"></div></fieldset>
 <fieldset><legend>Touristy places</legend><div class="chips"><label><input type="radio" name="mix" id="mix-local" value="local"><span>None</span></label><label><input type="radio" name="mix" id="mix-mostly" value="mostly"><span>One a day at most</span></label><label><input type="radio" name="mix" id="mix-mix" value="mix"><span>Happy with more</span></label></div></fieldset>
 <fieldset><legend>Set times using</legend><div class="chips"><label><input type="radio" name="mode" id="mode-pt" value="pt"><span>Public transport</span></label><label><input type="radio" name="mode" id="mode-taxi" value="taxi"><span>Taxi</span></label></div></fieldset>
 <button class="main" type="submit">Make another itinerary</button></form>
@@ -70,9 +72,10 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <section class="more"><div class="wrap"><h2>Browse every place</h2><p>Add anything you like to a day. Places you add are kept when you make another itinerary.</p><label class="l" for="q">Search by name, area or dish</label><input id="q" type="search" placeholder="Laksa, Katong, playground">
 <div id="lib"><button value="all" aria-pressed="true">All</button><button value="eat" aria-pressed="false">Food</button><button value="nature" aria-pressed="false">Nature</button><button value="kids" aria-pressed="false">Kids-friendly</button><button value="shopping" aria-pressed="false">Shopping</button><button value="heritage" aria-pressed="false">Heritage</button><button value="night" aria-pressed="false">Party</button><button value="tour" aria-pressed="false">Touristy</button></div><p id="count" role="status"></p><ul id="list"></ul></div></section>
 <section class="about"><div class="wrap"><h2>How the numbers are worked out</h2><div class="cols">
-<div><h3>Travel times are estimates</h3><p>Public transport times follow the MRT map, with allowances for walking, waiting, changing lines and buses. Taxi times use typical road speeds and the metered fare, including peak, city and airport surcharges. Bookings, road tolls and ride-hailing prices can differ.</p><p>Tap either bar to see live directions in Google Maps. MRT and bus fares are the adult card fares from 26 December 2026. The map includes the stations opening that day.</p></div>
+<div><h3>Travel times are estimates</h3><p>Public transport times follow the MRT map, with allowances for walking, waiting, changing lines and buses. Taxi times use typical road speeds and the metered fare, including peak, city and airport surcharges. Bookings, road tolls and ride-hailing prices can differ.</p><p>Tap a trip to see the route and open live directions in Google Maps. MRT and bus fares are the adult card fares from 26 December 2026. The map includes the stations opening that day.</p></div>
 <div><h3>Getting home late</h3><p>Last trains leave most city stations between about 11.30pm and 12.30am, depending on the line and direction. The plan checks each part of the trip against the operators’ last train times, and allows extra on Christmas Eve and New Year’s Eve. It treats buses as finished from 11.15pm, although some routes run later.</p><p>The old NightRider and Nite Owl night buses were withdrawn in 2022. From midnight to 6am, metered taxis add 50%. Check the board at the station on the night.</p></div>
 <div><h3>Time at each place</h3><p>Visit lengths are typical ones, checked against travel guides for the big sights and estimated for smaller stops. Change the time on any stop and the rest of the day moves with it. “Home by” includes the trip back to where you started, and meals don’t count as activities.</p><p>Hotels come from the Singapore Tourism Board’s list of licensed hotels. For a home stay or serviced apartment, use its postal code.</p></div>
+<div><h3>Must-visit places</h3><p>Places you ask for go in first, on a day when they are open and near your other stops. The rest of the plan is filled in around them. For chains, the plan uses the branch closest to that day’s route.</p><p>Positions of chains, malls and other extra places are <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>. “Search the map” sends the words you typed to OpenStreetMap’s search service.</p></div>
 <div><h3>Ratings and hours can change</h3><p>Google ratings are copies taken from travel and food guides in late 2026, not a live feed. Hours and prices were gathered in December 2026. Some hours are typical for the place, since individual stalls keep their own times. Check anything you would hate to miss, especially around public holidays.</p><p>“Touristy” marks places visitors make up much of the crowd. It is our own judgement, not a rating.</p></div>
 <div><h3>Where the picks come from</h3><ul id="srcs"></ul></div></div></div></section>
 <div id="toast" role="status" hidden></div>
@@ -576,6 +579,41 @@ const HOTELS=[
 ["Garden Pod @ Gardens By The Bay",1.2813,103.8611,"018953"],
 ["River City Inn",1.2874,103.8471,"059672"]
 ];
+// Places people can ask for by name on top of the picks in DO and EAT. Positions © OpenStreetMap contributors, December 2026.
+// Each pair is a position: 1.2 + first/10000, 103.6 + second/10000.
+// Chains: name, what to order, meals it suits (b, l, d), rough price range, typical hours, branches.
+const CHAINS=[
+['Ya Kun Kaya Toast','Kaya toast set with soft-boiled eggs and kopi','bl',[5,9],[8,20],'1002,2559 1794,1645 886,2467 933,2535 1918,2948 1187,2929 748,2436 997,2454 865,2272 644,2228 1326,2486 1506,2490 2293,2358 2397,2009 2482,2197 1111,2565 1546,2308 1503,2728 2027,3133 1523,3437 2065,3023 1914,2761 1342,3622 1243,3289 1100,2640 1762,3553 1724,3500 991,1876 1855,1448 1353,1472 1107,1952 1396,1068 1499,1493 1152,1646 1234,1218 1970,1468 1007,2385 1070,2338 933,2319 768,2525 1078,2199 1171,2436 1015,3056 1594,2849 2431,2306 1427,3529 1250,2510 1967,2882 814,2449 2144,3089 898,2173 2358,1857'],
+['Toast Box','Kaya toast or thick peanut toast with kopi, or a bowl of laksa','bl',[6,12],[8,20.5],'1875,2692 1081,2622 1324,1432 1341,2895 873,2051 1445,3324 793,2510 929,2534 1203,2434 1723,2939 1115,2560 862,2274 648,2216 824,2579 1924,2950 2068,3022 1186,2929 1597,2852 2294,2360 1698,2482 1505,2729 2483,2191 1650,2653 1245,3290 1426,3533 1911,2760 1541,3452 992,2559 1011,2383 856,2451 1507,2485 1039,2318 1008,2448 1312,1950 1324,2476 1149,1646 1390,1060 1035,1656 1972,1468 1012,3052 567,2201 1386,2720 1109,1946 1737,3488 2152,3105 924,1850 1599,3895 936,2598 2363,1861'],
+['Killiney Kopitiam','Kaya toast, soft-boiled eggs and kopi, or curry chicken','bl',[5,12],[8,20],'1001,2407 1348,3641 964,2553 1129,3257 650,2194 788,2486 1274,2919 1163,2935 1047,3046 1226,2136 1357,2870 753,2014 1139,2284'],
+['Fun Toast','Kaya toast set with kopi','bl',[5,10],[8,20],'1799,1605 1727,2939 1363,2886 1189,2946 864,2279 1506,2487 1918,2948 780,2527 1039,2328 770,2453 1724,3496 2165,3021 1052,3051 1017,2571 1034,2729 1352,3640 1631,2951 1389,2723 836,2432 1417,3198 2146,3110 921,1850 1608,3898'],
+['Old Chang Kee','Curry puffs','bl',[2,6],[9,21],'1873,2693 1117,2719 1045,2496 1720,2937 1002,2445 933,2564 1312,2687 1917,2952 2059,3023 1210,3133 1003,2560 1115,2562 1691,2479 1190,2943 1113,1958 1727,3495 914,2501 1037,2356 748,2080 1198,2436 1035,2724 838,2517 1836,2927 830,2174 2481,2197 1015,3055 2363,1865'],
+['Bacha Coffee','A pot of arabica coffee and a croissant','bl',[15,35],[10,21],'1022,2351'],
+['Din Tai Fung','Xiao long bao and pork chop fried rice','ld',[20,45],[11.5,21],'573,2206 1343,2893 808,2536 1922,2953 1526,3448 1113,2566 1512,2724 2068,3020 2290,2360 1018,2396 1911,2761 931,2319 1335,1433 1390,1059 1511,2486 936,2529 1038,2332 1017,3054 1199,2434 1107,1946 850,2446 2152,3105 922,1850 1601,3890'],
+['Tim Ho Wan','Baked barbecue pork buns and dim sum','ld',[15,35],[11,21.5],'998,2453 1342,1434 926,2536 1359,2888 1095,2642 2067,3021 932,2318 1056,3050 1545,3446 1601,3890'],
+['Paradise Dynasty','The eight-colour xiao long bao','ld',[20,40],[11.5,21],'916,2506 1040,2328 1177,2930 635,2222 1742,3489 1342,1434'],
+['Crystal Jade','Cantonese dishes and dim sum','ld',[20,50],[11.5,21],'1110,1954 947,2592 1040,2359 636,2234 1321,2494 2358,1858 2026,3132 1155,1646 1539,3453'],
+['PUTIEN','Fujian dishes such as fried Heng Hwa bee hoon','ld',[20,50],[11.5,21.5],'1096,2574 565,2200 1112,1953 913,2585 1187,2936 921,1851 1598,3900 1019,3051'],
+['Haidilao','Hot pot','ld',[35,65],[11,24],'993,2541 1009,2382 899,2456 1245,3287 1173,2932 1913,2763 1404,1067 2482,2194'],
+['JUMBO Seafood, any branch','Chilli crab with fried mantou','ld',[60,110],[11.5,22],'1051,3307 893,2483 1043,2100 1596,3901'],
+['Long Beach Seafood','Black pepper crab','ld',[60,110],[11.5,22],'897,2391 1060,2119 1051,3300 1353,1464'],
+['Song Fa Bak Kut Teh, any branch','Peppery pork rib soup with rice and dough sticks','ld',[12,22],[11,21],'852,2446 648,2200 1917,2761 2171,3019 1190,2443 1354,3641 1802,1643'],
+['Founder Bak Kut Teh','Peppery pork rib soup','ld',[12,22],[11,21.5],'1244,2511 1053,2603'],
+['Boon Tong Kee','White-cut chicken rice','ld',[12,30],[11.5,21.5],'951,2294 1198,2623 1072,3066 1434,1751 1918,2947 1675,2371 1255,2494'],
+['Hawker Chan','Soya sauce chicken rice','ld',[7,15],[11,19.5],'831,2429 1362,2887 1317,2494'],
+['Violet Oon Singapore','Dry laksa and kueh pie tee','ld',[35,75],[12,21.5],'1328,1911 1047,2088 1605,3897'],
+['TWG Tea','Afternoon tea and macarons','ld',[25,55],[10,21],'848,2599 835,2508'],
+['Birds of Paradise Gelato, any branch','Botanical gelato such as white chrysanthemum','ld',[5,10],[12,22],'1108,1953 1006,2600 1053,3036 777,2422 2080,1809'],
+['Awfully Chocolate','Chocolate cake and ice cream','ld',[8,18],[11,21],'1875,2694 1119,1944 1061,3050 824,2579 1040,2318 939,2532 932,2321']
+];
+// Malls, museums, parks and sights: kind, typical visit in minutes, typical hours, interest, entry, places.
+const MORE=[
+['Shopping mall',90,[10,22],'shopping','Free','The Star Vista:1080,1884|Sim Lim Square:1030,2530|Compass One:1920,2950|Hougang Mall:1724,2937|IMM:1348,1466|White Sands:1724,3498|Raffles City:939,2534|Orchard Central:1006,2398|Palais Renaissance:1067,2297|Queensway Shopping Centre:876,2035|Cathay Cineleisure Orchard:1015,2365|Parkway Parade:1014,3053|i12 Katong:1052,3050|Katong Shopping Centre:1039,3011|Bras Basah Complex:968,2536|The Centrepoint:1019,2398|The Cathay:995,2477|Ngee Ann City and Takashimaya:1026,2347|Eastpoint Mall:1427,3530|Bugis Plus:997,2542|313@Somerset:1010,2383|Sembawang Shopping Centre:2419,2249|City Square Mall:1114,2566|Thomson Plaza:1546,2308|AMK Hub:1694,2483|Leisure Park Kallang:1022,2766|Westgate:1342,1429|Great World:936,2319|West Mall:1500,1493|Tampines Mall:1525,3447|Century Square:1524,3438|Tampines 1:1542,3450|Tiong Bahru Plaza:864,2273|Bugis Junction:998,2559|Forum The Shopping Mall:1061,2287|Lucky Plaza:1045,2340|Paragon:1038,2356|Wisma Atria:1037,2332|The Heeren:1026,2373|Lot One:1852,1450|Bukit Panjang Plaza:1800,1643|NEX:1504,2723|Orchard Gateway:1007,2393|Jurong Point:1395,1058|Kallang Wave Mall:1035,2732|Waterway Point:2065,3022|Marina Square:913,2575|Hillion Mall:1784,1633|Guoco Tower:770,2455|Scotts Square:1058,2329|Funan:914,2500|Wheelock Place:1047,2307|Plaza Singapura:1005,2452|Junction 8:1506,2487|Clarke Quay Central:890,2466|Northpoint City:2282,2362|Canberra Plaza:2432,2305|Millenia Walk:926,2593|Changi City Point:1340,3630|Causeway Point:2360,1860|The Shoppes at Marina Bay Sands:840,2589|Far East Plaza:1071,2339|Bedok Mall:1248,3292|JEM:1331,1434'],
+['Museum',90,[10,18],'heritage','Check the entry price','MINT Museum of Toys:963,2546|Lee Kong Chian Natural History Museum:1014,1736|Battlebox:961,2462|Singapore City Gallery:795,2452|Madame Tussauds Singapore:541,2178|Reflections at Bukit Chandu:795,1941|Objectifs Centre for Photography and Film:998,2520|Asian Civilisations Museum:874,2514|Malay Heritage Centre:1029,2598|NUS Baba House:771,2374|Indian Heritage Centre:1057,2523|Singapore Discovery Centre:1327,791|Sun Yat Sen Nanyang Memorial Hall:1281,2470|Singapore Chinese Cultural Centre:758,2495|ArtScience Museum:861,2593|Science Centre Singapore:1329,1361|Former Ford Factory:1527,1689'],
+['Attraction',150,[10,18],'kids','Check the entry price','River Wonders:2021,1915|Mega Adventure Park:569,2143|Skyline Luge Sentosa:551,2173|Wild Wild Wet:1781,3547|Resorts World Sentosa:559,2203'],
+['Sight',45,[8,20],'heritage','Free','Emerald Hill:1031,2394|Henderson Waves:762,2155|House of Tan Teng Niah:1071,2509|The Helix Bridge:875,2604|Merlion Park:860,2542|Haw Par Villa:842,1825|Chek Jawa Wetlands:2087,3908|Mount Faber Park:717,2190|Youth Olympic Park:891,2605|Esplanade Park:897,2536'],
+['Park',90,[7,19],'nature','Free','Gardens by the Bay, outdoor gardens:810,2649|Punggol Park:1769,2987|Yishun Park:2245,2426|Pearl’s Hill City Park:847,2398|Jurong Hill Park:1178,1072|Istana Park:993,2438|Sembawang Park:2614,2368|HortPark:791,1995|Kent Ridge Park:834,1907|Bukit Batok Nature Park:1500,1655|Admiralty Park:2464,1814|Woodlands Waterfront Park:2531,1801|Changi Beach Park:1912,3926|Clementi Woods Park:998,1677|Punggol Point Park:2210,3112|Tampines Eco Green:1638,3488|Tiong Bahru Park:877,2241|Upper Peirce Reservoir Park:1726,2120|Sembawang Hot Spring Park:2344,2231|Kranji Marshes:2192,1273|Rifle Range Nature Park:1464,1820|Upper Seletar Reservoir Park:2015,2058|Windsor Nature Park:1568,2235|Telok Blangah Hill Park:778,2095|West Coast Park:935,1675']
+];
 // ---- Data. Edit this block to add or change places. ----
 // SRC: where each recommendation, rating or opening time came from.
 const SRC={
@@ -736,6 +774,18 @@ const clock=m=>{m=Math.round(m/5)*5;const h=Math.floor(m/60)%24,n=m%60;return (h
 const mins=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 const money=v=>'S$'+(v>=20?Math.round(v):v.toFixed(2).replace('.00',''));
 const ALL={};DO.forEach(p=>ALL[p.id]={...p,k2:'do'});EAT.forEach(p=>ALL[p.id]={...p,k2:'eat',m:p.e==='s'?40:p.e==='b'?40:50});
+// Places people can ask for by name. u marks a place that is not one of our picks.
+const spot=t=>{const [x,y]=t.split(',').map(Number);return[1.2+x/1e4,103.6+y/1e4]};
+const stationBy=p=>Object.keys(ST).reduce((a,b)=>km(p,ST[a])<=km(p,ST[b])?a:b);
+CHAINS.forEach(([n,d,e,$,o,l],c)=>{const base={n,u:1,k2:'eat',m:e==='bl'?40:60,o,e,f:[],$,d,s:[],i:'Hours and prices are typical for the chain. Check this branch before you go.'};
+  const br=l.split(' ').map((q,i)=>{const p=spot(q),a=stationBy(p),id='c'+c+'-'+i;ALL[id]={...base,id,p,a,n:n.replace(', any branch','')+', near '+a,q:n.replace(', any branch','')+' '+a,hide:1};return id});
+  ALL['c'+c]={...base,id:'c'+c,p:ALL[br[0]].p,a:'The branch closest to your route',br}});
+MORE.forEach(([kind,m,o,t,F,l],g)=>l.split('|').forEach((q,i)=>{const [n,xy]=q.split(':'),p=spot(xy),id='m'+g+'-'+i;
+  ALL[id]={id,n,u:1,k2:'do',p,a:stationBy(p),kind,m,o,t:[t],$:0,F,s:[],w:kind+' near '+stationBy(p)+' MRT.',i:'Hours are typical, so check before you go.'}}));
+// A place found on the map or typed in with a postal code
+function addMine(o){if(!o||!/^y\d+$/.test(o.id)||typeof o.n!=='string'||!Array.isArray(o.p)||!o.p.every(Number.isFinite))return false;
+  const eat=o.k2==='eat',p=o.p,a=stationBy(p);
+  ALL[o.id]={id:o.id,n:o.n.slice(0,90),u:1,p,a,s:[],i:(o.rough?'The position is approximate, based on the postal district. ':'')+'We don’t have its opening hours, so check before you go.',...eat?{k2:'eat',m:60,o:[7,23],e:'ldb',f:[],$:[0,0],F:'Price not known',w:'Somewhere you asked to eat.'}:{k2:'do',m:60,o:[8,22],t:[],$:0,F:'Check the entry price',w:'A place you asked to visit.'}};return true}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dayDate=i=>{const [y,m,d]=S.date.split('-').map(Number);return new Date(y,m-1,d+i)};
 
@@ -753,14 +803,18 @@ const norm=t=>words(t).join('');
 // True when two words differ by one letter added, dropped, changed or swapped
 function near1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);
   return x.slice(1)===y||x===y.slice(1)||x.slice(1)===y.slice(1)||(x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2))}
-function searchStart(q,max=8){
+function rank(list,q,max=8){
   const all=words(q),key=all.filter(w=>!FILL.has(w)),use=key.length?key:all,j=all.join('');
   if(j.length<2)return[];
-  return START.map(x=>{let v=0;
+  return list.map(x=>{let v=0;
     for(const w of use){let b=0;for(const c of x.w)b=Math.max(b,c===w?10:c.startsWith(w)?7:w.length>4&&near1(c,w)?4:0);if(!b){v=-1;break}v+=b}
     if(v<0&&j.length>3&&x.j.includes(j))v=6;
-    if(v>0){v-=x.w.filter(c=>!FILL.has(c)).length*.6;if(x.j===j)v+=30;else if(x.j.startsWith(j))v+=3}
+    if(v>0){v-=(x.l||x.w).filter(c=>!FILL.has(c)).length*.6;if(x.j===j)v+=30;else if(x.j.startsWith(j))v+=3}
     return{x,v}}).filter(o=>o.v>0).sort((a,b)=>b.v-a.v||a.x.i-b.x.i).slice(0,max).map(o=>o.x)}
+const searchStart=(q,max)=>rank(START,q,max);
+// Other names people use for a place
+const ALSO={gbtb:'gardens by the bay flower dome cloud forest',supertree:'gardens by the bay supertree grove garden rhapsody',spectra:'merlion',oceanarium:'sea aquarium',jewel:'rain vortex',uss:'uss',skypark:'mbs',satayst:'lau pa sat',ubin:'chek jawa'};
+const WISH=Object.values(ALL).filter(p=>!p.hide).map((p,i)=>{const w=words(p.n);return{id:p.id,n:p.n,i,j:w.join(''),l:w,w:[...w,...words((ALSO[p.id]||'')+' '+(p.d||''))],kind:p.br?'Eat, the branch closest to your route':(p.k2==='eat'?'Eat':p.kind||'See and do')+', '+p.a}});
 function findStart(q){
   const exact=START.find(x=>x.n===q);if(exact)return exact;
   const pc=q.match(/\b(\d{2})\d{4}\b/);
@@ -846,7 +900,7 @@ function leg(a,b,at,date,extra){
 const legMin=l=>!l.walk&&(S.mode==='taxi'||l.none)?l.tt:l.pt;
 
 // ---- State ----
-const DEF=()=>{const d=new Date;d.setDate(d.getDate()+7);return{start:'Bugis hotels',date:iso(d),days:2,t0:540,home:1320,max:3,stay:1,adults:2,kids:0,mode:'pt',mix:'mostly',see:['nature','shopping'],eat:['hawker'],seed:7,plan:null}};
+const DEF=()=>{const d=new Date;d.setDate(d.getDate()+7);return{start:'Bugis hotels',date:iso(d),days:2,t0:540,home:1320,max:3,stay:1,adults:2,kids:0,mode:'pt',mix:'mostly',see:['nature','shopping'],eat:['hawker'],must:[],mine:[],seed:7,plan:null}};
 let S=DEF(),undo=[];
 const KEY='sg-local-itinerary-1';
 function valid(o){if(!o||typeof o!=='object')return null;const s={...DEF(),...o};
@@ -855,6 +909,7 @@ function valid(o){if(!o||typeof o!=='object')return null;const s={...DEF(),...o}
   if(!o.max&&o.pace)s.max={relaxed:2,balanced:3,packed:4}[o.pace]||3;delete s.pace;
   s.max=Math.min(5,Math.max(1,s.max|0));if(![.75,1,1.3].includes(s.stay))s.stay=1;s.t0=Math.min(1020,Math.max(420,+s.t0||540));s.home=+s.home||0;if(s.home&&s.home<s.t0+180)s.home=1320;
   if(!Array.isArray(s.see)||!Array.isArray(s.eat))return null;
+  s.mine=(Array.isArray(s.mine)?s.mine:[]).filter(addMine);s.must=[...new Set(Array.isArray(s.must)?s.must:[])].filter(x=>ALL[x]);
   if(!Array.isArray(s.plan)||s.plan.some(d=>!Array.isArray(d)||d.some(x=>!ALL[x.id])))s.plan=null;
   return s}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -890,7 +945,7 @@ function score(p,kind,ctx){
 function pick(kind,meal,t,date,ctx,used,limit){
   let best=null,bs=-1e8;
   for(const p of Object.values(ALL)){
-    if(p.k2!==kind)continue;
+    if(p.u||p.k2!==kind)continue;
     if(used.has(p.id))continue;
     if(kind==='eat'&&!p.e.includes(meal))continue;
     if(p.x&&(S.mix==='local'||ctx.tour>=(S.mix==='mostly'?1:9)))continue;
@@ -915,29 +970,56 @@ function buildDay(i,used,pins){
   const date=dayDate(i),out=[],ctx={pos:origin.p,tour:0,ate:0},max=S.max,night=nightOut()&&homeAt()>=1380,eve=night||max>3&&homeAt()>=1290?1:0,dinner=dinnerAt();
   let t=S.t0,acts=0,L=0,D=homeAt()<1110,B=t>=600,here=origin;
   const put=(p,meal)=>{t+=travel(here,p,t,date,p.E);t=Math.max(t,p.o[0]*60);t+=stay(ALL[p.id],pins.find(x=>x.id===p.id))+10;here=p;ctx.pos=p.p;used.add(p.id);if(p.x)ctx.tour++;out.push({...(pins.find(x=>x.id===p.id)||{id:p.id}),meal})};
-  const pinned=(kind,meal)=>{const q=pins.find(x=>!used2.has(x.id)&&ALL[x.id].k2===kind&&(kind==='do'||ALL[x.id].e.includes(meal)));if(q){used2.add(q.id);return ALL[q.id]}};
+  const left=k=>pins.filter(x=>!used2.has(x)&&ALL[x.id].k2===k),dayLeft=()=>left('do').filter(x=>ALL[x.id].b!=='eve').length;
+  const take=x=>{used2.add(x);if(ALL[x.id].br)x.id=branch(ALL[x.id],ctx.pos,left('do')[0]);return ALL[x.id]};
+  const pinned=(kind,meal)=>{
+    if(kind==='eat'){const q=left(kind).find(x=>x.must?x.meal===meal:ALL[x.id].e.includes(meal));return q&&take(q)}
+    // The closest one that is open when we would get there. Evening places wait until after dinner.
+    let q,bt=1e9;for(const x of left(kind)){const p=ALL[x.id];if(p.b==='eve'&&!meal)continue;const go=travel(here,p,t,date,p.E),st=Math.max(t+go,p.o[0]*60);
+      if(!fits(p,st,date,stay(p,x))||!meal&&(st-t-go>45||st+stay(p,x)>p.o[1]*60+10))continue;
+      const cost=go+(p.o[1]*60-stay(p,x)-t)*.12;if(cost<bt){bt=cost;q=x}} // Places that have to be started sooner go first
+    return q&&take(q)};
   const used2=new Set;
-  for(let n=0;n<16;n++){
+  for(let n=0;n<60;n++){const busy=dayLeft()>0;
     ctx.focus=S.see.length?S.see[(i+acts)%S.see.length]:null;ctx.ate=L;
     if(!B){B=1;const p=pinned('eat','b')||pick('eat','b',t,date,ctx,used);if(p)put(p);else t+=1;continue}
     if(!L&&t>=670){L=1;if(t<935){const p=pinned('eat','l')||pick('eat','l',t,date,ctx,used);if(p)put(p,'l')}continue}
-    if(!D&&(t>=dinner-35||(acts>=max-(night?1:0)&&L)||(acts>=max-eve&&L&&t>=960))){D=1;t=Math.max(t,dinner);const p=pinned('eat','d')||pick('eat','d',t,date,ctx,used);if(p)put(p,'d');continue}
-    if(D&&homeAt()>=1110){if(eve&&acts<max&&t<(night?1380:1260)){ctx.night=night;const p=pinned('do')||pick('do',0,t,date,ctx,used);if(p){acts++;put(p);continue}}break}
-    if(D&&L&&(acts>=max||t>homeAt()-75))break;
-    if(acts>=max-(night?1:0)){t=Math.max(t,L?dinner:690);continue}
-    const p=pinned('do')||pick('do',0,t,date,ctx,used,L?dinner+70:825);
+    if(!D&&(t>=dinner-35||!busy&&((acts>=max-(night?1:0)&&L)||(acts>=max-eve&&L&&t>=960)))){D=1;t=Math.max(t,dinner);const p=pinned('eat','d')||pick('eat','d',t,date,ctx,used);if(p)put(p,'d');continue}
+    if(D&&homeAt()>=1110){const q=pinned('do',1);if(q){acts++;put(q);continue}if(eve&&acts<max&&t<(night?1380:1260)){ctx.night=night;const p=pick('do',0,t,date,ctx,used);if(p){acts++;put(p);continue}}break}
+    if(D&&L&&(acts>=max&&!busy||t>homeAt()-75))break;
+    if(acts>=max-(night?1:0)&&!busy){t=Math.max(t,L?dinner:690);continue}
+    let p=pinned('do');if(!p&&acts+left('do').length>=max){t+=30;continue}p??=pick('do',0,t,date,ctx,used,L?dinner+70:825);
     if(p){acts+=p.m>200?2:1;if(p.L)L=1;put(p)}else t+=45;
   }
-  pins.filter(x=>!used2.has(x.id)).forEach(x=>{out.splice(Math.max(0,out.length-1),0,x)});
+  pins.filter(x=>!used2.has(x)).forEach(x=>{const p=take(x);out.splice(p.k2==='eat'&&S.t0>=935&&!p.e.includes('d')?0:p.b==='eve'||p.e==='s'?out.length:Math.max(0,out.length-1),0,x)});
   return out;
 }
+// The branch of a chain that adds the least travel between here and the next fixed stop, or the starting point
+const branch=(p,pos,next)=>{const to=next?ALL[next.id].p:origin.p,cost=id=>km(pos,ALL[id].p)+.6*km(ALL[id].p,to);return p.br.reduce((a,b)=>cost(a)<=cost(b)?a:b)};
+// Share the must-visit places out over the days: open that day, close together, and not too many at once
+function shareOut(pins){
+  const days=pins.map((x,i)=>({date:dayDate(i),x,min:x.reduce((a,q)=>a+(ALL[q.id].k2==='do'?ALL[q.id].m:0),0),n:x.filter(q=>ALL[q.id].k2==='do').length,eve:0,meals:[...S.t0<600?'b':'',...S.t0<935?'l':'',...homeAt()>=1110?'d':'']}));
+  const all=S.must.map(k=>ALL[k]).sort((a,b)=>(a.k2==='eat')-(b.k2==='eat')||b.m-a.m);
+  for(const p of all){let best,bc=1e9,bm;
+    for(const d of days){const others=d.x.filter(q=>!ALL[q.id].br).map(q=>km(ALL[q.id].p,p.p));
+      let c=closed(p,d.date)?500:0,meal;if(others.length&&!p.br)c+=others.reduce((a,b)=>a+b)/others.length*.7;
+      if(p.k2==='eat'){meal=[...p.e].find(e=>d.meals.includes(e));c+=meal?0:200;c+=d.x.filter(q=>ALL[q.id].k2==='eat').length*3}
+      else{c+=d.min/40+(d.n>=S.max?60:0)+(d.min+p.m>420?40:0);if(p.b==='eve')c+=d.eve*90}
+      if(c<bc){bc=c;best=d;bm=meal}}
+    const old=mustMins[p.id];best.x.push({id:p.id,must:p.id,...bm&&{meal:bm},...old&&{m:old}});
+    if(p.k2==='eat')best.meals=best.meals.filter(e=>e!==bm);else{best.min+=p.m;best.n++;if(p.b==='eve')best.eve++}}
+}
+let mustMins={};
 function generate(){
-  rnd=S.seed*7919%2147483647||1;const old=S.plan||[],pins=[];
-  for(let i=0;i<S.days;i++)pins.push((old[i]||[]).filter(x=>x.pin));
+  rnd=S.seed*7919%2147483647||1;const old=S.plan||[],pins=[],must=new Set(S.must);
+  mustMins={};old.flat().forEach(x=>{if(x.must&&x.m)mustMins[x.must]=x.m});
+  for(let i=0;i<S.days;i++)pins.push((old[i]||[]).filter(x=>x.pin&&!x.must&&!must.has(x.id)));
+  shareOut(pins);
   const used=new Set(pins.flat().map(x=>x.id));S.plan=[];
   for(let i=0;i<S.days;i++){S.plan.push(buildDay(i,used,pins[i]));
-    // Drop stops that aren't kept, activities first, until the day ends in time
-    if(S.home)while(timeline(i).home>S.home){const D=S.plan[i];let k=D.findLastIndex(x=>!x.pin&&ALL[x.id].k2==='do');if(k<0||D.length<3)k=D.findLastIndex(x=>!x.pin);if(k<0)break;D.splice(k,1)}}
+    // Drop stops that nobody asked for, activities first, until the day ends in time
+    const free=x=>!x.pin&&!x.must;
+    if(S.home)while(timeline(i).home>S.home){const D=S.plan[i];let k=D.findLastIndex(x=>free(x)&&ALL[x.id].k2==='do');if(k<0||D.length<3)k=D.findLastIndex(free);if(k<0)break;D.splice(k,1)}}
 }
 // Times and legs for a day, worked out from the list of stops
 function timeline(i){
@@ -960,18 +1042,20 @@ function timeline(i){
 // ---- Drawing the page ----
 const TAG={nature:'Nature',kids:'Kids-friendly',shopping:'Shopping',heritage:'Heritage',night:'Party'};
 const FTAG={hawker:'Hawker',cafe:'Cafe and dim sum',peranakan:'Peranakan',indian:'Indian',malay:'Malay',zichar:'Zi char and local classics',seafood:'Seafood',supper:'Supper',veg:'Vegetarian'};
-const gmap=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n.split(',')[0]+' Singapore');
+const gmap=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.q||(p.u?p.n:p.n.split(',')[0]))+' Singapore');
 const gdir=(a,b,m)=>'https://www.google.com/maps/dir/?api=1&origin='+a.p.join(',')+'&destination='+b.p.join(',')+'&travelmode='+m;
 const stars=p=>p.g?`<span class="g"><b>${p.g[0].toFixed(1)}</b> on Google${p.g[1]?', '+p.g[1].toLocaleString('en-SG')+' reviews':''}${p.gn?' ('+esc(p.gn)+')':''}</span>`:'';
-const price=p=>p.k2==='eat'?`S$${p.$[0]} to ${p.$[1]} a person`:p.F?(p.F==='ticketed'?'Ticketed':p.F):p.$?`About S$${p.$} an adult`:'Free';
-const badge=p=>p.x?'<span class="b tour">Touristy</span>':'<span class="b loc">Local pick</span>';
+const price=p=>p.k2==='eat'&&p.F?p.F:p.k2==='eat'?`S$${p.$[0]} to ${p.$[1]} a person`:p.F?(p.F==='ticketed'?'Ticketed':p.F):p.$?`About S$${p.$} an adult`:'Free';
+const what=p=>p.d?'Order: '+p.d+'.':p.w;
+const label=p=>p.u?'your pick':p.x?'touristy':'local pick';
+const badge=p=>p.u?'<span class="b mine">Your pick</span>':p.x?'<span class="b tour">Touristy</span>':'<span class="b loc">Local pick</span>';
 const srcs=p=>p.s.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>`).join(', ');
 // Which details are open, so they stay open when the plan is redrawn
 const opened=new Set;
 const fold=(key,cls,sum,body)=>`<details class="${cls}" data-k="${key}"${opened.has(key)?' open':''}><summary>${sum}</summary>${body}</details>`;
 // One line for each trip. The route, advice and map links are inside.
 function legHTML(l,key){
-  if(l.walk)return`<div class="leg"><p>Walk <b>${l.pt} min</b></p></div>`;
+  if(l.walk)return`<div class="leg"><p>Walk <b>${Math.max(1,l.pt)} min</b></p></div>`;
   const save=l.pt-l.tt,cab=`S$${Math.round(l.lo)} to ${Math.round(l.hi)}`,wk=walkMin(km(l.from.p,l.to.p));
   const link=(m,t)=>`<a href="${gdir(l.from,l.to,m)}" target="_blank" rel="noopener">${t}</a>`;
   if(l.none)return fold(key,'leg',`<span class="ways"><span class="way on">Taxi <b>${mins(l.tt)}</b> ${cab}</span><span class="way">Trains and buses have stopped</span></span>`,
@@ -994,27 +1078,27 @@ function draw(){
     ${T.rows.length?'':'<p class="empty">Nothing planned yet. Add places from the list below.</p>'}
     ${T.rows.map((r,j)=>{const p=r.p,at=`data-d="${i}" data-j="${j}"`,short=p.k2==='do'&&r.to-r.from<p.m*.7,late=p.t?.includes('night');
       return`${legHTML(r.l,'leg'+i+p.id)}${r.gap>=30?`<p class="gap">Free time, about ${mins(Math.round(r.gap/5)*5)}</p>`:''}<article class="${p.x?'tour':''}"><div class="when"><b>${clock(r.from)}</b><span>to ${clock(r.to)}</span></div><div class="what">
-      <h3>${esc(p.n)}</h3><p class="meta">${badge(p)}<span>${esc(p.a)}</span><span>${price(p)}</span>${p.g?`<span><b>${p.g[0].toFixed(1)}</b> on Google</span>`:''}${r.s.pin?'<span><b>Kept</b></span>':''}</p>
-      <p>${p.k2==='eat'?'<b>Order:</b> '+esc(p.d)+'.':esc(p.w)}</p>${late&&p.i?`<p class="tip">${esc(p.i)}</p>`:''}${r.warn?`<p class="warn">${r.warn}</p>`:''}${short?`<p class="tip short">Shorter than most visits, which take about ${mins(p.m)}.</p>`:''}
+      <h3>${esc(p.n)}</h3><p class="meta">${badge(p)}<span>${esc(p.a)}</span><span>${price(p)}</span>${p.g?`<span><b>${p.g[0].toFixed(1)}</b> on Google</span>`:''}${r.s.must&&!p.u?'<span><b>Must-visit</b></span>':r.s.pin?'<span><b>Kept</b></span>':''}</p>
+      <p>${p.d?'<b>Order:</b> '+esc(p.d)+'.':esc(p.w)}</p>${late&&p.i?`<p class="tip">${esc(p.i)}</p>`:''}${r.warn?`<p class="warn">${r.warn}</p>`:''}${short?`<p class="tip short">Shorter than most visits, which take about ${mins(p.m)}.</p>`:''}
       ${fold(p.id,'more-of',`Change or see details<span class="vh"> for ${esc(p.n)}</span>`,`${!late&&p.i?`<p>${esc(p.i)}</p>`:''}${p.g&&p.g[1]||p.M?`<p>${[p.g&&p.g[1]?stars(p):'',p.M?'MICHELIN-listed stall':''].filter(Boolean).join('. ')}.</p>`:''}
-      <div class="stay"><label for="m${i}-${j}">Time here</label><select id="m${i}-${j}" ${at}>${stays(r.to-r.from)}</select>${p.k2==='do'?`<span>Most visits take about ${mins(p.m)}</span>`:''}</div>
-      <div class="acts"><button data-a="swap" ${at}>Swap</button><button data-a="pin" ${at} aria-pressed="${!!r.s.pin}">${r.s.pin?'Kept':'Keep'}</button><button data-a="up" ${at} ${j?'':'disabled'}>Earlier</button><button data-a="down" ${at} ${j<T.rows.length-1?'':'disabled'}>Later</button><button data-a="del" ${at} aria-label="Remove ${esc(p.n)}">Remove</button></div>
-      <p class="src"><a href="${gmap(p)}" target="_blank" rel="noopener">See it on Google Maps</a>. Recommended by ${srcs(p)}.</p>`)}</div></article>`}).join('')}
+      <div class="stay"><label for="m${i}-${j}">Time here</label><select id="m${i}-${j}" ${at}>${stays(r.to-r.from)}</select>${p.k2==='do'&&!p.id.startsWith('y')?`<span>Most visits take about ${mins(p.m)}</span>`:''}</div>
+      <div class="acts"><button data-a="swap" ${at}>Swap</button>${r.s.must?'':`<button data-a="pin" ${at} aria-pressed="${!!r.s.pin}">${r.s.pin?'Kept':'Keep'}</button>`}<button data-a="up" ${at} ${j?'':'disabled'}>Earlier</button><button data-a="down" ${at} ${j<T.rows.length-1?'':'disabled'}>Later</button><button data-a="del" ${at} aria-label="Remove ${esc(p.n)}">Remove</button></div>
+      <p class="src"><a href="${gmap(p)}" target="_blank" rel="noopener">See it on Google Maps</a>. ${p.u?'You asked for this one. Position from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.':`Recommended by ${srcs(p)}.`}</p>`)}</div></article>`}).join('')}
     ${T.back?`<h4>Back to ${esc(origin.n)}</h4>${legHTML(T.back,'back'+i)}${T.lastT?`<p class="last">${T.back.none?'To catch the last train instead, leave':'Last train back: leave'} ${esc(T.rows.at(-1).p.n)} by about ${clock(T.lastT-5)}.${eveExtra(T.date)?' Trains run later than usual on this date.':''}</p>`:''}`:''}
     <dl><div><dt>Food</dt><dd>S$${z.f0} to ${z.f1}</dd></div><div><dt>Tickets</dt><dd>${z.tk?'S$'+z.tk:'Free'}</dd></div><div><dt>Public transport${z.n1?', then a late taxi':''}</dt><dd>${z.n1?`S$${Math.round(z.pt+z.n0)} to ${Math.round(z.pt+z.n1)}`:money(z.pt)}, ${mins(z.mp)}</dd></div><div><dt>Taxi all day</dt><dd>S$${Math.round(z.x0)} to ${Math.round(z.x1)}, ${mins(z.mt)}</dd></div></dl></section>`}).join('');
   $('undo').disabled=!undo.length;
-  const q=S.plan.flat(),loc=q.filter(x=>!ALL[x.id].x).length;
-  $('sum').textContent=`${q.length} stops, ${loc} of them local picks${q.length-loc?' and '+(q.length-loc)+' touristy':''}`;
+  const q=S.plan.flat(),tour=q.filter(x=>ALL[x.id].x).length,own=q.filter(x=>ALL[x.id].u).length;
+  $('sum').textContent=`${q.length} stops: ${[q.length-tour-own+' local picks',tour&&tour+' touristy',own&&own+' of your own'].filter(Boolean).join(', ')}`;drawMust();
   drawList();save();
 }
 let lib='all';
 function drawList(){
   const inPlan=new Set(S.plan.flat().map(x=>x.id)),q=norm($('q').value||'');
-  const L=Object.values(ALL).filter(p=>(lib==='all'||lib==='eat'&&p.k2==='eat'||lib==='tour'&&p.x||p.k2==='do'&&p.t.includes(lib))&&(!q||norm(p.n+p.a+(p.d||'')).includes(q)));
+  const L=Object.values(ALL).filter(p=>!p.u&&(lib==='all'||lib==='eat'&&p.k2==='eat'||lib==='tour'&&p.x||p.k2==='do'&&p.t.includes(lib))&&(!q||norm(p.n+p.a+(p.d||'')).includes(q)));
   $('count').textContent=L.length+(L.length===1?' place':' places');
   $('list').innerHTML=L.map(p=>`<li><div><h3>${esc(p.n)}</h3><p class="meta">${badge(p)}<span>${esc(p.a)}</span><span>${price(p)}</span></p><p>${esc(p.w||p.d+'.')}</p>${stars(p)?'<p class="rate">'+stars(p)+'</p>':''}</div>${inPlan.has(p.id)?'<span class="in">In your plan</span>':`<div class="add">${S.plan.map((_,i)=>`<button data-add="${p.id}" data-d="${i}" aria-label="Add ${esc(p.n)} to day ${i+1}">Day ${i+1}</button>`).join('')}</div>`}</li>`).join('')||'<li>No places match. Try another word.</li>';
 }
-const snap=()=>{undo.push(JSON.stringify(S.plan));if(undo.length>30)undo.shift()};
+const snap=()=>{undo.push(JSON.stringify([S.plan,S.must]));if(undo.length>30)undo.shift()};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
 
 // ---- Form ----
@@ -1022,12 +1106,12 @@ const chips=(id,o,cur)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<label><
 function fill(){
   $('from').value=S.start;$('date').value=S.date;$('days').value=S.days;$('t0').value=S.t0;$('home').value=S.home;$('max').value=S.max;$('stay').value=S.stay;$('adults').value=S.adults;$('kidsn').value=S.kids;
   document.querySelectorAll('input[name=mode]').forEach(e=>e.checked=e.value===S.mode);document.querySelectorAll('input[name=mix]').forEach(e=>e.checked=e.value===S.mix);
-  chips('see',TAG,S.see);chips('eat',FTAG,S.eat);
+  $('want').value='';chips('see',TAG,S.see);chips('eat',FTAG,S.eat);
 }
 function locate(){const o=findStart($('from').value);if(!o){$('where').textContent=`We could not find that. Try the hotel’s name, an MRT station or a 6-digit postal code. Your plan still starts from ${origin.n}.`;$('where').className='bad';return false}
   origin=o;S.start=o.i===undefined?$('from').value:o.n;$('from').value=S.start;const n=near(o.p)[0],w=Math.round(walkMin(n[1]));$('where').className='';$('where').textContent=`${o.kind==='Hotel'?'Hotel found':o.n}. Nearest MRT: ${n[0]}, ${w<=25?'about '+Math.max(1,w)+' min on foot':'best reached by bus'}.${o.rough?' Position is approximate, based on the postal district.':''}`;return true}
 function change(regen){if(regen){snap();generate()}draw()}
-document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!locate())return $('from').focus();snap();S.seed=(S.seed*31+17)%99991;generate();draw();toast('New itinerary ready. Stops you kept are still in it.');$('plan').scrollIntoView({block:'start'})});
+document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!locate())return $('from').focus();snap();S.seed=(S.seed*31+17)%99991;generate();draw();toast('New itinerary ready. Stops you kept and must-visit places are still in it.');$('plan').scrollIntoView({block:'start'})});
 // Suggestions under the starting point field
 let opts=[],cur=-1,last='';
 const closeOpts=()=>{$('opts').hidden=true;$('from').setAttribute('aria-expanded','false');$('from').removeAttribute('aria-activedescendant');cur=-1};
@@ -1044,8 +1128,50 @@ $('from').addEventListener('keydown',e=>{const open=!$('opts').hidden;
 $('from').addEventListener('blur',commit);
 $('opts').addEventListener('mousedown',e=>e.preventDefault());
 $('opts').addEventListener('click',e=>{const li=e.target.closest('li');if(li){$('from').value=opts[+li.id.slice(3)].n;$('from').blur()}});
+// ---- Must-visit places ----
+let wish=[],wi=-1,found=null,looking=false;
+function drawMust(){const at={};S.plan.forEach((_,i)=>timeline(i).rows.forEach(r=>{if(r.s.must)at[r.s.must]=[i,r]}));
+  $('musts').innerHTML=S.must.map(k=>{const p=ALL[k],x=at[k];return`<li><div><b>${esc(p.n.replace(', any branch',''))}</b><small${x?.[1].warn?' class="bad"':''}>${x?`Day ${x[0]+1}, ${clock(x[1].from)}${p.br?', near '+esc(x[1].p.a):''}${x[1].warn?'. '+x[1].warn:''}`:'Not in the plan'}</small></div><button type="button" data-k="${k}" aria-label="Remove ${esc(p.n)}">&times;</button></li>`}).join('')}
+const closeWish=()=>{$('wopts').hidden=true;$('want').setAttribute('aria-expanded','false');$('want').removeAttribute('aria-activedescendant');wi=-1};
+function showWish(){const q=$('want').value.trim(),pc=q.match(/\b(\d{2})\d{4}\b/);
+  if(q.length<2)return closeWish();
+  if(found)wish=found;
+  else if(pc){const n=q.replace(pc[0],'').replace(/\b(singapore|s)\b\s*$/i,'').replace(/^[\s,]+|[\s,()]+$/g,''),h=START.find(x=>x.pc===pc[0]),p=h?h.p:SECT[pc[1]];
+    wish=n&&p?['do','eat'].map(k2=>({n,kind:k2==='eat'?'Add as somewhere to eat':'Add as somewhere to visit',add:{n,p,k2,rough:h?0:1}})):[]}
+  else{wish=rank(WISH.filter(x=>!S.must.includes(x.id)),q,6);if(q.length>2)wish.push({n:`Search the map for “${q}”`,kind:'For any other place in Singapore',look:q})}
+  if(!wish.length)return closeWish();
+  $('wopts').innerHTML=wish.map((o,i)=>`<li role="option" id="w${i}" aria-selected="${i===wi}">${esc(o.n)}<small>${esc(o.kind)}</small></li>`).join('');
+  $('wopts').hidden=false;$('want').setAttribute('aria-expanded','true');if(wi>=0){$('want').setAttribute('aria-activedescendant','w'+wi);$('w'+wi).scrollIntoView({block:'nearest'})}}
+const say=(m,bad)=>{$('wsay').innerHTML=m;$('wsay').className=bad?'note bad':'note'};
+const HINT=$('wsay').innerHTML,OSM='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
+// Looks a place up only when someone asks for it, one search at a time
+const looked=new Map;
+async function lookUp(q){if(looking)return;looking=true;closeWish();say('Searching the map…');
+  try{let L=looked.get(q.toLowerCase());
+    if(!L){const c=new AbortController,to=setTimeout(()=>c.abort(),9000);
+      const res=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=sg&accept-language=en&q='+encodeURIComponent(q),{signal:c.signal});clearTimeout(to);if(!res.ok)throw 0;
+      L=(await res.json()).map(x=>({n:x.name||x.display_name.split(',')[0],kind:x.display_name.split(', ').slice(1,4).join(', '),add:{n:x.name||x.display_name.split(',')[0],p:[+x.lat,+x.lon],k2:/^(restaurant|cafe|fast_food|food_court|ice_cream|bakery|confectionery|coffee|pastry)$/.test(x.type)?'eat':'do'}}));looked.set(q.toLowerCase(),L)}
+    if($('want').value.trim()!==q)say(HINT);
+    else if(L.length){found=L;showWish();say('Pick the right one. Results '+OSM+'.')}
+    else say('Not found on the map. Try its full name, or type the name followed by its 6-digit postal code.',1)}
+  catch{say('The map search is not available right now. Type the name followed by its 6-digit postal code instead.',1)}
+  setTimeout(()=>looking=false,1100)}
+function choose(o){if(!o)return;if(o.look)return lookUp(o.look);
+  snap();let id=o.id;if(o.add){id='y'+(Math.max(0,...S.mine.map(x=>+x.id.slice(1)))+1);const m={...o.add,id};addMine(m);S.mine.push(m)}
+  S.must.push(id);$('want').value='';found=null;closeWish();say(HINT);generate();draw();
+  const n=ALL[id].n.replace(', any branch',''),d=S.plan.findIndex(D=>D.some(x=>x.must===id));toast(`${n} added to day ${d+1}.`)}
+$('want').addEventListener('input',()=>{wi=-1;found=null;showWish()});
+$('want').addEventListener('focus',showWish);
+$('want').addEventListener('blur',closeWish);
+$('want').addEventListener('keydown',e=>{const open=!$('wopts').hidden;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!open)return showWish();wi=e.key==='ArrowDown'?(wi+1)%wish.length:(wi<=0?wish.length:wi)-1;showWish()}
+  else if(e.key==='Enter'){e.preventDefault();if(open)choose(wish[Math.max(0,wi)])}
+  else if(e.key==='Escape')closeWish()});
+$('wopts').addEventListener('mousedown',e=>e.preventDefault());
+$('wopts').addEventListener('click',e=>{const li=e.target.closest('li');if(li)choose(wish[+li.id.slice(1)])});
+$('musts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;snap();S.must=S.must.filter(k=>k!==b.dataset.k);generate();draw();$('want').focus();closeWish()});
 $('form').addEventListener('change',e=>{const t=e.target,v=t.value;
-  if(t.id==='from')return;
+  if(t.id==='from'||t.id==='want')return;
   if(t.name==='mode'){S.mode=v;return draw()}
   if(t.id==='adults'||t.id==='kidsn'){S.adults=Math.min(12,Math.max(1,$('adults').value|0));const k=Math.min(10,Math.max(0,$('kidsn').value|0)),flip=!k!==!S.kids;S.kids=k;$('adults').value=S.adults;$('kidsn').value=k;return change(flip)}
   if(t.name==='mix')S.mix=v;
@@ -1056,24 +1182,25 @@ $('form').addEventListener('change',e=>{const t=e.target,v=t.value;
   if(t.id==='see-night'&&t.checked){if(S.kids){toast('Nights out are left off while there are children in the group.')}else if(S.home&&S.home<1500){S.home=1620;$('home').value=1620;toast('“Home by” is now 3am so there is time for a night out. Change it if you like.')}}
   change(1)});
 $('trip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.d,j=+b.dataset.j,D=S.plan[i],a=b.dataset.a;snap();
-  if(a==='del'){const [x]=D.splice(j,1);toast(ALL[x.id].n+' removed.')}
+  const drop=x=>{if(x.must)S.must=S.must.filter(k=>k!==x.must)};
+  if(a==='del'){const [x]=D.splice(j,1);drop(x);toast(ALL[x.id].n+' removed.')}
   if(a==='up')[D[j-1],D[j]]=[D[j],D[j-1]];
   if(a==='down')[D[j+1],D[j]]=[D[j],D[j+1]];
   if(a==='pin')D[j].pin=!D[j].pin;
   if(a==='swap'){const T=timeline(i),r=T.rows[j],prev=j?T.rows[j-1]:null,p=r.p,used=new Set(S.plan.flat().map(x=>x.id));(S.gone??=[]).push(p.id);S.gone=S.gone.slice(-12);S.gone.forEach(x=>used.add(x));
-    const t=r.from-(r.l.pt||0),ctx={pos:prev?prev.p.p:origin.p,night:p.t?.includes('night'),tour:D.filter((x,k)=>k!==j&&ALL[x.id].x).length,ate:T.rows.some((x,k)=>k<j&&x.p.k2==='eat'&&x.from>660)?1:0,focus:p.k2==='do'?p.t[0]:null};
+    const t=r.from-(r.l.pt||0),ctx={pos:prev?prev.p.p:origin.p,night:p.t?.includes('night'),tour:D.filter((x,k)=>k!==j&&ALL[x.id].x).length,ate:T.rows.some((x,k)=>k<j&&x.p.k2==='eat'&&x.from>660)?1:0,focus:p.k2==='do'?p.t[0]||null:null};
     const meal=r.from<630?'b':r.from<960?'l':'d',go=()=>pick(p.k2,meal,t,T.date,ctx,used,p.k2==='do'?Math.max(r.to+50,t+130):0);
     let n=go();if(!n){S.gone=[];n=(used.clear(),S.plan.flat().forEach(x=>used.add(x.id)),go())}
-    if(n){if(opened.has(p.id))opened.add(n.id);D[j]={id:n.id,meal:D[j].meal};toast('Swapped for '+n.n+'.')}else{undo.pop();toast('Nothing else fits that time. Try more interests, or add a place from the list.')}}
+    if(n){if(opened.has(p.id))opened.add(n.id);drop(D[j]);D[j]={id:n.id,meal:D[j].meal};toast('Swapped for '+n.n+'.')}else{undo.pop();toast('Nothing else fits that time. Try more interests, or add a place from the list.')}}
   draw();const f=$('trip').querySelector(`[data-a="${a}"][data-d="${i}"][data-j="${a==='up'?j-1:a==='down'?j+1:Math.min(j,D.length-1)}"]`);const box=f?.closest('details');(box&&!box.open?box.querySelector('summary'):f)?.focus({preventScroll:true})});
 $('trip').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)opened[e.target.open?'add':'delete'](k)},true);
-$('trip').addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT')return;snap();const x=S.plan[+t.dataset.d][+t.dataset.j];x.m=+t.value;x.pin=true;draw();$(t.id)?.focus({preventScroll:true})});
+$('trip').addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT')return;snap();const x=S.plan[+t.dataset.d][+t.dataset.j];x.m=+t.value;if(!x.must)x.pin=true;draw();$(t.id)?.focus({preventScroll:true})});
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;snap();const D=S.plan[+b.dataset.d],p=ALL[b.dataset.add],T=timeline(+b.dataset.d);
   let at=T.rows.findIndex(r=>r.from>(p.t?.includes('night')?1700:p.b==='eve'?1200:p.k2==='eat'?(p.e==='b'?500:p.e.includes('l')?690:1050):p.b==='am'?600:840));if(at<0)at=D.length;
   D.splice(at,0,{id:p.id,pin:true});draw();toast(p.n+' added to day '+(+b.dataset.d+1)+'.')});
 $('lib').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lib=b.value;$('lib').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawList()});
 $('q').addEventListener('input',drawList);
-$('undo').addEventListener('click',()=>{if(!undo.length)return;S.plan=JSON.parse(undo.pop());S.days=S.plan.length;$('days').value=S.days;draw();toast('Undone.')});
+$('undo').addEventListener('click',()=>{if(!undo.length)return;[S.plan,S.must]=JSON.parse(undo.pop());S.days=S.plan.length;$('days').value=S.days;draw();toast('Undone.')});
 
 // ---- PDF ----
 const ascii=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-');
@@ -1091,8 +1218,8 @@ function makePDF(){
     T.rows.forEach(r=>{legP(r.l);need(34);const top=y;
       doc.setFont('helvetica','bold').setFontSize(11);col(INK);doc.text(clock(r.from),M,top+4);doc.setFont('helvetica','normal').setFontSize(9);col(SOFT);doc.text('to '+clock(r.to),M,top+8.5);
       text(r.p.n,TX,R-TX,12.5,'bold',INK,1.32,gmap(r.p));
-      text(`${r.p.x?'TOURISTY':'LOCAL PICK'}  |  ${r.p.a}  |  ${price(r.p)}`,TX,R-TX,9,'bold',r.p.x?[166,72,0]:JADE);
-      text(r.p.k2==='eat'?'Order: '+r.p.d+'.':r.p.w,TX,R-TX,10,'normal',INK);
+      text(`${label(r.p).toUpperCase()}  |  ${r.p.a}  |  ${price(r.p)}`,TX,R-TX,9,'bold',r.p.x?[166,72,0]:JADE);
+      text(what(r.p),TX,R-TX,10,'normal',INK);
       if(r.p.g)text(`${r.p.g[0].toFixed(1)} on Google${r.p.g[1]?', '+r.p.g[1].toLocaleString('en-SG')+' reviews':''}${r.p.gn?' ('+r.p.gn+')':''}`,TX,R-TX,9,'normal',SOFT);
       if(r.p.i)text(r.p.i,TX,R-TX,9,'italic',SOFT);if(r.warn)text(r.warn,TX,R-TX,9,'bold',[176,30,30]);
       y+=2;doc.setDrawColor(230,205,210).line(TX,y,R,y);y+=3});
@@ -1113,7 +1240,7 @@ $('pdf').addEventListener('click',async()=>{
     if(!dl)return toast('PDF download is not available in this view. Use Copy as text instead.');
     await dl.save({filename:name,data:doc.output('blob')});toast('PDF ready.')}
   catch(e){console.error(e);toast('The PDF was not saved. Try again, or use Copy as text.')}});
-$('copy').addEventListener('click',async()=>{const o=S.plan.map((_,i)=>{const T=timeline(i);return`Day ${i+1}, ${DN(T.date)}\n`+T.rows.map(r=>`  ${r.l.walk?'Walk '+r.l.pt+' min':r.l.none?`Taxi ${r.l.tt} min`:`Public transport ${r.l.pt} min or taxi ${r.l.tt} min`}\n${clock(r.from)} ${r.p.n} (${r.p.x?'touristy':'local pick'}, ${r.p.a})\n  ${r.p.k2==='eat'?'Order: '+r.p.d:r.p.w}`).join('\n')}).join('\n\n');
+$('copy').addEventListener('click',async()=>{const o=S.plan.map((_,i)=>{const T=timeline(i);return`Day ${i+1}, ${DN(T.date)}\n`+T.rows.map(r=>`  ${r.l.walk?'Walk '+r.l.pt+' min':r.l.none?`Taxi ${r.l.tt} min`:`Public transport ${r.l.pt} min or taxi ${r.l.tt} min`}\n${clock(r.from)} ${r.p.n} (${label(r.p)}, ${r.p.a})\n  ${what(r.p)}`).join('\n')}).join('\n\n');
   try{await navigator.clipboard.writeText(o);toast('Itinerary copied.')}catch{toast('Your browser blocked copying.')}});
 
 // ---- Shophouse row ----
