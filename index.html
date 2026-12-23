@@ -1354,5 +1354,19 @@ const boot=d=>{let o=d&&d.start?d:null;if(!o)try{o=JSON.parse(localStorage.getIt
   S=valid(o)||DEF();fill();if(!locate()){S.start='Bugis hotels';fill();locate()}
   last=$('from').value;if(!S.plan||S.plan.length!==S.days)generate();draw()};
 self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data);
+/* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
+const BUILD='66866c85fd1b';
+const freshen=async()=>{
+  if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
+  try{
+    const r=await fetch('version.txt',{cache:'no-store'}),v=r.ok?(await r.text()).trim():'';
+    if(!/^[0-9a-f]{12}$/.test(v)||v===BUILD||sessionStorage.getItem('fresh')===v)return;
+    const page=await(await fetch(location.href.split('#')[0],{cache:'reload'})).text();
+    if(!page.includes(v))return;
+    sessionStorage.setItem('fresh',v);save();location.reload();
+  }catch{}
+};
+freshen();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
 }
 </script></body></html>
