@@ -77,7 +77,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <fieldset><legend>Touristy places</legend><div class="chips"><label><input type="radio" name="mix" id="mix-local" value="local"><span>None</span></label><label><input type="radio" name="mix" id="mix-mostly" value="mostly"><span>One a day at most</span></label><label><input type="radio" name="mix" id="mix-mix" value="mix"><span>Happy with more</span></label></div></fieldset>
 <fieldset><legend>Set times using</legend><div class="chips"><label><input type="radio" name="mode" id="mode-pt" value="pt"><span>Public transport</span></label><label><input type="radio" name="mode" id="mode-taxi" value="taxi"><span>Taxi</span></label></div></fieldset>
 <button class="main" type="submit">Make another itinerary</button></form>
-<div id="plan"><div class="top"><p id="sum"></p><button id="undo" type="button">Undo</button><button id="copy" type="button">Copy as text</button><button class="main" id="pdf" type="button">Save as PDF</button></div><div id="trip"></div></div>
+<div id="plan"><div class="top"><p id="sum"></p><button id="undo" type="button">Undo</button><button id="jpg" type="button">Save as JPG</button><button class="main" id="pdf" type="button">Save as PDF</button></div><div id="trip"></div></div>
 </div></main>
 <section class="more"><div class="wrap"><h2>Browse every place</h2><p>Add anything you like to a day. Places you add are kept when you make another itinerary.</p><div class="suggest"><div><h3>Know a place locals love?</h3><p>Tell us where you go and what to order or do there. We check every suggestion before adding it.</p></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfFOLZSDjUzr_QqDsWQ-Ma-cGwd8rnts2H_j4Fq678g9HwpxA/viewform" target="_blank" rel="noopener">Suggest a place</a></div><label class="l" for="q">Search by name, area or dish</label><input id="q" type="search" placeholder="Laksa, Katong, playground">
 <div id="lib"><button value="all" aria-pressed="true">All</button><button value="eat" aria-pressed="false">Food</button><button value="nature" aria-pressed="false">Nature</button><button value="kids" aria-pressed="false">Kids-friendly</button><button value="shopping" aria-pressed="false">Shopping</button><button value="heritage" aria-pressed="false">Heritage</button><button value="night" aria-pressed="false">Party</button><button value="tour" aria-pressed="false">Touristy</button></div><p id="count" role="status"></p><ul id="list"></ul></div></section>
@@ -1396,7 +1396,7 @@ function makePDF(){
       y+=2;doc.setDrawColor(230,205,210).line(TX,y,R,y);y+=3});
     if(T.back){text('Back to '+origin.n,TX,R-TX,10.5,'bold',INK);legP(T.back);if(T.lastT)text(`Last train back: leave by about ${clock(T.lastT-5)}.`,TX,R-TX,9,'bold',INK)}
     need(16);y+=1;text(`Total estimated cost for the day, for ${people()}: ${sums(z).pt} by public transport${z.n1?' and a late taxi':''}, or ${sums(z).tx} by taxi.`,M,R-M,10,'bold',INK);text(`Food ${span(z.f0,z.f1)}, tickets ${z.tk?'S$'+z.tk:'free'}, and public transport ${money(z.pt)}${z.n1?' plus a late taxi at '+span(z.n0,z.n1):''} or taxis ${span(z.x0,z.x1)}.${unpriced(T).length?' Spending at '+unpriced(T).join(' and ')+' may be extra.':''}`,M,R-M,9,'normal',SOFT)});
-  y+=5;need(20);text('Travel times and fares are estimates, not live. Opening hours, prices and ratings were gathered in December 2026 and can change, so check before you go. Place names link to Google Maps.',M,R-M,8.5,'normal',SOFT);
+  y+=5;need(20);text('Travel times and fares are estimates, not live. Opening hours, prices and ratings were last checked in '+CHECKED+' and can change, so check before you go. Place names link to Google Maps.',M,R-M,8.5,'normal',SOFT);
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i).setFont('helvetica','normal').setFontSize(8);col(SOFT);doc.text(`Page ${i} of ${n}`,R,291,{align:'right'})}
   return doc;
 }
@@ -1408,11 +1408,41 @@ $('pdf').addEventListener('click',async()=>{
   try{const doc=makePDF();
     if(!inClaude){doc.save(name);return toast('PDF saved to your downloads.')}
     dl??=await Promise.race([self.claude.use('downloads'),new Promise(r=>setTimeout(r,5000))]);
-    if(!dl)return toast('PDF download is not available in this view. Use Copy as text instead.');
+    if(!dl)return toast('PDF download is not available in this view.');
     await dl.save({filename:name,data:doc.output('blob')});toast('PDF ready.')}
-  catch(e){console.error(e);toast('The PDF was not saved. Try again, or use Copy as text.')}});
-$('copy').addEventListener('click',async()=>{const o=S.plan.map((_,i)=>{const T=timeline(i);return`Day ${i+1}, ${DN(T.date)}\n`+T.rows.map(r=>`  ${r.l.walk?'Walk '+r.l.pt+' min':r.l.none?`Taxi ${r.l.tt} min`:`Public transport ${r.l.pt} min or taxi ${r.l.tt} min`}\n${clock(r.from)} ${r.meal?r.meal+': ':''}${r.p.n} (${[label(r.p),types(r.p),r.p.a].filter(Boolean).join(', ')})\n  ${what(r.p)}`).join('\n')}).join('\n\n');
-  try{await navigator.clipboard.writeText(o);toast('Itinerary copied.')}catch{toast('Your browser blocked copying.')}});
+  catch(e){console.error(e);toast('The PDF was not saved. Try again, or use Save as JPG.')}});
+// ---- JPG: one image for each day, 1080 pixels wide so it reads well on a phone ----
+const SITE='rachexplores07.github.io/singapore-local-itinerary';
+function dayImage(i){
+  const T=timeline(i),z=totals(T),W=1080,M=60,TX=280,R=W-M,INK='#341022',SOFT='#6d4a59',JADE='#00625c',c=document.createElement('canvas'),g=c.getContext('2d');let y=0,paint=false;
+  const font=(px,w,f='Figtree')=>g.font=`${w} ${px}px ${f}, system-ui, sans-serif`;
+  const lines=(s,w)=>{const L=[];let q='';for(const word of String(s).split(' ')){const n=q?q+' '+word:word;if(q&&g.measureText(n).width>w){L.push(q);q=word}else q=n}if(q)L.push(q);return L};
+  const text=(s,x,w,px,weight,color,f)=>{font(px,weight,f);for(const q of lines(s,w)){y+=px*1.3;if(paint){g.fillStyle=color;g.fillText(q,x,y-px*.32)}}};
+  const box=(x,top,w,h,rad,color)=>{if(!paint)return;g.fillStyle=color;g.beginPath();g.roundRect?g.roundRect(x,top,w,h,rad):g.rect(x,top,w,h);g.fill()};
+  const trip=l=>l.walk?`Walk ${Math.max(1,l.pt)} min`:l.none?`Taxi ${mins(l.tt)}`:S.mode==='taxi'?`Taxi ${mins(l.tt)}, or public transport ${mins(l.pt)}`:`Public transport ${mins(l.pt)}, or taxi ${mins(l.tt)}`;
+  const ride=l=>{y+=20;const top=y;text(trip(l),TX,R-TX,30,400,SOFT);if(paint){g.fillStyle='#ecc8ce';for(let k=top-8;k<y+8;k+=14)g.fillRect(TX-44,k,5,7)}y+=20};
+  const go=()=>{y=0;
+    box(0,0,W,250,0,INK);y=34;text('Singapore, the local way',M,R-M,32,600,'#f7aab2');text(`Day ${i+1}`,M,R-M,76,700,'#ffffff','Gabarito');text(`${DN(T.date)}, from ${origin.n}`,M,R-M,32,400,'#f6dfe4');y=Math.max(y+24,250);
+    T.rows.forEach(r=>{ride(r.l);const top=y;
+      text(clock(r.from),M,TX-M,40,700,INK,'Gabarito');text('to '+clock(r.to),M,TX-M,28,400,SOFT);if(r.meal)text(r.meal,M,TX-M,30,700,INK);const left=y;y=top;
+      text(r.p.n,TX,R-TX,44,700,INK,'Gabarito');y+=8;
+      const tag=r.p.u?'Your pick':r.p.x?'Touristy':'Local pick';font(28,700);const w=g.measureText(tag).width+28;box(TX,y,w,46,8,r.p.x&&!r.p.u?'#ffc83d':JADE);if(paint){g.fillStyle=r.p.x&&!r.p.u?INK:'#ffffff';g.fillText(tag,TX+14,y+33)}
+      const at=y;font(30,400);const info=[types(r.p),r.p.a,price(r.p)].filter(Boolean).join(', ');if(lines(info,R-TX-w-20).length===1){y+=2;text(info,TX+w+20,R-TX-w-20,30,400,SOFT);y=Math.max(y,at+46)}else{y+=50;text(info,TX,R-TX,30,400,SOFT)}y+=6;
+      text(what(r.p),TX,R-TX,32,400,INK);if(r.warn)text(r.warn,TX,R-TX,30,700,'#a51c2c');y=Math.max(y,left)});
+    if(T.back){ride(T.back);text('Back to '+origin.n,TX,R-TX,36,700,INK,'Gabarito');text(`About ${clock(T.home)}`,TX,R-TX,30,400,SOFT)}
+    y+=30;const s=sums(z),b=y;font(32,700);const cost=`Estimated cost for ${people()}: ${S.mode==='taxi'?s.tx+' by taxi':s.pt+' by public transport'+(z.n1?' and a late taxi':'')}`,h=lines(cost,R-M-48).length*41.6+82;box(M,b,R-M,h,16,'#fdeaec');y=b+20;text(cost,M+24,R-M-48,32,700,INK);text('Times and prices are estimates. Check before you go.',M+24,R-M-48,28,400,SOFT);
+    y=b+h+34;text('Plan your own: '+SITE,M,R-M,28,600,JADE);y+=36};
+  go();c.width=W;c.height=Math.ceil(y);g.fillStyle='#ffffff';g.fillRect(0,0,W,c.height);paint=true;go();
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(new File([b],`singapore-day-${i+1}-${iso(T.date)}.jpg`,{type:'image/jpeg'})):no(new Error('No image')),'image/jpeg',.92))}
+$('jpg').addEventListener('click',async()=>{
+  const days=S.plan.map((D,i)=>D.length?i:-1).filter(i=>i>=0);if(!days.length)return toast('Add at least one stop first.');
+  try{await Promise.race([Promise.all(['700 44px Gabarito','400 32px Figtree','700 32px Figtree'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
+    const files=await Promise.all(days.map(dayImage)),n=files.length;
+    // Phones and tablets get the share menu. Everything else gets a download.
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files}))try{await navigator.share({files});return}catch(e){if(e.name==='AbortError')return}
+    for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);await new Promise(r=>setTimeout(r,350))}
+    toast(n>1?`${n} images saved to your downloads, one for each day.`:'Image saved to your downloads.')}
+  catch(e){console.error(e);toast('The images were not saved. Try again, or use Save as PDF.')}});
 
 // ---- Shophouse row ----
 {const C=[['#fff1c9','#0b6b66'],['#7cc4bd','#fff'],['#e8606f','#fff3dc'],['#fbfbf6','#2c6fae'],['#f5b93a','#7a2140'],['#5f9fd6','#fff'],['#f9d2c4','#0b6b66'],['#0f7f78','#ffe9b8'],['#fff1c9','#c23c52'],['#c9a5d6','#fff']];
@@ -1448,7 +1478,7 @@ const count=()=>{
 };
 count();addEventListener('hashchange',count);$('counted').hidden=!COUNTER;
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='e275e333e3c4';
+const BUILD='a1ae20963fe1';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{
