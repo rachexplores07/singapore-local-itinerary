@@ -70,12 +70,12 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <div id="planner"><main><div class="wrap grid">
 <form id="form"><h2>Plan your trip</h2>
 <label class="l" for="from">Where are you starting from?</label><div class="combo"><input id="from" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" placeholder="Hotel, MRT station or postal code"><ul id="opts" role="listbox" aria-label="Suggestions" hidden></ul></div><p id="where" role="status"></p>
-<div class="two"><div><label class="l" for="date">First day</label><input type="date" id="date"></div><div><label class="l" for="days">Days</label><select id="days"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div></div>
+<div class="two"><div><label class="l" for="date">First day</label><input type="date" id="date"></div><div><label class="l" for="days">Days</label><select id="days"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div><label class="l" for="t0">Leave at</label><select id="t0"></select></div><div><label class="l" for="home">Home by</label><select id="home"></select></div></div>
 <div class="wish"><label class="l" for="want">Must-visit places <span>(optional)</span></label><div class="combo"><input id="want" role="combobox" aria-expanded="false" aria-controls="wopts" aria-autocomplete="list" aria-describedby="wsay" autocomplete="off" placeholder="Gardens by the Bay, Ya Kun"><ul id="wopts" class="opts" role="listbox" aria-label="Matching places" hidden></ul></div><p id="wsay" class="note" role="status">Sights, malls, restaurants or chains. We plan each day around them.</p><ul id="musts"></ul></div>
 <fieldset><legend>Things to do <span>(optional)</span></legend><p class="note">Pick any that suit you, or none for a general mix.</p><div class="chips" id="see"></div></fieldset>
 <fieldset><legend>Food to eat <span>(optional)</span></legend><div class="chips" id="eat"></div></fieldset>
-<details class="extra" id="extra"><summary><span><b>Times, group and transport</b><small id="setsum"></small></span></summary><div class="two"><div><label class="l" for="t0">Start time</label><select id="t0"></select></div><div><label class="l" for="home">Home by</label><select id="home"></select></div>
-<div><label class="l" for="max">Activities a day</label><select id="max"><option value="1">1 at most</option><option value="2">2 at most</option><option value="3">3 at most</option><option value="4">4 at most</option><option value="5">5 at most</option></select></div><div><label class="l" for="stay">Time at each</label><select id="stay"><option value="0.75">Quick look</option><option value="1">Normal visit</option><option value="1.3">Take it slow</option></select></div>
+<details class="extra" id="extra"><summary><span><b>Pace, group and transport</b><small id="setsum"></small></span></summary><div class="two"><div><label class="l" for="max">Activities a day</label><select id="max"><option value="1">1 at most</option><option value="2">2 at most</option><option value="3">3 at most</option><option value="4">4 at most</option><option value="5">5 at most</option></select></div><div><label class="l" for="stay">Time at each</label><select id="stay"><option value="0.75">Quick look</option><option value="1">Normal visit</option><option value="1.3">Take it slow</option></select></div>
 <div><label class="l" for="adults">Adults</label><input type="number" id="adults" min="1" max="12" inputmode="numeric"></div><div><label class="l" for="kidsn">Children</label><input type="number" id="kidsn" min="0" max="10" inputmode="numeric"></div></div>
 <fieldset><legend>Touristy places</legend><div class="chips"><label><input type="radio" name="mix" id="mix-local" value="local"><span>None</span></label><label><input type="radio" name="mix" id="mix-mostly" value="mostly"><span>One a day at most</span></label><label><input type="radio" name="mix" id="mix-mix" value="mix"><span>Happy with more</span></label></div></fieldset>
 <fieldset><legend>Set times using</legend><div class="chips"><label><input type="radio" name="mode" id="mode-pt" value="pt"><span>Public transport</span></label><label><input type="radio" name="mode" id="mode-taxi" value="taxi"><span>Taxi</span></label></div></fieldset></details>
@@ -1287,7 +1287,7 @@ function draw(){
   drawList();save();
 }
 // The folded settings, in a few words
-const setSum=()=>$('setsum').textContent=`${clock(S.t0)} to ${S.home?S.home===1440?'midnight':clock(S.home):'any time'}, ${S.adults} adult${S.adults>1?'s':''}${S.kids?`, ${S.kids} child${S.kids>1?'ren':''}`:''}, ${S.mode==='taxi'?'taxi':'public transport'}`;
+const setSum=()=>$('setsum').textContent=`Up to ${S.max} ${S.max===1?'activity':'activities'} a day, ${S.adults} adult${S.adults>1?'s':''}${S.kids?`, ${S.kids} child${S.kids>1?'ren':''}`:''}, ${S.mode==='taxi'?'taxi':'public transport'}`;
 let lib='all',every=false;const FEW=12;
 function drawList(){
   const inPlan=new Set(S.plan.flat().map(x=>x.id)),q=norm($('q').value||'');
@@ -1379,7 +1379,7 @@ $('form').addEventListener('change',e=>{const t=e.target,v=t.value;
   if(t.name==='mix')S.mix=v;
   if(t.id==='date'){if(!v||v<iso(new Date)){t.value=S.date;return toast('Choose today or a later date.')}S.date=v}
   if(t.id==='days')S.days=+v;if(t.id==='max')S.max=+v;if(t.id==='stay')S.stay=+v;
-  if(t.id==='t0'||t.id==='home'){const a=+$('t0').value,b=+$('home').value;if(b&&b<a+180){$('t0').value=S.t0;$('home').value=S.home;return toast('Leave at least 3 hours between your start time and getting home.')}S.t0=a;S.home=b}
+  if(t.id==='t0'||t.id==='home'){const a=+$('t0').value,b=+$('home').value;if(b&&b<a+180){$('t0').value=S.t0;$('home').value=S.home;return toast('Leave at least 3 hours between leaving and getting home.')}S.t0=a;S.home=b}
   S.see=[...$('see').querySelectorAll(':checked')].map(x=>x.value);S.eat=[...$('eat').querySelectorAll(':checked')].map(x=>x.value);
   if(t.id==='see-night'&&t.checked){if(S.kids){toast('Nights out are left off while there are children in the group.')}else if(S.home&&S.home<1500){S.home=1620;$('home').value=1620;toast('“Home by” is now 3am so there is time for a night out. Change it if you like.')}}
   change(1)});
@@ -1525,7 +1525,7 @@ const count=()=>{
 };
 count();addEventListener('hashchange',count);$('counted').hidden=!COUNTER;
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='f6ecea3ca0fd';
+const BUILD='a1157611c973';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{
