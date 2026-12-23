@@ -34,8 +34,8 @@ button.main{background:var(--jadebg);border-color:var(--jadebg);color:#fff}form 
 .day{margin-top:24px}.day+.day{margin-top:44px}.day>header{background:light-dark(#341022,#6b2440);color:#fff;border-radius:12px;padding:12px 20px;margin-bottom:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}.day h2{font-size:28px}.day .span{margin-left:auto}.day>header p{color:#f6dfe4}
 article{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:18px 20px 10px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
 .when b{display:block;font:700 19px Gabarito,sans-serif}.when strong{display:block;margin-top:6px;font-size:15px}.when span{color:var(--soft);font-size:14px}
-article h3{font-size:22px}.meta{margin:5px 0 8px;font-size:15px;color:var(--soft)}.meta i{font-style:normal;margin-inline:3px}
-.b{font-weight:700;padding:2px 9px;border-radius:5px}.loc{font-weight:700;color:var(--jade)}.mine{border:1.5px solid var(--jade);color:var(--jade)}.b.tour{background:var(--gold);color:#341022}
+article h3{font-size:22px}.meta{margin:5px 0 8px;font-size:15px;color:var(--soft)}.meta i{font-style:normal;margin-inline:3px}.meta .b{display:inline-block;margin-right:10px}
+.b{font-weight:700;padding:2px 9px;border-radius:5px}.loc{background:var(--jadebg);color:#fff}.mine{border:1.5px solid var(--jade);color:var(--jade)}.b.tour{background:var(--gold);color:#341022}
 .rate{font-size:15px;margin-top:4px}.tip{margin-top:6px;color:var(--soft);font-size:15px}.warn{margin-top:8px;padding:8px 12px;border-radius:8px;background:light-dark(#a51c2c,#8f2130);color:#fff;font-weight:600;font-size:15px}
 .src{font-size:13px;color:var(--soft);margin-top:8px}.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .hop{display:flex;align-items:flex-start;gap:12px;margin-left:20px;padding:6px 0 6px 20px;border-left:3px dotted var(--line)}.leg{flex:1;font-size:15px;color:var(--soft)}.leg p{margin-top:2px;max-width:70ch}details.leg p:last-child{margin-bottom:6px}.leg a{display:inline-block;padding:6px 14px 6px 0}
@@ -1151,9 +1151,9 @@ const stars=p=>p.g?`<span class="g"><b>${p.g[0].toFixed(1)}</b> on Google${p.g[1
 const price=p=>p.k2==='eat'&&p.F?p.F:p.k2==='eat'?`S$${p.$[0]} to ${p.$[1]} a person`:p.F?(p.F==='ticketed'?'Ticketed':p.F):p.$?`About S$${p.$} an adult`:'Free';
 const what=p=>p.d?'Order: '+p.d+'.':p.w;
 const label=p=>p.u?'your pick':p.x?'touristy':'local pick';
-// One quiet line under a place's name. Only Touristy has a filled label.
+// One quiet line under a place's name. Only the first label is filled.
 const dots=a=>a.filter(Boolean).join('&nbsp;<i>·</i> ');
-const badge=p=>p.u?'<span class="b mine">Your pick</span>':p.x?'<span class="b tour">Touristy</span>':'<span class="loc">Local pick</span>';
+const badge=p=>p.u?'<span class="b mine">Your pick</span>':p.x?'<span class="b tour">Touristy</span>':'<span class="b loc">Local pick</span>';
 // by: 'Tampines' shows "Suggested by a Tampines local". ck: when this place was last checked, if later than CHECKED.
 // CHECKED is also the "Last refreshed" date on the About & sources tab. Change it only after going through every place.
 const CHECKED='December 2026';
@@ -1255,7 +1255,7 @@ function draw(){
     ${slotHTML(i,0)}
     ${T.rows.map((r,j)=>{const p=r.p,plus=j?addHTML(i,j-1,T):'',at=`data-d="${i}" data-j="${j}"`,short=p.k2==='do'&&r.to-r.from<p.m*.7,late=p.t?.includes('night');
       return`<div class="hop">${legHTML(r.l,'leg'+i+p.id)}${plus}</div>${r.gap>=30?`<p class="gap">Free time, about ${mins(Math.round(r.gap/5)*5)}</p>`:''}<article><div class="when"><b>${clock(r.from)}</b><span>to ${clock(r.to)}</span>${r.meal?`<strong>${r.meal}</strong>`:''}</div><div class="what">
-      <h3>${esc(p.n)}</h3><p class="meta">${dots([badge(p),types(p),esc(p.a),price(p).replace(/ /g,'&nbsp;'),r.s.must&&!p.u?'<b>Must-visit</b>':r.s.pin?'<b>Kept</b>':''])}</p>
+      <h3>${esc(p.n)}</h3><p class="meta">${badge(p)}${dots([types(p),esc(p.a),price(p).replace(/ /g,'&nbsp;'),r.s.must&&!p.u?'<b>Must-visit</b>':r.s.pin?'<b>Kept</b>':''])}</p>
       <p>${p.d?'<b>Order:</b> '+esc(p.d)+'.':esc(p.w)}</p>${late&&p.i?`<p class="tip">${esc(p.i)}</p>`:''}${r.warn?`<p class="warn">${r.warn}</p>`:''}${short?`<p class="tip short">Shorter than most visits, which take about ${mins(p.m)}.</p>`:''}
       ${wasHTML(r.s,at)}<div class="foot">${tog('near-'+p.id,'near-b',`What else is nearby?<span class="vh"> Near ${esc(p.n)}</span>`)}${tog(p.id,'',`Edit and details<span class="vh"> for ${esc(p.n)}</span>`)}</div>
       ${nearHTML(T,i,j)}${panel(p.id,'info',`${p.ad?`<p>${esc(where(p))}</p>`:''}${!late&&p.i?`<p>${esc(p.i)}</p>`:''}${p.g||p.M?`<p>${[p.g?stars(p):'',p.M?'MICHELIN-listed stall':''].filter(Boolean).join('. ')}.</p>`:''}
@@ -1276,7 +1276,7 @@ function drawList(){
   const inPlan=new Set(S.plan.flat().map(x=>x.id)),q=norm($('q').value||'');
   const L=Object.values(ALL).filter(p=>!p.u&&(lib==='all'||lib==='eat'&&p.k2==='eat'||lib==='tour'&&p.x||p.k2==='do'&&p.t.includes(lib)||p.also?.includes(lib))&&(!q||norm(p.n+p.a+(p.d||'')).includes(q)));
   const cut=!every&&L.length>FEW+3;$('count').textContent=cut?`Showing ${FEW} of ${L.length} places`:L.length+(L.length===1?' place':' places');$('more').hidden=!cut;$('more').textContent=`Show all ${L.length} places`;
-  $('list').innerHTML=(cut?L.slice(0,FEW):L).map(p=>`<li><div><h3>${esc(p.n)}</h3><p class="meta">${dots([badge(p),types(p),esc(p.a),price(p).replace(/ /g,'&nbsp;'),p.g&&p.g[0].toFixed(1)+' on Google'])}</p><p>${esc(p.w||p.d+'.')}</p></div>${inPlan.has(p.id)?'<span class="in">In your plan</span>':`<div class="add"><span>Add to</span>${S.plan.map((_,i)=>`<button data-add="${p.id}" data-d="${i}" aria-label="Add ${esc(p.n)} to day ${i+1}">Day ${i+1}</button>`).join('')}</div>`}</li>`).join('')||'<li>No places match. Try another word.</li>';
+  $('list').innerHTML=(cut?L.slice(0,FEW):L).map(p=>`<li><div><h3>${esc(p.n)}</h3><p class="meta">${badge(p)}${dots([types(p),esc(p.a),price(p).replace(/ /g,'&nbsp;'),p.g&&p.g[0].toFixed(1)+' on Google'])}</p><p>${esc(p.w||p.d+'.')}</p></div>${inPlan.has(p.id)?'<span class="in">In your plan</span>':`<div class="add"><span>Add to</span>${S.plan.map((_,i)=>`<button data-add="${p.id}" data-d="${i}" aria-label="Add ${esc(p.n)} to day ${i+1}">Day ${i+1}</button>`).join('')}</div>`}</li>`).join('')||'<li>No places match. Try another word.</li>';
 }
 const snap=()=>{undo.push(JSON.stringify([S.plan,S.must]));if(undo.length>30)undo.shift()};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
