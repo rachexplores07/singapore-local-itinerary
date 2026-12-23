@@ -23,7 +23,7 @@ In the repository, open Settings, then Pages. Choose "Deploy from a branch", pic
 - Must-visit places: `CHAINS` lists chain branches and `MORE` lists extra malls, museums, parks and sights. Their positions are © OpenStreetMap contributors (ODbL). Chain hours and prices are rough.
 - "Search the map" uses OpenStreetMap's free Nominatim service, which allows light use only (one search a second across the whole site). If the site gets busy, switch to a paid place search.
 - The "Getting around" tab (cards, passes, taxi apps) was checked on 23 December 2026. Its text is near the end of the page markup, in `<div id="around">`. The MRT map button links to the Land Transport Authority, whose terms ask sites to get written permission before linking.
-- Picks credited to The Smart Local, Eatbook, Seth Lui and Miss Tam Chiak were read in December 2026. `GUIDES` lists these sources, and their local picks come up more often.
+- Picks credited to The Smart Local, ieatishootipost, Eatbook, Seth Lui and Miss Tam Chiak were read in December 2026. `GUIDES` lists these sources, and their local picks come up more often.
 - "Suggest a place" opens a Google Form. Its address is in `index.html` twice, so change both. Answers are private to the form's owner and nothing reaches the site automatically.
 
 ## Add a place that visitors suggested
