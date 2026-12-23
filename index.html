@@ -51,6 +51,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 .more{background:var(--pink)}.more .wrap{padding-block:36px 44px}.more h2,.about h2{font-size:32px}.more>.wrap>p{margin:8px 0 16px;max-width:65ch}
 #lib{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#lib [aria-pressed=true],.acts [aria-pressed=true]{background:var(--jadebg);border-color:var(--jadebg);color:#fff}#q{max-width:380px}
 #list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}#list li{background:var(--bg);border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;font-size:15px}#list h3{font-size:19px}
+.suggest{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:0 0 22px;padding:18px 20px;background:var(--bg);border-radius:12px}.suggest>div{flex:1 1 300px}.suggest h3{font-size:22px}.suggest p{margin-top:4px;max-width:60ch}
 .add{display:flex;flex-wrap:wrap;gap:6px}.in{font-weight:700;color:var(--jade)}
 .about .wrap{padding-block:36px 56px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:16px}.about h3{font-size:20px;margin-bottom:8px}.about p+p{margin-top:10px}.about ul{margin:0;padding-left:18px;font-size:14px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;width:max-content;max-width:calc(100vw - 32px);z-index:9}
@@ -78,7 +79,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <button class="main" type="submit">Make another itinerary</button></form>
 <div id="plan"><div class="top"><p id="sum"></p><button id="undo" type="button">Undo</button><button id="copy" type="button">Copy as text</button><button class="main" id="pdf" type="button">Save as PDF</button></div><div id="trip"></div></div>
 </div></main>
-<section class="more"><div class="wrap"><h2>Browse every place</h2><p>Add anything you like to a day. Places you add are kept when you make another itinerary.</p><label class="l" for="q">Search by name, area or dish</label><input id="q" type="search" placeholder="Laksa, Katong, playground">
+<section class="more"><div class="wrap"><h2>Browse every place</h2><p>Add anything you like to a day. Places you add are kept when you make another itinerary.</p><div class="suggest"><div><h3>Know a place locals love?</h3><p>Tell us where you go and what to order or do there. We check every suggestion before adding it.</p></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfFOLZSDjUzr_QqDsWQ-Ma-cGwd8rnts2H_j4Fq678g9HwpxA/viewform" target="_blank" rel="noopener">Suggest a place</a></div><label class="l" for="q">Search by name, area or dish</label><input id="q" type="search" placeholder="Laksa, Katong, playground">
 <div id="lib"><button value="all" aria-pressed="true">All</button><button value="eat" aria-pressed="false">Food</button><button value="nature" aria-pressed="false">Nature</button><button value="kids" aria-pressed="false">Kids-friendly</button><button value="shopping" aria-pressed="false">Shopping</button><button value="heritage" aria-pressed="false">Heritage</button><button value="night" aria-pressed="false">Party</button><button value="tour" aria-pressed="false">Touristy</button></div><p id="count" role="status"></p><ul id="list"></ul></div></section>
 <section class="about"><div class="wrap"><h2>How the numbers are worked out</h2><div class="cols">
 <div><h3>Travel times are estimates</h3><p>Public transport times follow the MRT map, with allowances for walking, waiting, changing lines and buses. Taxi times use typical road speeds and the metered fare, including peak, city and airport surcharges. Bookings, road tolls and ride-hailing prices can differ.</p><p>Tap a trip to see the route and open live directions in Google Maps. MRT and bus fares are the adult card fares from 26 December 2026. The map includes the stations opening that day.</p></div>
@@ -86,6 +87,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <div><h3>Time at each place</h3><p>Visit lengths are typical ones, checked against travel guides for the big sights and estimated for smaller stops. Change the time on any stop and the rest of the day moves with it. You can also add a stop after any other, or replace one you remove. “Home by” includes the trip back to where you started, and meals don’t count as activities.</p><p>Hotels come from the Singapore Tourism Board’s list of licensed hotels. For a home stay or serviced apartment, use its postal code.</p></div>
 <div><h3>Must-visit places</h3><p>Places you ask for go in first, on a day when they are open and near your other stops. The rest of the plan is filled in around them. For chains, the plan uses the branch closest to that day’s route.</p><p>Positions of chains, malls and other extra places are <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>. “Search the map” sends the words you typed to OpenStreetMap’s search service.</p></div>
 <div><h3>Ratings and hours can change</h3><p>Google ratings are copies taken from travel and food guides in late 2026, not a live feed. Hours and prices were gathered in December 2026. Some hours are typical for the place, since individual stalls keep their own times. Check anything you would hate to miss, especially around public holidays.</p><p>“Touristy” marks places visitors make up much of the crowd. It is our own judgement, not a rating.</p></div>
+<div><h3>What “Local pick” means</h3><p>Somewhere people living here go regularly, not mainly for visitors. We go by local guides, travel forums and suggestions from people who use this site. Singaporeans won’t all agree on what counts as local, so treat it as a starting point.</p><p>Suggestions sent through the form are checked by a person. Places that several people suggest come first, and adverts are left out. <a href="https://docs.google.com/forms/d/e/1FAIpQLSfFOLZSDjUzr_QqDsWQ-Ma-cGwd8rnts2H_j4Fq678g9HwpxA/viewform" target="_blank" rel="noopener">Suggest a place</a>.</p></div>
 <div><h3>Where the picks come from</h3><ul id="srcs"></ul></div></div></div></section>
 </div>
 <div id="around" hidden><section class="go"><div class="wrap"><h2 tabindex="-1" id="goh">Getting around Singapore</h2>
@@ -1122,6 +1124,9 @@ const price=p=>p.k2==='eat'&&p.F?p.F:p.k2==='eat'?`S$${p.$[0]} to ${p.$[1]} a pe
 const what=p=>p.d?'Order: '+p.d+'.':p.w;
 const label=p=>p.u?'your pick':p.x?'touristy':'local pick';
 const badge=p=>p.u?'<span class="b mine">Your pick</span>':p.x?'<span class="b tour">Touristy</span>':'<span class="b loc">Local pick</span>';
+// by: 'Tampines' shows "Suggested by a Tampines local". ck: when this place was last checked, if later than CHECKED.
+const CHECKED='December 2026';
+const credit=p=>(p.by?`Suggested by a${/^[AEIOU]/.test(p.by)?"n":""} ${esc(p.by)} local. `:'')+(p.s.length?`Recommended by ${srcs(p)}. `:'')+`Last checked ${p.ck||CHECKED}.`;
 const srcs=p=>p.s.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>`).join(', ');
 // Which details are open, so they stay open when the plan is redrawn
 const opened=new Set;
@@ -1188,7 +1193,7 @@ function draw(){
       <div class="foot"><button class="plus" data-a="add" ${at} aria-label="Add a stop after ${esc(p.n)}">+ Add a stop</button>${fold(p.id,'more-of',`Change or see details<span class="vh"> for ${esc(p.n)}</span>`,`${!late&&p.i?`<p>${esc(p.i)}</p>`:''}${p.g&&p.g[1]||p.M?`<p>${[p.g&&p.g[1]?stars(p):'',p.M?'MICHELIN-listed stall':''].filter(Boolean).join('. ')}.</p>`:''}
       <div class="stay"><label for="m${i}-${j}">Time here</label><select id="m${i}-${j}" ${at}>${stays(r.to-r.from)}</select>${p.k2==='do'&&!p.id.startsWith('y')?`<span>Most visits take about ${mins(p.m)}</span>`:''}</div>
       <div class="acts"><button data-a="swap" ${at}>Swap</button>${r.s.must?'':`<button data-a="pin" ${at} aria-pressed="${!!r.s.pin}">${r.s.pin?'Kept':'Keep'}</button>`}<button data-a="up" ${at} ${j?'':'disabled'}>Earlier</button><button data-a="down" ${at} ${j<T.rows.length-1?'':'disabled'}>Later</button><button data-a="del" ${at} aria-label="Remove ${esc(p.n)}">Remove</button></div>
-      <p class="src"><a href="${gmap(p)}" target="_blank" rel="noopener">See it on Google Maps</a>. ${p.u?'You asked for this one. Position from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.':`Recommended by ${srcs(p)}.`}</p>`)}</div></div></article>${slotHTML(i,j+1)}`}).join('')}
+      <p class="src"><a href="${gmap(p)}" target="_blank" rel="noopener">See it on Google Maps</a>. ${p.u?'You asked for this one. Position from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.':credit(p)}</p>`)}</div></div></article>${slotHTML(i,j+1)}`}).join('')}
     ${T.back?`<h4>Back to ${esc(origin.n)}</h4>${legHTML(T.back,'back'+i)}${T.lastT?`<p class="last">${T.back.none?'To catch the last train instead, leave':'Last train back: leave'} ${esc(T.rows.at(-1).p.n)} by about ${clock(T.lastT-5)}.${eveExtra(T.date)?' Trains run later than usual on this date.':''}</p>`:''}`:''}
     ${T.rows.length?costHTML(T,z):''}</section>`}).join('');
   $('undo').disabled=!undo.length;
@@ -1382,7 +1387,7 @@ const boot=d=>{let o=d&&d.start?d:null;if(!o)try{o=JSON.parse(localStorage.getIt
   last=$('from').value;if(!S.plan||S.plan.length!==S.days)generate();draw()};
 self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data);
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='269f85861381';
+const BUILD='598625dbf980';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{

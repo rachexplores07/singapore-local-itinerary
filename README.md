@@ -24,3 +24,13 @@ In the repository, open Settings, then Pages. Choose "Deploy from a branch", pic
 - "Search the map" uses OpenStreetMap's free Nominatim service, which allows light use only (one search a second across the whole site). If the site gets busy, switch to a paid place search.
 - The "Getting around" tab (cards, passes, taxi apps) was checked on 23 December 2026. Its text is near the end of the page markup, in `<div id="around">`. The MRT map button links to the Land Transport Authority, whose terms ask sites to get written permission before linking.
 - Picks credited to The Smart Local, Eatbook, Seth Lui and Miss Tam Chiak were read in December 2026. `GUIDES` lists these sources, and their local picks come up more often.
+- "Suggest a place" opens a Google Form. Its address is in `index.html` twice, so change both. Answers are private to the form's owner and nothing reaches the site automatically.
+
+## Add a place that visitors suggested
+
+- A place needs suggestions from at least 3 different people, or the owner's own choice. A mention in one of the local guides in `GUIDES` counts as one.
+- Leave out repeats, adverts, rude entries, places that have closed, and anything from someone who owns, works at or promotes the place.
+- The owner approves the list before it goes on the site.
+- In `DO` or `EAT`, `by:'Tampines'` shows "Suggested by a Tampines local". Leave it out if the person didn't name an area. Never add nicknames.
+- `CHECKED` is when all places were last checked. `ck:'January 2027'` on a place overrides it.
+- Use `s:[]` if no guide or article recommends the place.
