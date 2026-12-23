@@ -2,7 +2,7 @@
 
 A one-page trip planner for Singapore. It builds a day-by-day plan of mostly local places, marks the touristy ones, compares taxi and public transport for each trip, and saves the plan as a PDF.
 
-Everything is in `index.html`. There is no build step and no server. `version.txt` holds the same code as `BUILD` near the end of `index.html`. Change both together when you edit the page, and open copies reload themselves.
+Everything is in `index.html`, apart from the PDF tool in `vendor/`. There is no build step and no server. `version.txt` holds the same code as `BUILD` near the end of `index.html`. Change both together when you edit the page, and open copies reload themselves.
 
 ## Change the places
 
@@ -35,3 +35,4 @@ In the repository, open Settings, then Pages. Choose "Deploy from a branch", pic
 - In `DO` or `EAT`, `by:'Tampines'` shows "Suggested by a Tampines local". Use `by:'Singapore'` if someone who lives in Singapore didn't name an area. Never add nicknames.
 - `CHECKED` is when all places were last checked. `ck:'January 2027'` on a place overrides it.
 - Use `s:[]` if no guide or article recommends the place.
+- PDFs are made with jsPDF 4.2.1 (MIT licence), kept in `vendor/` so the site does not depend on an outside service for it. Check now and then for a newer release with security fixes.

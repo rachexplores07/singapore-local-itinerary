@@ -120,7 +120,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <p class="src">Checked on 23 December 2026. Prices and app features can change. The Land Transport Authority also licenses Geolah and Trans-cab. Sources: <a href="https://simplygo.com.sg/faqs/cards-and-charms/simplygo/contactless-bank-cards/" target="_blank" rel="noopener">SimplyGo on bank cards</a>, <a href="https://www.transitlink.com.sg/stored-value-travel-cards-non-concession/" target="_blank" rel="noopener">TransitLink on EZ-Link cards</a>, <a href="https://thesingaporetouristpass.com.sg/type-of-passes/" target="_blank" rel="noopener">Singapore Tourist Pass</a>, <a href="https://www.simplygo.com.sg/travel-fares/child-concessionary-fares/" target="_blank" rel="noopener">SimplyGo on child fares</a>, SMRT on paying, LTA on taxis and ride-hailing, <a href="https://www.misslobang.com/article/best-ride-hailing-apps-singapore-2026" target="_blank" rel="noopener">MissLobang on apps and fees</a>, <a href="https://www.singapore-spirit.com/guides/grab-taxis-singapore/" target="_blank" rel="noopener">Singapore Spirit on Grab</a>.</p>
 </div></section></div>
 <div id="toast" role="status" hidden></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf-4.2.1.umd.min.js"></script>
 <script>
 {
 // Station and hawker centre positions: LTA and NEA open data on data.gov.sg
@@ -1399,7 +1399,7 @@ const boot=d=>{let o=d&&d.start?d:null;if(!o)try{o=JSON.parse(localStorage.getIt
   last=$('from').value;if(!S.plan||S.plan.length!==S.days)generate();draw()};
 self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data);
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='f04c78dec58b';
+const BUILD='4495364c8efc';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{
