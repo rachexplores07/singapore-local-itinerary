@@ -37,3 +37,4 @@ In the repository, open Settings, then Pages. Choose "Deploy from a branch", pic
 - Use `s:[]` if no guide or article recommends the place.
 - PDFs are made with jsPDF 4.2.1 (MIT licence), kept in `vendor/` so the site does not depend on an outside service for it. Check now and then for a newer release with security fixes.
 - Visitor counting is off until a GoatCounter site code is put in `const COUNTER` near the end of `index.html`.
+- Sources in `SRC` should be travel or food guides that cover several places. Do not use a venue's own website or an article about a single restaurant or bar.

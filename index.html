@@ -662,7 +662,13 @@ const MORE=[
 ];
 // ---- Data. Edit this block to add or change places. ----
 // SRC: where each recommendation, rating or opening time came from.
+// Use guides that cover several places, not one restaurant or bar, and never a venue's own website.
 const SRC={
+ ma:['Miss Tam Chiak: Adam Road','https://www.misstamchiak.com/adam-road-food-centre/'],
+ mh:['Miss Tam Chiak: Hong Lim','https://www.misstamchiak.com/hong-lim-market-and-food-centre/'],
+ hw:['Honeycombers: old-school Western food','https://thehoneycombers.com/singapore/western-food-singapore/'],
+ tj:['Time Out: jazz spots','https://www.timeout.com/singapore/music/the-top-best-jazz-spots-venues-in-singapore'],
+ tc:['Time Out: cocktail bars','https://www.timeout.com/singapore/bars-and-pubs/best-cocktail-bars-in-singapore'],
  tf:['The Smart Local: free things to do','https://thesmartlocal.com/read/free-things-to-do-in-singapore/'],
  tu:['The Smart Local: quiet corners','https://thesmartlocal.com/read/ulu-places-in-singapore/'],
  tn:['The Smart Local: nostalgic hawker food','https://thesmartlocal.com/read/nostalgic-hawker-food-singapore/amp/'],
@@ -675,9 +681,6 @@ const SRC={
  fs:['Kopitiam: Bedok 85','https://kopitiam.com.sg/2026/04/17/85-fengshan-food-centre-must-try-hawker-stalls-at-bedok/'],
  h1:['Seth Lui: best hawker stalls of 2026','https://sethlui.com/best-hawker-stalls-2026-food-guide-singapore/'],
  h2:['Seth Lui: 30 local foods','https://sethlui.com/best-local-famous-foods-to-eat-singapore/'],
- m1:['Miss Tam Chiak: Heng Kee','https://www.misstamchiak.com/heng-kee-laksa-prawn-noodle/'],
- m2:['Miss Tam Chiak: The Ceylonese Affair','https://www.misstamchiak.com/the-ceylonese-affair/'],
- m3:['Miss Tam Chiak: British Hainan','https://www.misstamchiak.com/british-hainan/'],
  ta1:['Tripadvisor forum: off the beaten track','https://www.tripadvisor.com/ShowTopic-g294265-i1748-k13238362-2_week_holiday_Off_the_beaten_track_recommendations-Singapore.html'],
  ta2:['Tripadvisor forum: avoiding tourist spots','https://www.tripadvisor.com/ShowTopic-g294265-i1748-k10198156-If_I_avoid_touristic_hot_spots_where_would_I_go-Singapore.html'],
  ta3:['Tripadvisor forum: apart from attractions','https://www.tripadvisor.com/ShowTopic-g294265-i1748-k11094943-Singapore_places_to_visit_apart_from_tourist_attractions-Singapore.html'],
@@ -711,9 +714,6 @@ const SRC={
  mc:['Singapore Spirit: TreeTop Walk','https://www.singapore-spirit.com/guides/macritchie-treetop-walk/'],
  ub:['Singapore Savvy: Pulau Ubin','https://singaporesavvy.com/pulau-ubin-guide/'],
  nc:['Honeycombers: nightclubs','https://thehoneycombers.com/singapore/best-nightclubs-singapore/'],
- bj:['Blu Jaz','https://blujaz.net/bali_lane/'],
- jp:['Amara: Jigger & Pony','https://singapore.amarahotels.com/restaurants-bars/jigger-pony'],
- bc:['Time Out: Bae’s','https://www.timeout.com/singapore/bars-and-pubs/baes-cocktail-club'],
  hc:['Loopliner: clubs in 2026','https://loopliner.com/news/the-best-house-and-techno-clubs-in-singapore-2026-edition'],
  uf:['RTS.FM: 2026 field guide','https://rts.fm/blog/singapore-underground-electronic-music-scene-guide-2026'],
  cc:['The Money Bees: club cover charges','https://themoneybees.co/blog/best-clubs-in-singapore-cover-charge'],
@@ -777,9 +777,9 @@ const DO=[
  {id:'bukitbrown',n:'Bukit Brown Cemetery',a:'Bukit Brown',p:[1.3371,103.8257],t:['heritage','nature'],m:90,o:[7,18.5],$:0,b:'am',w:'Old Chinese tombs with carved guardians and painted tiles, on a quiet, overgrown hill.',i:'Wear long trousers and insect repellent, and take care not to step on the graves.',s:['tf']},
  // Party places. Closing hours after midnight count on from 24, so 27 is 3am. All checked as open in December 2026.
  {id:'clubst',n:'Ann Siang and Club Street bars',a:'Chinatown',p:[1.2815,103.8462],t:['night'],m:120,o:[18,25],$:0,F:'Pay for drinks',b:'eve',w:'Heritage shophouses turned into cocktail bars, close enough to walk between.',i:'Most bars close at about 1 to 2am. Bring ID.',s:['nl']},
- {id:'blujaz',n:'Blu Jaz and the Haji Lane bars',a:'Kampong Glam',p:[1.3005,103.8591],t:['night'],m:120,o:[18,24],$:0,F:'Pay for drinks',b:'eve',w:'Live jazz and open mic nights at Blu Jaz on Bali Lane, with small indie bars around the corner.',i:'Check the gig calendar first. Bring ID.',s:['bj','nl']},
- {id:'jigger',n:'Jigger & Pony',a:'Tanjong Pagar',p:[1.2748,103.8437],t:['night'],m:90,o:[18,24],$:0,F:'Pay for drinks',b:'eve',w:'A Singapore cocktail bar with a magazine-style menu and years near the top of Asia’s best bars list.',i:'Open until 1am on Wednesdays and Thursdays, and 2am on Fridays and Saturdays. Bring ID.',s:['jp','nl']},
- {id:'baes',n:'Bae’s Cocktail Club',a:'Tanjong Pagar',p:[1.2795,103.8441],t:['night'],m:150,o:[22,27],c:[0,1],$:0,F:'Free entry, pay for drinks',b:'eve',w:'A relaxed shophouse bar that turns into a hip-hop and R&B club after 11pm.',i:'The bar opens at 6pm. Dancing runs until about 3am, or 4am on Saturdays. Bring ID.',s:['nc','bc']},
+ {id:'blujaz',n:'Blu Jaz and the Haji Lane bars',a:'Kampong Glam',p:[1.3005,103.8591],t:['night'],m:120,o:[18,24],$:0,F:'Pay for drinks',b:'eve',w:'Live jazz and open mic nights at Blu Jaz on Bali Lane, with small indie bars around the corner.',i:'Check the gig calendar first. Bring ID.',s:['tj','nl']},
+ {id:'jigger',n:'Jigger & Pony',a:'Tanjong Pagar',p:[1.2748,103.8437],t:['night'],m:90,o:[18,24],$:0,F:'Pay for drinks',b:'eve',w:'A Singapore cocktail bar with a magazine-style menu and years near the top of Asia’s best bars list.',i:'Open until 1am on Wednesdays and Thursdays, and 2am on Fridays and Saturdays. Bring ID.',s:['tc','nl']},
+ {id:'baes',n:'Bae’s Cocktail Club',a:'Tanjong Pagar',p:[1.2795,103.8441],t:['night'],m:150,o:[22,27],c:[0,1],$:0,F:'Free entry, pay for drinks',b:'eve',w:'A relaxed shophouse bar that turns into a hip-hop and R&B club after 11pm.',i:'The bar opens at 6pm. Dancing runs until about 3am, or 4am on Saturdays. Bring ID.',s:['nc']},
  {id:'exit',n:'Exit Reality',a:'Boat Quay',p:[1.2877,103.8492],t:['night'],m:180,o:[22.5,27],c:[0,1,2,3,4],$:25,b:'eve',w:'A 100-person house and techno room by the river, opened in July 2026 by the team behind the now-closed Headquarters.',i:'Ages 21 and over. It also opens on some weeknights, so check the event listing. Bring ID.',s:['uf','hc']},
  {id:'rasa',n:'RASA',a:'Raffles Place',p:[1.2830,103.8508],t:['night'],m:180,o:[22,27],c:[0,1,2,3,4],$:30,b:'eve',w:'A club and cocktail hall in Republic Plaza, with house on Fridays and wider electronic music on Saturdays.',i:'Ages 21 and over. Listed as free before 10pm, then S$27 to 30. Check the event listing and bring ID.',s:['nc','uf']},
  {id:'cherry',n:'Cherry Discotheque',a:'Telok Ayer',p:[1.2802,103.8490],t:['night'],m:180,o:[22,27],c:[0,1,2,4],$:30,b:'eve',w:'2000s hits and hip-hop in the business district.',i:'Open until 4am on Saturdays. Entry is about S$15 to 30 depending on the night. Bring ID.',s:['nc']},
@@ -789,25 +789,25 @@ const DO=[
 ];
 // f food tags, e meals (b,l,d), d what to order, $ [low, high] per person, M MICHELIN listed
 const EAT=[
- {id:'tplor8',n:'Toa Payoh Lorong 8 Food Centre',a:'Toa Payoh',p:[1.3403,103.8545],f:['hawker'],e:'ld',d:'Hokkien mee at Herng Hao Chi (#01-52) or Hokkien Fried Prawn Mee (#01-19)',o:[11,19],c:[2],$:[5,10],off:[['2027-01-11','2027-01-12']],s:['e3','e2','h1','m1']},
- {id:'ceylonese',n:'The Ceylonese Affair, Mei Ling Market',a:'Queenstown',p:[1.2933,103.8030],f:['hawker','indian'],e:'bl',d:'Sri Lankan fried chicken biryani, or appam before 11am',o:[9.5,14.5],c:[0,1],$:[6,10],off:[['2027-02-22','2027-02-23']],s:['h1','m2']},
+ {id:'tplor8',n:'Toa Payoh Lorong 8 Food Centre',a:'Toa Payoh',p:[1.3403,103.8545],f:['hawker'],e:'ld',d:'Hokkien mee at Herng Hao Chi (#01-52) or Hokkien Fried Prawn Mee (#01-19)',o:[11,19],c:[2],$:[5,10],off:[['2027-01-11','2027-01-12']],s:['e3','e2','h1']},
+ {id:'ceylonese',n:'The Ceylonese Affair, Mei Ling Market',a:'Queenstown',p:[1.2933,103.8030],f:['hawker','indian'],e:'bl',d:'Sri Lankan fried chicken biryani, or appam before 11am',o:[9.5,14.5],c:[0,1],$:[6,10],off:[['2027-02-22','2027-02-23']],s:['h1']},
  {id:'mohgan',n:'Mr & Mrs Mohgan’s Crispy Roti Prata',a:'Joo Chiat',p:[1.3098,103.9020],f:['indian'],e:'bl',d:'Plain, egg or coin prata',o:[6.5,13.5],c:[3],$:[3,8],s:['e2','h2']},
  {id:'janggut',n:'Janggut Laksa, Roxy Square',a:'Katong',p:[1.3044,103.9041],f:['peranakan'],e:'l',d:'Nyonya laksa, from about S$6',o:[10.5,16.5],$:[6,9],s:['e2','h2']},
  {id:'berempah',n:'Berempah Bros, Beauty World Food Centre',a:'Beauty World',p:[1.3424,103.7764],f:['hawker','malay'],e:'ld',d:'Ayam berempah, spiced fried chicken with rice, about S$7.50',o:[10,21],$:[8,13],s:['e2','h1']},
- {id:'britishhainan',n:'British Hainan',a:'Tiong Bahru',p:[1.2843,103.8325],f:['zichar'],e:'ld',d:'Hainanese pork chop, curry rice or oxtail stew',o:[11,21.5],z:[14.5,17.5],c:[1],$:[18,35],s:['m3']},
+ {id:'britishhainan',n:'British Hainan',a:'Tiong Bahru',p:[1.2843,103.8325],f:['zichar'],e:'ld',d:'Hainanese pork chop, curry rice or oxtail stew',o:[11,21.5],z:[14.5,17.5],c:[1],$:[18,35],s:['hw']},
  {id:'goldenmile',n:'Golden Mile Food Centre',a:'Kampong Glam',p:[1.3029,103.8639],f:['hawker','malay','supper'],e:'ld',d:'Sup tulang merah at Haji Kadir, a red bone marrow stew, or Dragon Curry at lunch (closed Tuesdays)',o:[11.5,22.5],$:[6,15],off:[['2027-01-18','2027-01-19']],s:['h1','tn']},
  {id:'ctcomplex',n:'Chinatown Complex Food Centre',a:'Chinatown',p:[1.2823,103.8429],f:['hawker'],also:['shopping'],e:'l',d:'Popcorn chicken nasi lemak at Warmhouse (#02-223), wah kueh at Ah Kong (#02-116)',o:[10.5,14],c:[0,1,2],$:[5,9],off:[['2027-03-29','2027-03-31']],s:['h1','e1','tn']},
  {id:'cheffoong',n:'Chef Foong Noodles, Pasir Panjang Food Centre',a:'Pasir Panjang',p:[1.2757,103.7916],f:['hawker'],e:'ld',d:'Dry curry chicken noodles or pig’s organ noodle soup',o:[10,19],$:[4,8],off:[['2027-02-22','2027-02-22']],s:['h1']},
  {id:'maxwell',n:'Maxwell Food Centre',a:'Chinatown',p:[1.2803,103.8447],f:['hawker'],e:'ld',d:'Tian Tian chicken rice (closed Mondays), Fuzhou oyster cake',o:[8,22],$:[5,9],g:[4.3,18563],x:1,M:1,s:['e1','mb','bt','sm','mi']},
  {id:'tbmarket',n:'Tiong Bahru Market',a:'Tiong Bahru',p:[1.2848,103.8322],f:['hawker'],e:'bl',d:'Jian Bo chwee kueh, Hong Heng sotong prawn mee',o:[6,15],$:[3,8],g:[4.3,10012],s:['e1','h2','tn','ta2','ta4','mb','sm']},
  {id:'oldairport',n:'Old Airport Road Food Centre',a:'Dakota',p:[1.3083,103.8858],f:['hawker'],e:'ld',d:'Nam Sing Hokkien mee, Dong Ji fried kway teow, lor mee',o:[10,21],$:[5,10],g:[4.3,8420],M:1,s:['e1','ta2','bt','sl','sm']},
- {id:'honglim',n:'Hong Lim Food Centre',a:'Chinatown',p:[1.2853,103.8458],f:['hawker'],e:'bl',d:'Outram Park fried kway teow mee, Ji Ji wanton noodles',o:[7,15],c:[0],$:[5,12],g:[4.3,5983],M:1,off:[['2027-01-04','2027-01-05']],s:['e1','ta2','mb','sl','sm']},
+ {id:'honglim',n:'Hong Lim Food Centre',a:'Chinatown',p:[1.2853,103.8458],f:['hawker'],e:'bl',d:'Outram Park fried kway teow mee, Ji Ji wanton noodles',o:[7,15],c:[0],$:[5,12],g:[4.3,5983],M:1,off:[['2027-01-04','2027-01-05']],s:['mh','e1','ta2','mb','sl','sm']},
  {id:'tekka',n:'Tekka Centre',a:'Little India',p:[1.3062,103.8506],f:['hawker','indian'],also:['shopping'],e:'bld',d:'Biryani, thosai, 545 Whampoa prawn noodles (weekdays only)',o:[7,20],$:[4,8],g:[4.2,22995],s:['ta5','wm','sm']},
  {id:'amoy',n:'Amoy Street Food Centre',a:'Tanjong Pagar',p:[1.2792,103.8466],f:['hawker'],e:'l',d:'A Noodle Story, Han Kee fish soup',o:[10.5,15],c:[0,6],$:[6,18],g:[4.2,6380],M:1,s:['e1','h2','ta4','sl','bt','sm']},
  {id:'chompchomp',n:'Chomp Chomp Food Centre',a:'Serangoon Gardens',p:[1.3642,103.8665],f:['hawker','seafood','supper'],e:'d',d:'Barbecued stingray, Hokkien mee, chicken wings, sugar cane juice',o:[17,24],$:[8,20],g:[4.2,4575],s:['h2','mb','bt']},
  {id:'bedok85',n:'Bedok 85 (Fengshan Market and Food Centre)',a:'Bedok',p:[1.3321,103.9388],f:['hawker','seafood','supper'],e:'d',d:'Hokkien mee at Ah Bee (#01-43, until 8.30pm), then bak chor mee, oyster omelette or barbecued stingray for supper',o:[16,24],$:[5,15],off:[['2026-12-28','2026-12-29'],['2027-02-22','2027-02-23']],by:'Singapore',s:['h3','fs']},
  {id:'whampoa',n:'Whampoa Makan Place',a:'Whampoa',p:[1.3231,103.8550],f:['hawker'],e:'l',d:'Singapore Fried Hokkien Mee, Hoover Rojak (closed Mondays and Tuesdays)',o:[10,20],$:[4,8],g:[4.2,4894],M:1,s:['h2','mb','sl','sm']},
- {id:'adam',n:'Adam Road Food Centre',a:'Bukit Timah',p:[1.3242,103.8142],f:['hawker','malay'],e:'bl',d:'Selera Rasa nasi lemak (closed Fridays)',o:[7,21],c:[5],$:[4,8],g:[4.1,7553],s:['mb','bt','sm']},
+ {id:'adam',n:'Adam Road Food Centre',a:'Bukit Timah',p:[1.3242,103.8142],f:['hawker','malay'],e:'bl',d:'Selera Rasa nasi lemak (closed Fridays)',o:[7,21],c:[5],$:[4,8],g:[4.1,7553],s:['ma','mb','bt','sm']},
  {id:'tpwest',n:'Toa Payoh West Market',a:'Toa Payoh',p:[1.3381,103.8447],f:['hawker'],e:'bl',d:'Chey Sua carrot cake, Come Daily Hokkien prawn mee',o:[7,13],c:[1,2],$:[3,7],g:[4.2,649],gn:'Come Daily',M:1,s:['h2','sl','sm','wh']},
  {id:'longnasi',n:'Long Nasi Lemak, Empress Road Market',a:'Farrer Road',p:[1.3162,103.8056],f:['hawker','malay'],e:'bld',d:'Nasi lemak with chicken wing, about S$3.50',o:[6,19.5],$:[4,6],g:[4.8,279],s:['wf','em']},
  {id:'geylangserai',n:'Geylang Serai Market',a:'Geylang Serai',p:[1.3167,103.8982],f:['hawker','malay'],also:['shopping'],e:'bl',d:'Nasi padang, mee rebus, rendang, laksa Siglap at Warong Solo (closed Mondays)',o:[7,20],$:[5,10],g:[4.1,4760],s:['tn','ta2','ta4','bt']},
@@ -1000,7 +1000,7 @@ const homeAt=()=>S.home||(nightOut()?1740:1439);
 const dinnerAt=()=>Math.max(1020,Math.min(1070,homeAt()-110));
 const kidMode=()=>S.kids>0||S.see.includes('kids');
 // Local food and activity guides. Places they recommend come up more often, touristy ones aside.
-const GUIDES=new Set(['tf','tu','tn','tw','th','e1','e2','e3','h1','h2','h3','m1','m2','m3']);
+const GUIDES=new Set(['tf','tu','tn','tw','th','e1','e2','e3','h1','h2','h3','ma','mh','hw']);
 function score(p,kind,ctx){
   let v=rand()*2.4+(p.g?(p.g[0]-4)*2.5:.5)+(p.x||!p.s?0:Math.min(2,p.s.filter(k=>GUIDES.has(k)).length))-km(ctx.pos,p.p)*(kind==='do'?ctx.close?.8:.2:.95)-km(origin.p,p.p)*(kind==='do'?.06:.1);
   if(ctx.night)return v+(p.t.includes('night')?0:-1e9)+((p.o[0]>=22)===(homeAt()>=1530)?5:0)+(p.x?S.mix==='mix'?0:-2:0);
@@ -1448,7 +1448,7 @@ const count=()=>{
 };
 count();addEventListener('hashchange',count);$('counted').hidden=!COUNTER;
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='e3617e08ea37';
+const BUILD='e275e333e3c4';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{
