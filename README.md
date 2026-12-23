@@ -27,6 +27,7 @@ In the repository, open Settings, then Pages. Choose "Deploy from a branch", pic
 - The "Getting around" tab (cards, passes, taxi apps) was checked on 23 December 2026. Its text is near the end of the page markup, in `<div id="around">`. The MRT map button links to the Land Transport Authority, whose terms ask sites to get written permission before linking.
 - Picks credited to The Smart Local, ieatishootipost, Eatbook, Seth Lui and Miss Tam Chiak were read in December 2026. `GUIDES` lists these sources, and their local picks come up more often.
 - "Suggest a place" opens a Google Form. Its address is in `index.html` twice, so change both. Answers are private to the form's owner and nothing reaches the site automatically.
+- "Closed or moved? Tell us" under "Edit and details" opens a second Google Form with the place filled in (`REPORT`). Reports are private to the form's owner. Check that a report is true, and get the owner's approval, before changing or removing a place.
 
 ## Add a place that visitors suggested
 

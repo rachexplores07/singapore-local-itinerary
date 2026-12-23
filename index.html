@@ -1174,6 +1174,9 @@ const badge=p=>p.u?'<span class="b mine">Your pick</span>':p.x?'<span class="b t
 // by: 'Tampines' shows "Suggested by a Tampines local". ck: when this place was last checked, if later than CHECKED.
 // CHECKED is also the "Last refreshed" date on the About & sources tab. Change it only after going through every place.
 const CHECKED='December 2026';
+// "Closed or moved? Tell us" opens a Google Form with the place already filled in. The number is the form's "Which place is it?" question.
+const REPORT='https://docs.google.com/forms/d/e/1FAIpQLSdcaXu2RzI5bC82IY1HuMHPOq6x7Er0P1S8xHoyyx7XdXC0qw/viewform?entry.1325231041=';
+const report=p=>` <a href="${REPORT+encodeURIComponent(p.n+', '+p.a).replace(/'/g,'%27')}" target="_blank" rel="noopener">Closed or moved? Tell us<span class="vh"> about ${esc(p.n)}</span></a>`;
 const credit=p=>(p.by?`Suggested by a${/^[AEIOU]/.test(p.by)?"n":""} ${esc(p.by)} local. `:'')+(p.s.length?`Recommended by ${srcs(p)}. `:'')+(p.tr?`Added as a food trend in ${p.tr}. `:'')+`Last checked ${p.ck||CHECKED}.`;
 const srcs=p=>p.s.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>`).join(', ');
 // Which details are open, so they stay open when the plan is redrawn
@@ -1283,7 +1286,7 @@ function draw(){
       ${nearHTML(T,i,j)}${panel(p.id,'info',`${p.ad?`<p>${esc(where(p))}</p>`:''}${!late&&p.i?`<p>${esc(p.i)}</p>`:''}${p.g||p.M?`<p>${[p.g?stars(p):'',p.M?'MICHELIN-listed stall':''].filter(Boolean).join('. ')}.</p>`:''}
       <div class="stay"><label for="m${i}-${j}">Time here</label><select id="m${i}-${j}" ${at}>${stays(r.to-r.from)}</select>${p.k2==='do'&&!p.id.startsWith('y')?`<span>Most visits take about ${mins(p.m)}</span>`:''}</div>
       <div class="acts"><button data-a="swap" ${at}>Swap</button>${r.s.must?'':`<button data-a="pin" ${at} aria-pressed="${!!r.s.pin}">${r.s.pin?'Kept':'Keep'}</button>`}<button data-a="up" ${at} ${j?'':'disabled'}>Earlier</button><button data-a="down" ${at} ${j<T.rows.length-1?'':'disabled'}>Later</button><button data-a="del" ${at} aria-label="Remove ${esc(p.n)}">Remove</button></div>
-      <p class="src"><a href="${gmap(p)}" target="_blank" rel="noopener">See it on Google Maps</a>. ${p.u?'You asked for this one. Position from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.':credit(p)}</p>`)}</div></article>${slotHTML(i,j+1)}`}).join('')}
+      <p class="src"><a href="${gmap(p)}" target="_blank" rel="noopener">See it on Google Maps</a>. ${p.u?'You asked for this one. Position from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.':credit(p)+report(p)}</p>`)}</div></article>${slotHTML(i,j+1)}`}).join('')}
     ${T.back?`<div class="hop">${legHTML(T.back,'back'+i)}${addHTML(i,T.rows.length-1,T)}</div><h4 class="home">Back to ${esc(origin.n)} <span>at about ${clock(T.home)}</span></h4>${T.lastT?`<p class="last">${T.back.none?'To catch the last train instead, leave':'Last train back: leave'} ${esc(T.rows.at(-1).p.n)} by about ${clock(T.lastT-5)}.${eveExtra(T.date)?' Trains run later than usual on this date.':''}</p>`:''}`:''}
     ${T.rows.length?costHTML(T,z,i):''}</section>`}).join('');
   $('undo').hidden=!undo.length;
@@ -1528,7 +1531,7 @@ const count=()=>{
 };
 count();addEventListener('hashchange',count);$('counted').hidden=!COUNTER;
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='7932b8ba23e9';
+const BUILD='3e7c6d9650fd';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{
