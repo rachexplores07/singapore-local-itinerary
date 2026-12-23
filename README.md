@@ -29,6 +29,7 @@ In the repository, open Settings, then Pages. Choose "Deploy from a branch", pic
 ## Add a place that visitors suggested
 
 - A place needs suggestions from at least 3 different people, or the owner's own choice. A mention in one of the local guides in `GUIDES` counts as one.
+- Skip suggestions for places already on the site. Bedok 85 was the owner's own pick, added in December 2026.
 - Leave out repeats, adverts, rude entries, places that have closed, and anything from someone who owns, works at or promotes the place.
 - The owner approves the list before it goes on the site.
 - In `DO` or `EAT`, `by:'Tampines'` shows "Suggested by a Tampines local". Use `by:'Singapore'` if someone who lives in Singapore didn't name an area. Never add nicknames.
