@@ -33,7 +33,7 @@ In the repository, open Settings, then Pages. Choose "Deploy from a branch", pic
 - Leave out repeats, adverts, rude entries, places that have closed, and anything from someone who owns, works at or promotes the place.
 - The owner approves the list before it goes on the site.
 - In `DO` or `EAT`, `by:'Tampines'` shows "Suggested by a Tampines local". Use `by:'Singapore'` if someone who lives in Singapore didn't name an area. Never add nicknames.
-- `CHECKED` is when all places were last checked. `ck:'January 2027'` on a place overrides it.
+- `CHECKED` is when all places were last checked. It also sets the "Last refreshed" date on the "About & sources" tab, so change it only after going through every place. `ck:'January 2027'` on a place overrides it.
 - Use `s:[]` if no guide or article recommends the place.
 - PDFs are made with jsPDF 4.2.1 (MIT licence), kept in `vendor/` so the site does not depend on an outside service for it. Check now and then for a newer release with security fixes.
 - Visitor counting is off until a GoatCounter site code is put in `const COUNTER` near the end of `index.html`.
