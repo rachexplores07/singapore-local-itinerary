@@ -40,7 +40,7 @@ article h3{font-size:22px}.meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-i
 .leg{margin-left:42px;padding:8px 0 8px 26px;border-left:3px dotted var(--line);font-size:15px;color:var(--soft)}.leg p{margin-top:2px;max-width:70ch}details.leg p:last-child{margin-bottom:6px}.leg a{display:inline-block;padding:6px 14px 6px 0}
 summary{cursor:pointer;display:flex;align-items:center;list-style:none;min-height:44px;width:fit-content}summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:7px;height:7px;margin:-4px 4px 0 10px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}[open]>summary::after{margin-top:4px;transform:rotate(225deg)}summary:hover{text-decoration:underline}
 .ways{display:flex;flex-wrap:wrap;gap:0 18px}.leg summary:hover{text-decoration:none}[open].more-of{padding-bottom:10px}.way.on{color:var(--ink)}.way b{margin-inline:3px}@media(max-width:600px){.leg{font-size:14px}.ways{gap:0 12px}.leg summary::after{margin-left:6px}.way b{margin-inline:1px}}
-.foot{position:relative}.plus{position:absolute;right:-6px;top:0;border:0;background:none;color:var(--jade);padding:0 6px}.plus:hover{text-decoration:underline}
+.was{margin:8px 0 2px;display:flex;flex-wrap:wrap;gap:8px}.was button{min-height:40px;padding:6px 14px;font-size:15px;text-align:left}.foot{position:relative}.plus{position:absolute;right:-6px;top:0;border:0;background:none;color:var(--jade);padding:0 6px}.plus:hover{text-decoration:underline}
 .slot{margin:10px 0;padding:18px;border:2px dashed var(--jade);border-radius:12px}.slot h4{margin:0 0 12px;font-size:20px}.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-bottom:16px}.ideas button{text-align:left;padding:10px 14px;line-height:1.3}.ideas small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:2px}.slot .combo{max-width:440px}.slot>button{margin-top:12px}
 .more-of{margin-top:2px;font-size:15px}.more-of summary{color:var(--jade);font-weight:600}.more-of p{color:var(--soft)}.more-of .src{margin-top:12px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tip.short{color:light-dark(#a51c2c,#ff9aa5);font-weight:600}
 .combo{position:relative}#opts,.opts{position:absolute;z-index:5;left:0;right:0;top:50px;margin:0;padding:4px;list-style:none;background:var(--field);border:1.5px solid var(--line);border-radius:9px;box-shadow:0 8px 24px #34102233;max-height:320px;overflow:auto}#opts li,.opts li{padding:10px;border-radius:6px;cursor:pointer;line-height:1.25}#opts li:hover,#opts [aria-selected=true],.opts li:hover,.opts [aria-selected=true]{background:var(--jadebg);color:#fff}#opts small,.opts small{display:block;font-size:13px;opacity:.8}
@@ -791,13 +791,13 @@ const EAT=[
  {id:'berempah',n:'Berempah Bros, Beauty World Food Centre',a:'Beauty World',p:[1.3424,103.7764],f:['hawker','malay'],e:'ld',d:'Ayam berempah, spiced fried chicken with rice, about S$7.50',o:[10,21],$:[8,13],s:['e2','h1']},
  {id:'britishhainan',n:'British Hainan',a:'Tiong Bahru',p:[1.2843,103.8325],f:['zichar'],e:'ld',d:'Hainanese pork chop, curry rice or oxtail stew',o:[11,21.5],z:[14.5,17.5],c:[1],$:[18,35],s:['m3']},
  {id:'goldenmile',n:'Golden Mile Food Centre',a:'Kampong Glam',p:[1.3029,103.8639],f:['hawker','malay','supper'],e:'ld',d:'Sup tulang merah at Haji Kadir, a red bone marrow stew, or Dragon Curry at lunch (closed Tuesdays)',o:[11.5,22.5],$:[6,15],off:[['2027-01-18','2027-01-19']],s:['h1','tn']},
- {id:'ctcomplex',n:'Chinatown Complex Food Centre',a:'Chinatown',p:[1.2823,103.8429],f:['hawker'],e:'l',d:'Popcorn chicken nasi lemak at Warmhouse (#02-223), wah kueh at Ah Kong (#02-116)',o:[10.5,14],c:[0,1,2],$:[5,9],off:[['2027-03-29','2027-03-31']],s:['h1','e1','tn']},
+ {id:'ctcomplex',n:'Chinatown Complex Food Centre',a:'Chinatown',p:[1.2823,103.8429],f:['hawker'],also:['shopping'],e:'l',d:'Popcorn chicken nasi lemak at Warmhouse (#02-223), wah kueh at Ah Kong (#02-116)',o:[10.5,14],c:[0,1,2],$:[5,9],off:[['2027-03-29','2027-03-31']],s:['h1','e1','tn']},
  {id:'cheffoong',n:'Chef Foong Noodles, Pasir Panjang Food Centre',a:'Pasir Panjang',p:[1.2757,103.7916],f:['hawker'],e:'ld',d:'Dry curry chicken noodles or pig’s organ noodle soup',o:[10,19],$:[4,8],off:[['2027-02-22','2027-02-22']],s:['h1']},
  {id:'maxwell',n:'Maxwell Food Centre',a:'Chinatown',p:[1.2803,103.8447],f:['hawker'],e:'ld',d:'Tian Tian chicken rice (closed Mondays), Fuzhou oyster cake',o:[8,22],$:[5,9],g:[4.3,18563],x:1,M:1,s:['e1','mb','bt','sm','mi']},
  {id:'tbmarket',n:'Tiong Bahru Market',a:'Tiong Bahru',p:[1.2848,103.8322],f:['hawker'],e:'bl',d:'Jian Bo chwee kueh, Hong Heng sotong prawn mee',o:[6,15],$:[3,8],g:[4.3,10012],s:['e1','h2','tn','ta2','ta4','mb','sm']},
  {id:'oldairport',n:'Old Airport Road Food Centre',a:'Dakota',p:[1.3083,103.8858],f:['hawker'],e:'ld',d:'Nam Sing Hokkien mee, Dong Ji fried kway teow, lor mee',o:[10,21],$:[5,10],g:[4.3,8420],M:1,s:['e1','ta2','bt','sl','sm']},
  {id:'honglim',n:'Hong Lim Food Centre',a:'Chinatown',p:[1.2853,103.8458],f:['hawker'],e:'bl',d:'Outram Park fried kway teow mee, Ji Ji wanton noodles',o:[7,15],c:[0],$:[5,12],g:[4.3,5983],M:1,off:[['2027-01-04','2027-01-05']],s:['e1','ta2','mb','sl','sm']},
- {id:'tekka',n:'Tekka Centre',a:'Little India',p:[1.3062,103.8506],f:['hawker','indian'],e:'bld',d:'Biryani, thosai, 545 Whampoa prawn noodles (weekdays only)',o:[7,20],$:[4,8],g:[4.2,22995],s:['ta5','wm','sm']},
+ {id:'tekka',n:'Tekka Centre',a:'Little India',p:[1.3062,103.8506],f:['hawker','indian'],also:['shopping'],e:'bld',d:'Biryani, thosai, 545 Whampoa prawn noodles (weekdays only)',o:[7,20],$:[4,8],g:[4.2,22995],s:['ta5','wm','sm']},
  {id:'amoy',n:'Amoy Street Food Centre',a:'Tanjong Pagar',p:[1.2792,103.8466],f:['hawker'],e:'l',d:'A Noodle Story, Han Kee fish soup',o:[10.5,15],c:[0,6],$:[6,18],g:[4.2,6380],M:1,s:['e1','h2','ta4','sl','bt','sm']},
  {id:'chompchomp',n:'Chomp Chomp Food Centre',a:'Serangoon Gardens',p:[1.3642,103.8665],f:['hawker','seafood','supper'],e:'d',d:'Barbecued stingray, Hokkien mee, chicken wings, sugar cane juice',o:[17,24],$:[8,20],g:[4.2,4575],s:['h2','mb','bt']},
  {id:'bedok85',n:'Bedok 85 (Fengshan Market and Food Centre)',a:'Bedok',p:[1.3321,103.9388],f:['hawker','seafood','supper'],e:'d',d:'Hokkien mee at Ah Bee (#01-43, until 8.30pm), then bak chor mee, oyster omelette or barbecued stingray for supper',o:[16,24],$:[5,15],off:[['2026-12-28','2026-12-29'],['2027-02-22','2027-02-23']],by:'Singapore',s:['h3','fs']},
@@ -805,7 +805,7 @@ const EAT=[
  {id:'adam',n:'Adam Road Food Centre',a:'Bukit Timah',p:[1.3242,103.8142],f:['hawker','malay'],e:'bl',d:'Selera Rasa nasi lemak (closed Fridays)',o:[7,21],c:[5],$:[4,8],g:[4.1,7553],s:['mb','bt','sm']},
  {id:'tpwest',n:'Toa Payoh West Market',a:'Toa Payoh',p:[1.3381,103.8447],f:['hawker'],e:'bl',d:'Chey Sua carrot cake, Come Daily Hokkien prawn mee',o:[7,13],c:[1,2],$:[3,7],g:[4.2,649],gn:'Come Daily',M:1,s:['h2','sl','sm','wh']},
  {id:'longnasi',n:'Long Nasi Lemak, Empress Road Market',a:'Farrer Road',p:[1.3162,103.8056],f:['hawker','malay'],e:'bld',d:'Nasi lemak with chicken wing, about S$3.50',o:[6,19.5],$:[4,6],g:[4.8,279],s:['wf','em']},
- {id:'geylangserai',n:'Geylang Serai Market',a:'Geylang Serai',p:[1.3167,103.8982],f:['hawker','malay'],e:'bl',d:'Nasi padang, mee rebus, rendang, laksa Siglap at Warong Solo (closed Mondays)',o:[7,20],$:[5,10],g:[4.1,4760],s:['tn','ta2','ta4','bt']},
+ {id:'geylangserai',n:'Geylang Serai Market',a:'Geylang Serai',p:[1.3167,103.8982],f:['hawker','malay'],also:['shopping'],e:'bl',d:'Nasi padang, mee rebus, rendang, laksa Siglap at Warong Solo (closed Mondays)',o:[7,20],$:[5,10],g:[4.1,4760],s:['tn','ta2','ta4','bt']},
  {id:'haig',n:'Haig Road Food Centre',a:'Geylang Serai',p:[1.3151,103.8956],f:['hawker','malay'],e:'bl',d:'Satay, putu piring nearby, mee soto',o:[7,20],$:[4,8],g:[4.1,4019],s:['ta4','mb']},
  {id:'lagoon',n:'East Coast Lagoon Food Village',a:'East Coast',p:[1.3073,103.9348],f:['hawker','seafood'],e:'d',d:'Satay, barbecued stingray and chicken wings by the sea',o:[16,22.5],$:[10,25],off:[['2027-01-11','2027-01-12']],s:['ta1']},
  {id:'changihawker',n:'Changi Village Hawker Centre',a:'Changi Village',p:[1.3892,103.9882],f:['hawker','malay','supper'],e:'bld',d:'Nasi lemak, carrot cake, barbecued wings',o:[6,24],$:[4,10],off:[['2027-01-11','2027-01-13']],s:['ta1','ta4','cv']},
@@ -1120,6 +1120,9 @@ function timeline(i){
 // ---- Drawing the page ----
 const TAG={nature:'Nature',kids:'Kids-friendly',shopping:'Shopping',heritage:'Heritage',night:'Party'};
 const FTAG={hawker:'Hawker',cafe:'Cafe and dim sum',peranakan:'Peranakan',indian:'Indian',malay:'Malay',zichar:'Zi char and local classics',seafood:'Seafood',supper:'Supper',veg:'Vegetarian'};
+// also: extra types for a food place that people visit for more than the food
+const types=p=>[...(p.k2==='eat'?(p.f.length?p.f.map(k=>FTAG[k]):p.F?[]:['Food']):p.t.map(k=>TAG[k])),...(p.also||[]).map(k=>TAG[k])].filter(Boolean).join(', ');
+const kind=p=>{const k=types(p);return k?`<span>${k}</span>`:''};
 const gmap=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.q||(p.u?p.n:p.n.split(',')[0]))+' Singapore');
 const gdir=(a,b,m)=>'https://www.google.com/maps/dir/?api=1&origin='+a.p.join(',')+'&destination='+b.p.join(',')+'&travelmode='+m;
 const stars=p=>p.g?`<span class="g"><b>${p.g[0].toFixed(1)}</b> on Google${p.g[1]?', '+p.g[1].toLocaleString('en-SG')+' reviews':''}${p.gn?' ('+esc(p.gn)+')':''}</span>`:'';
@@ -1161,6 +1164,10 @@ function costHTML(T,z){const t=sums(z),no=unpriced(T),pt=`<b>${t.pt}</b> by publ
   return`<div class="bill"><h4>Total estimated cost for the day</h4><p class="sum">${S.mode==='taxi'?tx+', or '+pt:pt+', or '+tx}</p><p class="note">For ${people()}, including the food, tickets and travel in this plan.${no.length?` Spending at ${esc(no.join(' and '))} may be extra.`:''}</p>
     <dl><div><dt>Food</dt><dd>${span(z.f0,z.f1)}</dd></div><div><dt>Tickets</dt><dd>${z.tk?'S$'+z.tk:'Free'}</dd></div><div><dt>Public transport${z.n1?', then a late taxi':''}</dt><dd>${z.n1?span(z.pt+z.n0,z.pt+z.n1):money(z.pt)}, ${mins(z.mp)}</dd></div><div><dt>Or taxi all day</dt><dd>${span(z.x0,z.x1)}, ${mins(z.mt)}</dd></div></dl><p class="note"><a href="#getting-around">How to pay for trains and book a taxi</a></p></div>`}
 const stays=v=>{const o=[15,30,45,60,75,90,105,120,150,180,210,240,270,300,330,360,420,480];if(!o.includes(v))o.push(v);return o.sort((a,b)=>a-b).map(m=>`<option value="${m}"${m===v?' selected':''}>${mins(m)}</option>`).join('')};
+// was: the stops that stood here before a swap, oldest first, so any of them can come back
+const past=(x,id)=>{const {was=[],...y}=x,w=[...was,y],k=w.findIndex(q=>q.id===id);return k<0?w:w.slice(0,k)};
+function wasHTML(x,at){const w=x.was||[],here=new Set(S.plan.flat().map(q=>q.id)),ks=[...new Set([w.length-1,0])].filter(k=>w[k]&&ALL[w[k].id]&&!here.has(w[k].id));
+  return ks.length?`<p class="was">${ks.map(k=>`<button data-a="back" ${at} data-k="${k}">Bring back ${esc(ALL[w[k].id].n)}${w.length>1&&!k?' (original)':''}</button>`).join('')}</p>`:''}
 // ---- Adding or replacing a stop at one point in the day ----
 function slotHTML(i,j){if(!slot||slot.d!==i||slot.j!==j)return'';
   return`<section class="slot" id="slot" aria-label="${slot.swap?'Replace':'Add'} a stop"><h4>${slot.swap?`Replace ${esc(slot.name)} with…`:slot.name?`Add a stop after ${esc(slot.name)}`:'Add a stop'}</h4>
@@ -1179,7 +1186,7 @@ function ideasFor(d,j,like){const T=timeline(d),prev=T.rows[j-1],next=T.rows[j],
 function putStop(id){const {d,j,swap}=slot,T=timeline(d),prev=T.rows[j-1],p=ALL[id];snap();
   if(p.br)id=branch(p,prev?prev.p.p:origin.p,S.plan[d][j]);
   if(S.plan[d].some(x=>x.id===id)){undo.pop();return toast('That one is already in this day.')}
-  S.plan[d].splice(j,0,{id,pin:true,at:prev?prev.to:S.t0,...prev&&{after:prev.p.id},...swap&&slot.meal&&p.k2==='eat'&&p.e!=='n'&&{meal:slot.meal}});slot=null;draw();
+  S.plan[d].splice(j,0,{id,pin:true,at:prev?prev.to:S.t0,...prev&&{after:prev.p.id},...swap&&slot.meal&&p.k2==='eat'&&p.e!=='n'&&{meal:slot.meal},...swap&&slot.x&&{was:past(slot.x,id)}});slot=null;draw();
   const N=timeline(d),x=N.rows[j];toast(`${x.p.n} added at ${clock(x.from)}.${S.home&&N.home>S.home?` You would now get back at about ${clock(N.home)}.`:''}`);
   $('trip').querySelector(`[data-a="add"][data-d="${d}"][data-j="${j}"]`)?.focus({preventScroll:true})}
 function bindSlot(){if(slot&&$('sq'))placeSearch('sq','sopts','ssay',()=>S.plan[slot.d].map(x=>x.id),putStop)}
@@ -1191,9 +1198,9 @@ function draw(){
     ${slotHTML(i,0)}
     ${T.rows.map((r,j)=>{const p=r.p,at=`data-d="${i}" data-j="${j}"`,short=p.k2==='do'&&r.to-r.from<p.m*.7,late=p.t?.includes('night');
       return`${legHTML(r.l,'leg'+i+p.id)}${r.gap>=30?`<p class="gap">Free time, about ${mins(Math.round(r.gap/5)*5)}</p>`:''}<article><div class="when"><b>${clock(r.from)}</b><span>to ${clock(r.to)}</span>${r.meal?`<strong>${r.meal}</strong>`:''}</div><div class="what">
-      <h3>${esc(p.n)}</h3><p class="meta">${badge(p)}<span>${esc(p.a)}</span><span>${price(p)}</span>${p.g?`<span><b>${p.g[0].toFixed(1)}</b> on Google</span>`:''}${r.s.must&&!p.u?'<span><b>Must-visit</b></span>':r.s.pin?'<span><b>Kept</b></span>':''}</p>
+      <h3>${esc(p.n)}</h3><p class="meta">${badge(p)}${kind(p)}<span>${esc(p.a)}</span><span>${price(p)}</span>${p.g?`<span><b>${p.g[0].toFixed(1)}</b> on Google</span>`:''}${r.s.must&&!p.u?'<span><b>Must-visit</b></span>':r.s.pin?'<span><b>Kept</b></span>':''}</p>
       <p>${p.d?'<b>Order:</b> '+esc(p.d)+'.':esc(p.w)}</p>${late&&p.i?`<p class="tip">${esc(p.i)}</p>`:''}${r.warn?`<p class="warn">${r.warn}</p>`:''}${short?`<p class="tip short">Shorter than most visits, which take about ${mins(p.m)}.</p>`:''}
-      <div class="foot"><button class="plus" data-a="add" ${at} aria-label="Add a stop after ${esc(p.n)}">+ Add a stop</button>${fold(p.id,'more-of',`Change or see details<span class="vh"> for ${esc(p.n)}</span>`,`${!late&&p.i?`<p>${esc(p.i)}</p>`:''}${p.g&&p.g[1]||p.M?`<p>${[p.g&&p.g[1]?stars(p):'',p.M?'MICHELIN-listed stall':''].filter(Boolean).join('. ')}.</p>`:''}
+      ${wasHTML(r.s,at)}<div class="foot"><button class="plus" data-a="add" ${at} aria-label="Add a stop after ${esc(p.n)}">+ Add a stop</button>${fold(p.id,'more-of',`Change or see details<span class="vh"> for ${esc(p.n)}</span>`,`${!late&&p.i?`<p>${esc(p.i)}</p>`:''}${p.g&&p.g[1]||p.M?`<p>${[p.g&&p.g[1]?stars(p):'',p.M?'MICHELIN-listed stall':''].filter(Boolean).join('. ')}.</p>`:''}
       <div class="stay"><label for="m${i}-${j}">Time here</label><select id="m${i}-${j}" ${at}>${stays(r.to-r.from)}</select>${p.k2==='do'&&!p.id.startsWith('y')?`<span>Most visits take about ${mins(p.m)}</span>`:''}</div>
       <div class="acts"><button data-a="swap" ${at}>Swap</button>${r.s.must?'':`<button data-a="pin" ${at} aria-pressed="${!!r.s.pin}">${r.s.pin?'Kept':'Keep'}</button>`}<button data-a="up" ${at} ${j?'':'disabled'}>Earlier</button><button data-a="down" ${at} ${j<T.rows.length-1?'':'disabled'}>Later</button><button data-a="del" ${at} aria-label="Remove ${esc(p.n)}">Remove</button></div>
       <p class="src"><a href="${gmap(p)}" target="_blank" rel="noopener">See it on Google Maps</a>. ${p.u?'You asked for this one. Position from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.':credit(p)}</p>`)}</div></div></article>${slotHTML(i,j+1)}`}).join('')}
@@ -1207,9 +1214,9 @@ function draw(){
 let lib='all';
 function drawList(){
   const inPlan=new Set(S.plan.flat().map(x=>x.id)),q=norm($('q').value||'');
-  const L=Object.values(ALL).filter(p=>!p.u&&(lib==='all'||lib==='eat'&&p.k2==='eat'||lib==='tour'&&p.x||p.k2==='do'&&p.t.includes(lib))&&(!q||norm(p.n+p.a+(p.d||'')).includes(q)));
+  const L=Object.values(ALL).filter(p=>!p.u&&(lib==='all'||lib==='eat'&&p.k2==='eat'||lib==='tour'&&p.x||p.k2==='do'&&p.t.includes(lib)||p.also?.includes(lib))&&(!q||norm(p.n+p.a+(p.d||'')).includes(q)));
   $('count').textContent=L.length+(L.length===1?' place':' places');
-  $('list').innerHTML=L.map(p=>`<li><div><h3>${esc(p.n)}</h3><p class="meta">${badge(p)}<span>${esc(p.a)}</span><span>${price(p)}</span></p><p>${esc(p.w||p.d+'.')}</p>${stars(p)?'<p class="rate">'+stars(p)+'</p>':''}</div>${inPlan.has(p.id)?'<span class="in">In your plan</span>':`<div class="add">${S.plan.map((_,i)=>`<button data-add="${p.id}" data-d="${i}" aria-label="Add ${esc(p.n)} to day ${i+1}">Day ${i+1}</button>`).join('')}</div>`}</li>`).join('')||'<li>No places match. Try another word.</li>';
+  $('list').innerHTML=L.map(p=>`<li><div><h3>${esc(p.n)}</h3><p class="meta">${badge(p)}${kind(p)}<span>${esc(p.a)}</span><span>${price(p)}</span></p><p>${esc(p.w||p.d+'.')}</p>${stars(p)?'<p class="rate">'+stars(p)+'</p>':''}</div>${inPlan.has(p.id)?'<span class="in">In your plan</span>':`<div class="add">${S.plan.map((_,i)=>`<button data-add="${p.id}" data-d="${i}" aria-label="Add ${esc(p.n)} to day ${i+1}">Day ${i+1}</button>`).join('')}</div>`}</li>`).join('')||'<li>No places match. Try another word.</li>';
 }
 const snap=()=>{undo.push(JSON.stringify([S.plan,S.must]));if(undo.length>30)undo.shift()};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
@@ -1305,16 +1312,18 @@ $('trip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(a==='add'){slot={d:i,j:j+1,name:D[j]&&ALL[D[j].id].n,ideas:ideasFor(i,j+1)};draw();return openSlot()}
   slot=null;snap();
   const drop=x=>{if(x.must)S.must=S.must.filter(k=>k!==x.must)};
-  if(a==='del'){const [x]=D.splice(j,1);drop(x);const p=ALL[x.id];(S.gone??=[]).push(p.id);S.gone=S.gone.slice(-12);slot={d:i,j,name:p.n,swap:1,meal:x.meal,ideas:ideasFor(i,j,p)};draw();toast(p.n+' removed.');return openSlot()}
+  if(a==='del'){const [x]=D.splice(j,1);drop(x);const p=ALL[x.id];(S.gone??=[]).push(p.id);S.gone=S.gone.slice(-12);slot={d:i,j,x,name:p.n,swap:1,meal:x.meal,ideas:ideasFor(i,j,p)};draw();toast(p.n+' removed.');return openSlot()}
   if(a==='up')[D[j-1],D[j]]=[D[j],D[j-1]];
   if(a==='down')[D[j+1],D[j]]=[D[j],D[j+1]];
   if(a==='pin')D[j].pin=!D[j].pin;
+  if(a==='back'){const k=+b.dataset.k,w=D[j].was,x=w[k];if(opened.has(D[j].id))opened.add(x.id);drop(D[j]);D[j]={...x,...k&&{was:w.slice(0,k)}};
+    if(x.must&&!S.must.includes(x.must))S.must.push(x.must);S.gone=(S.gone||[]).filter(g=>g!==x.id);toast(ALL[x.id].n+' is back in your plan.')}
   if(a==='swap'){const T=timeline(i),r=T.rows[j],prev=j?T.rows[j-1]:null,p=r.p,used=new Set(S.plan.flat().map(x=>x.id));(S.gone??=[]).push(p.id);S.gone=S.gone.slice(-12);S.gone.forEach(x=>used.add(x));
     const t=r.from-(r.l.pt||0),ctx={pos:prev?prev.p.p:origin.p,night:p.t?.includes('night'),tour:D.filter((x,k)=>k!==j&&ALL[x.id].x).length,ate:T.rows.some((x,k)=>k<j&&x.p.k2==='eat'&&x.from>660)?1:0,focus:p.k2==='do'?p.t[0]||null:null};
     const meal=r.from<630?'b':r.from<960?'l':'d',go=()=>pick(p.k2,meal,t,T.date,ctx,used,p.k2==='do'?Math.max(r.to+50,t+130):0);
     let n=go();if(!n){S.gone=[];n=(used.clear(),S.plan.flat().forEach(x=>used.add(x.id)),go())}
-    if(n){if(opened.has(p.id))opened.add(n.id);drop(D[j]);D[j]={id:n.id,meal:D[j].meal};toast('Swapped for '+n.n+'.')}else{undo.pop();toast('Nothing else fits that time. Try more interests, or add a place from the list.')}}
-  draw();const f=$('trip').querySelector(`[data-a="${a}"][data-d="${i}"][data-j="${a==='up'?j-1:a==='down'?j+1:Math.min(j,D.length-1)}"]`);const box=f?.closest('details');(box&&!box.open?box.querySelector('summary'):f)?.focus({preventScroll:true})});
+    if(n){if(opened.has(p.id))opened.add(n.id);drop(D[j]);D[j]={id:n.id,meal:D[j].meal,was:past(D[j],n.id)};toast('Swapped for '+n.n+'.')}else{undo.pop();toast('Nothing else fits that time. Try more interests, or add a place from the list.')}}
+  draw();const f=$('trip').querySelector(`[data-a="${a}"][data-d="${i}"][data-j="${a==='up'?j-1:a==='down'?j+1:Math.min(j,D.length-1)}"]`)||$('trip').querySelector(`[data-a="add"][data-d="${i}"][data-j="${j}"]`);const box=f?.closest('details');(box&&!box.open?box.querySelector('summary'):f)?.focus({preventScroll:true})});
 function openSlot(){const e=$('slot');e.scrollIntoView({block:'nearest'});(e.querySelector('[data-idea]')||$('sq')).focus({preventScroll:true})}
 $('trip').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)opened[e.target.open?'add':'delete'](k)},true);
 $('trip').addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT')return;slot=null;snap();const x=S.plan[+t.dataset.d][+t.dataset.j];x.m=+t.value;if(!x.must)x.pin=true;draw();$(t.id)?.focus({preventScroll:true})});
@@ -1341,7 +1350,7 @@ function makePDF(){
     T.rows.forEach(r=>{legP(r.l);need(34);const top=y;
       doc.setFont('helvetica','bold').setFontSize(11);col(INK);doc.text(clock(r.from),M,top+4);doc.setFont('helvetica','normal').setFontSize(9);col(SOFT);doc.text('to '+clock(r.to),M,top+8.5);if(r.meal){doc.setFont('helvetica','bold');col(INK);doc.text(r.meal,M,top+13.5)}
       text(r.p.n,TX,R-TX,12.5,'bold',INK,1.32,gmap(r.p));
-      text(`${label(r.p).toUpperCase()}  |  ${r.p.a}  |  ${price(r.p)}`,TX,R-TX,9,'bold',r.p.x?[166,72,0]:JADE);
+      text(`${label(r.p).toUpperCase()}  |  ${types(r.p)?types(r.p)+'  |  ':''}${r.p.a}  |  ${price(r.p)}`,TX,R-TX,9,'bold',r.p.x?[166,72,0]:JADE);
       text(what(r.p),TX,R-TX,10,'normal',INK);
       if(r.p.g)text(`${r.p.g[0].toFixed(1)} on Google${r.p.g[1]?', '+r.p.g[1].toLocaleString('en-SG')+' reviews':''}${r.p.gn?' ('+r.p.gn+')':''}`,TX,R-TX,9,'normal',SOFT);
       if(r.p.i)text(r.p.i,TX,R-TX,9,'italic',SOFT);if(r.warn)text(r.warn,TX,R-TX,9,'bold',[176,30,30]);
@@ -1363,7 +1372,7 @@ $('pdf').addEventListener('click',async()=>{
     if(!dl)return toast('PDF download is not available in this view. Use Copy as text instead.');
     await dl.save({filename:name,data:doc.output('blob')});toast('PDF ready.')}
   catch(e){console.error(e);toast('The PDF was not saved. Try again, or use Copy as text.')}});
-$('copy').addEventListener('click',async()=>{const o=S.plan.map((_,i)=>{const T=timeline(i);return`Day ${i+1}, ${DN(T.date)}\n`+T.rows.map(r=>`  ${r.l.walk?'Walk '+r.l.pt+' min':r.l.none?`Taxi ${r.l.tt} min`:`Public transport ${r.l.pt} min or taxi ${r.l.tt} min`}\n${clock(r.from)} ${r.meal?r.meal+': ':''}${r.p.n} (${label(r.p)}, ${r.p.a})\n  ${what(r.p)}`).join('\n')}).join('\n\n');
+$('copy').addEventListener('click',async()=>{const o=S.plan.map((_,i)=>{const T=timeline(i);return`Day ${i+1}, ${DN(T.date)}\n`+T.rows.map(r=>`  ${r.l.walk?'Walk '+r.l.pt+' min':r.l.none?`Taxi ${r.l.tt} min`:`Public transport ${r.l.pt} min or taxi ${r.l.tt} min`}\n${clock(r.from)} ${r.meal?r.meal+': ':''}${r.p.n} (${[label(r.p),types(r.p),r.p.a].filter(Boolean).join(', ')})\n  ${what(r.p)}`).join('\n')}).join('\n\n');
   try{await navigator.clipboard.writeText(o);toast('Itinerary copied.')}catch{toast('Your browser blocked copying.')}});
 
 // ---- Shophouse row ----
@@ -1390,7 +1399,7 @@ const boot=d=>{let o=d&&d.start?d:null;if(!o)try{o=JSON.parse(localStorage.getIt
   last=$('from').value;if(!S.plan||S.plan.length!==S.days)generate();draw()};
 self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data);
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='35d19a554930';
+const BUILD='f04c78dec58b';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{
