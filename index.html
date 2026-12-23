@@ -656,6 +656,19 @@ const MORE=[
 // ---- Data. Edit this block to add or change places. ----
 // SRC: where each recommendation, rating or opening time came from.
 const SRC={
+ tf:['The Smart Local: free things to do','https://thesmartlocal.com/read/free-things-to-do-in-singapore/'],
+ tu:['The Smart Local: quiet corners','https://thesmartlocal.com/read/ulu-places-in-singapore/'],
+ tn:['The Smart Local: nostalgic hawker food','https://thesmartlocal.com/read/nostalgic-hawker-food-singapore/amp/'],
+ tw:['The Smart Local: Sembawang Hot Spring','https://thesmartlocal.com/read/sembawang-hot-spring-park/'],
+ th:['The Smart Local: Hay Dairies','https://thesmartlocal.com/read/hay-dairies-goat-farm-singapore/'],
+ e1:['Eatbook: 75 local dishes','https://eatbook.sg/best-singapore-food/'],
+ e2:['Eatbook: 2-day food guide','https://eatbook.sg/singapore-food-guide-for-tourists/'],
+ e3:['Eatbook: best eateries of 2026','https://eatbook.sg/best-eateries-singapore-2026/'],
+ h1:['Seth Lui: best hawker stalls of 2026','https://sethlui.com/best-hawker-stalls-2026-food-guide-singapore/'],
+ h2:['Seth Lui: 30 local foods','https://sethlui.com/best-local-famous-foods-to-eat-singapore/'],
+ m1:['Miss Tam Chiak: Heng Kee','https://www.misstamchiak.com/heng-kee-laksa-prawn-noodle/'],
+ m2:['Miss Tam Chiak: The Ceylonese Affair','https://www.misstamchiak.com/the-ceylonese-affair/'],
+ m3:['Miss Tam Chiak: British Hainan','https://www.misstamchiak.com/british-hainan/'],
  ta1:['Tripadvisor forum: off the beaten track','https://www.tripadvisor.com/ShowTopic-g294265-i1748-k13238362-2_week_holiday_Off_the_beaten_track_recommendations-Singapore.html'],
  ta2:['Tripadvisor forum: avoiding tourist spots','https://www.tripadvisor.com/ShowTopic-g294265-i1748-k10198156-If_I_avoid_touristic_hot_spots_where_would_I_go-Singapore.html'],
  ta3:['Tripadvisor forum: apart from attractions','https://www.tripadvisor.com/ShowTopic-g294265-i1748-k11094943-Singapore_places_to_visit_apart_from_tourist_attractions-Singapore.html'],
@@ -701,21 +714,21 @@ const SRC={
 // n name, a area, p [lat,lng], t tags, x touristy, m minutes for a normal visit, o [open,close], c closed weekdays (0=Sun), $ adult price,
 // g [Google rating, reviews], b best time, h strenuous, w why, i tip, s sources, off [[from,to]] closed dates
 const DO=[
- {id:'macritchie',n:'MacRitchie TreeTop Walk',a:'Central Catchment',p:[1.3447,103.8230],t:['nature'],m:240,o:[9,17],c:[1],$:0,g:[4.7,1509],b:'am',h:1,w:'Rainforest hike to a free suspension bridge above the canopy. Suggested in two of the forum threads we read.',i:'The loop is about 7 km. Bring water, and keep food out of sight of the monkeys.',s:['ta5','ta1','mc','wn']},
- {id:'ridges',n:'Southern Ridges and Henderson Waves',a:'Telok Blangah',p:[1.2761,103.8155],t:['nature'],m:180,o:[7,19],$:0,g:[4.6,3472],h:1,w:'A ridge-top walk linking Mount Faber, the Henderson Waves bridge and HortPark. Recommended in three of the forum threads we read.',i:'Part of the Forest Walk closed for slope repairs in 2026. Check NParks before you go.',s:['ta2','ta3','ta4','sr','wn']},
- {id:'labrador',n:'Labrador Nature Reserve',a:'Labrador Park',p:[1.2665,103.8021],t:['nature','kids','heritage'],m:90,o:[7,19],$:0,g:[4.6,1879],w:'A flat mangrove boardwalk from the MRT leads to a rocky shore and wartime gun batteries.',i:'Go towards low tide or sunset.',s:['ta1','wn']},
- {id:'buloh',n:'Sungei Buloh Wetland Reserve',a:'Kranji',p:[1.4467,103.7300],t:['nature','kids'],m:150,o:[7,18.5],$:0,g:[4.6,4753],b:'am',w:'Mangroves with monitor lizards, otters and sometimes crocodiles. Migratory birds stop here from August to April.',i:'Some areas close at very high tides. Bus 925 (925M on Sundays) runs from Kranji MRT.',s:['ta1','bp','wn']},
- {id:'ubin',n:'Pulau Ubin by bicycle',a:'Pulau Ubin',p:[1.3910,103.9870],t:['nature','kids','heritage'],m:270,o:[8,18],$:8,g:[4.6,1017],b:'am',L:1,h:1,E:[25,'bumboat from Changi Point'],w:'Village houses, quarry lakes and the Chek Jawa wetlands. This was the most repeated tip in the forum threads.',i:'Bring cash. The boat is about S$4 each way, leaves with 12 people and runs about 6am to 7pm. Bike hire is extra. Eat on the island.',s:['ta1','ta2','ta3','ta4','ub','wn']},
- {id:'coney',n:'Coney Island and Punggol Waterway',a:'Punggol',p:[1.4090,103.9130],t:['nature','kids'],m:150,o:[7,19],$:0,g:[4.5,2649],gn:'Punggol Waterway',w:'A rustic island park and a riverside walk where Punggol families cycle at weekends.',i:'There is little shade or drinking water on Coney Island.',s:['ta1','ta2','ta3','wn']},
+ {id:'macritchie',n:'MacRitchie TreeTop Walk',a:'Central Catchment',p:[1.3447,103.8230],t:['nature'],m:240,o:[9,17],c:[1],$:0,g:[4.7,1509],b:'am',h:1,w:'Rainforest hike to a free suspension bridge above the canopy. Suggested in two of the forum threads we read.',i:'The loop is about 7 km. Bring water, and keep food out of sight of the monkeys.',s:['tf','ta5','ta1','mc','wn']},
+ {id:'ridges',n:'Southern Ridges and Henderson Waves',a:'Telok Blangah',p:[1.2761,103.8155],t:['nature'],m:180,o:[7,19],$:0,g:[4.6,3472],h:1,w:'A ridge-top walk linking Mount Faber, the Henderson Waves bridge and HortPark. Recommended in three of the forum threads we read.',i:'Part of the Forest Walk closed for slope repairs in 2026. Check NParks before you go.',s:['tf','ta2','ta3','ta4','sr','wn']},
+ {id:'labrador',n:'Labrador Nature Reserve',a:'Labrador Park',p:[1.2665,103.8021],t:['nature','kids','heritage'],m:90,o:[7,19],$:0,g:[4.6,1879],w:'A flat mangrove boardwalk from the MRT leads to a rocky shore and wartime gun batteries.',i:'Go towards low tide or sunset.',s:['tf','ta1','wn']},
+ {id:'buloh',n:'Sungei Buloh Wetland Reserve',a:'Kranji',p:[1.4467,103.7300],t:['nature','kids'],m:150,o:[7,18.5],$:0,g:[4.6,4753],b:'am',w:'Mangroves with monitor lizards, otters and sometimes crocodiles. Migratory birds stop here from August to April.',i:'Some areas close at very high tides. Bus 925 (925M on Sundays) runs from Kranji MRT.',s:['tf','ta1','bp','wn']},
+ {id:'ubin',n:'Pulau Ubin by bicycle',a:'Pulau Ubin',p:[1.3910,103.9870],t:['nature','kids','heritage'],m:270,o:[8,18],$:8,g:[4.6,1017],b:'am',L:1,h:1,E:[25,'bumboat from Changi Point'],w:'Village houses, quarry lakes and the Chek Jawa wetlands. This was the most repeated tip in the forum threads.',i:'Bring cash. The boat is about S$4 each way, leaves with 12 people and runs about 6am to 7pm. Bike hire is extra. Eat on the island.',s:['tf','ta1','ta2','ta3','ta4','ub','wn']},
+ {id:'coney',n:'Coney Island and Punggol Waterway',a:'Punggol',p:[1.4090,103.9130],t:['nature','kids'],m:150,o:[7,19],$:0,g:[4.5,2649],gn:'Punggol Waterway',w:'A rustic island park and a riverside walk where Punggol families cycle at weekends.',i:'There is little shade or drinking water on Coney Island.',s:['tf','ta1','ta2','ta3','wn']},
  {id:'bukittimah',n:'Bukit Timah Nature Reserve',a:'Bukit Timah',p:[1.3485,103.7768],t:['nature'],m:150,o:[7,19],$:0,g:[4.6,8442],b:'am',h:1,w:'A short, steep climb through primary rainforest to Singapore’s highest natural point.',i:'One trail was under maintenance at our last check.',s:['wn']},
  {id:'thomson',n:'Thomson Nature Park',a:'Upper Thomson',p:[1.3806,103.8290],t:['nature','heritage','kids'],m:90,o:[7,19],$:0,g:[4.5,1164],w:'Easy trails through the ruins of an old Hainanese village, with a good chance of seeing langurs.',i:'Pair it with a meal along Upper Thomson Road.',s:['wn']},
  {id:'pasirris',n:'Pasir Ris Park mangrove boardwalk',a:'Pasir Ris',p:[1.3813,103.9500],t:['nature','kids'],m:120,o:[7,19],$:0,w:'Mangrove boardwalk, a big playground and the beach, all a short walk from the MRT.',i:'Look for mudskippers and herons near low tide.',s:['ta1','ta3','ta4']},
- {id:'changipt',n:'Changi Point Coastal Walk',a:'Changi Village',p:[1.3905,103.9850],t:['nature','heritage'],m:75,o:[7,20],$:0,g:[4.4,251],w:'Sea-facing boardwalk beside Changi Village, with fishermen, kelongs and sunset views.',i:'One section was closed for slope works at our last check.',s:['ta1','ta4','wq']},
+ {id:'changipt',n:'Changi Point Coastal Walk',a:'Changi Village',p:[1.3905,103.9850],t:['nature','heritage'],m:75,o:[7,20],$:0,g:[4.4,251],w:'Sea-facing boardwalk beside Changi Village, with fishermen, kelongs and sunset views.',i:'One section was closed for slope works at our last check.',s:['tf','ta1','ta4','wq']},
  {id:'ecp',n:'East Coast Park by bicycle',a:'East Coast',p:[1.3030,103.9200],t:['nature','kids'],m:120,o:[7,22],$:0,g:[4.6,32247],b:'pm',w:'Where Singaporeans go to cycle, picnic and barbecue by the sea.',i:'Bike hire is extra. Early evening is coolest.',s:['ta1','ta2','ta4','wn']},
  {id:'jlg',n:'Jurong Lake Gardens and Clusia Cove',a:'Jurong',p:[1.3400,103.7260],t:['nature','kids'],m:150,o:[8,19],c:[1],$:0,g:[4.6,6514],w:'Lakeside grasslands, otters and a free tidal water playground, without the downtown crowds.',i:'The water play closes on Mondays, except public holidays. Pack a change of clothes.',s:['ta1','ta4','bk','wn']},
- {id:'guilin',n:'Little Guilin',a:'Bukit Gombak',p:[1.3590,103.7540],t:['nature','kids'],m:60,o:[7,19],$:0,g:[4.4,1528],w:'A granite quarry turned lake beside a housing estate, five minutes from the MRT.',i:'Best light is early or late in the day.',s:['ta4','wq']},
+ {id:'guilin',n:'Little Guilin',a:'Bukit Gombak',p:[1.3590,103.7540],t:['nature','kids'],m:60,o:[7,19],$:0,g:[4.4,1528],w:'A granite quarry turned lake beside a housing estate, five minutes from the MRT.',i:'Best light is early or late in the day.',s:['tf','tu','ta4','wq']},
  {id:'fortcanning',n:'Fort Canning Park',a:'City Hall',p:[1.2944,103.8460],t:['nature','heritage','kids'],m:75,o:[7,21],$:0,g:[4.6,12078],w:'Spice gardens, old fort walls and a children’s play garden on a shady hill in the city.',i:'Weekday mornings are quietest.',s:['wn','ws']},
- {id:'botanic',n:'Singapore Botanic Gardens',a:'Tanglin',p:[1.3138,103.8159],t:['nature','heritage'],x:1,m:150,o:[5,23.9],$:0,g:[4.7,46891],b:'am',w:'A UNESCO World Heritage garden that is free to enter and full of joggers at dawn.',i:'The National Orchid Garden inside costs about S$15.',s:['rs','wn','ss']},
+ {id:'botanic',n:'Singapore Botanic Gardens',a:'Tanglin',p:[1.3138,103.8159],t:['nature','heritage'],x:1,m:150,o:[5,23.9],$:0,g:[4.7,46891],b:'am',w:'A UNESCO World Heritage garden that is free to enter and full of joggers at dawn.',i:'The National Orchid Garden inside costs about S$15.',s:['tf','rs','wn','ss']},
  {id:'ballas',n:'Jacob Ballas Children’s Garden',a:'Botanic Gardens',p:[1.3218,103.8160],t:['kids','nature'],m:90,o:[8,18],c:[1],$:0,w:'Free garden made for children, with water play, a treehouse and a small farm.',i:'Adults enter only with a child. Closed on Mondays.',k:1,s:['bk']},
  {id:'playgrove',n:'Coastal PlayGrove',a:'East Coast',p:[1.3010,103.9080],t:['kids','nature'],m:90,o:[8,20],c:[1],$:0,w:'A tall climbing tower with slides, plus free water play beside the beach.',i:'Closed on Mondays. Bring swimwear and sun cream.',s:['bk']},
  {id:'barrage',n:'Marina Barrage rooftop',a:'Marina South',p:[1.2807,103.8711],t:['kids','nature'],m:90,o:[9,22],$:0,b:'pm',w:'Families fly kites on the grass roof, with the whole skyline behind them for free.',i:'Come an hour before sunset. The water play can close after rain.',s:['ta1','bk','ss']},
@@ -723,7 +736,7 @@ const DO=[
  {id:'tiongbahru',n:'Tiong Bahru estate walk',a:'Tiong Bahru',p:[1.2850,103.8320],t:['heritage','shopping'],m:90,o:[10,19],$:0,w:'1930s curved flats, murals, bakeries and small independent shops.',i:'Several shops close on Mondays.',s:['ta2','ta4','ml']},
  {id:'joochiat',n:'Joo Chiat and Katong shophouses',a:'Katong',p:[1.3103,103.9010],t:['heritage','shopping'],m:120,o:[10,19],$:0,w:'Painted Peranakan shophouses, beaded slippers, kueh shops and tiled five-foot ways.',i:'Koon Seng Road has the best-known row of houses. Many shops close on Mondays.',s:['ta1','ta2','ta4','ml']},
  {id:'newbahru',n:'New Bahru',a:'River Valley',p:[1.2934,103.8385],t:['shopping'],m:90,o:[11,20],$:0,w:'An old school building filled with Singaporean labels such as Beyond The Vines, Curious Creatures and Soilboy.',i:'Shop hours vary, and some close on Mondays.',s:['nb']},
- {id:'mustafa',n:'Mustafa Centre',a:'Little India',p:[1.3100,103.8556],t:['shopping'],m:90,o:[10,23.9],$:0,g:[4.4,13769],b:'eve',w:'A maze of a department store where locals buy spices, sweets, watches and electronics.',i:'It is far calmer late in the evening on a weekday.',s:['wm']},
+ {id:'mustafa',n:'Mustafa Centre',a:'Little India',p:[1.3100,103.8556],t:['shopping'],m:90,o:[10,23.9],$:0,g:[4.4,13769],b:'eve',w:'A maze of a department store where locals buy spices, sweets, watches and electronics.',i:'It is far calmer late in the evening on a weekday.',s:['tf','wm']},
  {id:'holland',n:'Holland Village',a:'Holland Village',p:[1.3110,103.7955],t:['shopping'],m:90,o:[11,20],$:0,w:'Antiques, tailors and craft shops at Lorong Mambong and Holland Road Shopping Centre.',i:'Weekday afternoons are best.',s:['ml']},
  {id:'tampines',n:'Tampines heartland malls',a:'Tampines',p:[1.3535,103.9447],t:['shopping','kids'],m:120,o:[11,21],$:0,w:'Three malls and a huge community hub, with rooftop water play at Tampines 1. This is everyday shopping, local style.',i:'Water play opens at noon, or 4pm on Mondays.',s:['ta2','bk']},
  {id:'vivo',n:'VivoCity and its rooftop',a:'HarbourFront',p:[1.2644,103.8222],t:['shopping','kids'],m:120,o:[10,22],$:0,g:[4.5,55043],w:'Singapore’s big waterfront mall, with a free play court and a rooftop wading pool.',i:'It is also the gateway to Sentosa.',s:['wm','bk']},
@@ -731,12 +744,12 @@ const DO=[
  {id:'telokayer',n:'Telok Ayer temples and murals',a:'Tanjong Pagar',p:[1.2810,103.8475],t:['heritage'],m:75,o:[8,17],$:0,w:'Old temples and mosques on one street, with Yip Yew Chong’s big mural behind Amoy Street.',i:'Dress to cover shoulders and knees.',s:['ta4']},
  {id:'kmsks',n:'Kong Meng San Phor Kark See Monastery',a:'Bright Hill',p:[1.3610,103.8360],t:['heritage'],m:60,o:[8,16],$:0,w:'A peaceful and very large Buddhist monastery in a residential district.',i:'Walk there from Bright Hill MRT.',s:['ta4']},
  {id:'changimus',n:'Changi Chapel and Museum',a:'Changi',p:[1.3622,103.9740],t:['heritage'],m:75,o:[9.5,17.5],c:[1],$:0,F:'ticketed',w:'Personal stories of the prisoners held at Changi during the Second World War.',i:'Check hours and ticket price on the museum’s own site.',s:['ta3']},
- {id:'capitaspring',n:'CapitaSpring Sky Garden',a:'Raffles Place',p:[1.2842,103.8500],t:['nature'],m:60,o:[14.5,18],c:[0,6],$:0,w:'A free 51st-floor garden with 360-degree views, above the office towers.',i:'Book a slot online first. Closed at weekends.',s:['ta5']},
+ {id:'capitaspring',n:'CapitaSpring Sky Garden',a:'Raffles Place',p:[1.2842,103.8500],t:['nature'],m:60,o:[14.5,18],c:[0,6],$:0,w:'A free 51st-floor garden with 360-degree views, above the office towers.',i:'Book a slot online first. Closed at weekends.',s:['tf','ta5']},
  {id:'hajilane',n:'Haji Lane and Kampong Glam',a:'Kampong Glam',p:[1.3010,103.8590],t:['shopping','heritage'],x:1,m:90,o:[11,20],$:0,g:[4.5,1144],gn:'Arab Street',w:'Independent boutiques, textile shops and Sultan Mosque. Busy with visitors, but locals shop here too.',i:'Mosque visits run 10am to noon and 2 to 4pm, not on Fridays.',s:['ml','ta2','ss','wm']},
  {id:'bugisst',n:'Bugis Street market',a:'Bugis',p:[1.3005,103.8550],t:['shopping'],x:1,m:60,o:[11,22],$:0,g:[4.4,21994],w:'Cheap clothes, phone cases and souvenirs packed under one roof.',i:'Compare a few stalls before buying.',s:['wm']},
- {id:'chinatown',n:'Chinatown and Buddha Tooth Relic Temple',a:'Chinatown',p:[1.2815,103.8443],t:['heritage','shopping'],x:1,m:90,o:[9,17],$:0,g:[4.6,12276],gn:'the temple',w:'A grand temple with a free museum, beside the souvenir streets.',i:'Cover shoulders and knees for the temple.',s:['ta3','ws','ss']},
+ {id:'chinatown',n:'Chinatown and Buddha Tooth Relic Temple',a:'Chinatown',p:[1.2815,103.8443],t:['heritage','shopping'],x:1,m:90,o:[9,17],$:0,g:[4.6,12276],gn:'the temple',w:'A grand temple with a free museum, beside the souvenir streets.',i:'Cover shoulders and knees for the temple.',s:['tf','ta3','ws','ss']},
  {id:'orchard',n:'Orchard Road and ION',a:'Orchard',p:[1.3040,103.8320],t:['shopping'],x:1,m:120,o:[10,21.5],$:0,g:[4.5,30262],gn:'ION Orchard',w:'The main mall belt, from luxury labels to basement food halls.',i:'Side streets such as Emerald Hill are worth a detour.',s:['rs','ta4','wm']},
- {id:'peranakan',n:'Peranakan Museum',a:'City Hall',p:[1.2944,103.8490],t:['heritage'],x:1,m:90,o:[10,19],$:18,w:'Beadwork, wedding costumes and family stories of Peranakan culture.',i:'Open until 9pm on Fridays.',s:['ss']},
+ {id:'peranakan',n:'Peranakan Museum',a:'City Hall',p:[1.2944,103.8490],t:['heritage'],x:1,m:90,o:[10,19],$:18,w:'Beadwork, wedding costumes and family stories of Peranakan culture.',i:'Open until 9pm on Fridays.',s:['tf','ss']},
  {id:'natmus',n:'National Museum of Singapore',a:'Bras Basah',p:[1.2966,103.8485],t:['heritage','kids'],x:1,m:120,o:[10,19],$:0,F:'ticketed',g:[4.5,16560],w:'The best single overview of Singapore’s history. A forum member recommends the guided tours.',i:'Check the ticket price for current exhibitions.',s:['rs','ws']},
  {id:'gallery',n:'National Gallery Singapore',a:'City Hall',p:[1.2903,103.8515],t:['heritage','kids'],x:1,m:150,o:[10,19],$:20,g:[4.6,16997],w:'Southeast Asian art in the old Supreme Court and City Hall.',i:'Good choice for a rainy afternoon.',s:['ws','ss']},
  {id:'gbtb',n:'Gardens by the Bay domes',a:'Marina Bay',p:[1.2816,103.8636],t:['nature','kids'],x:1,m:180,o:[9,21],$:46,g:[4.7,159767],b:'pm',w:'Flower Dome and Cloud Forest, both cooled and rain-proof.',i:'Each dome closes one day a month, so check before you book.',s:['rs','ss','wn']},
@@ -750,6 +763,9 @@ const DO=[
  {id:'siloso',n:'Fort Siloso and Sentosa beaches',a:'Sentosa',p:[1.2585,103.8100],t:['heritage','kids','nature'],x:1,m:180,o:[10,18],$:4,g:[4.7,9639],gn:'Sentosa',w:'A free wartime fort that stays quiet even when the island is busy, then the beach.',i:'The Sentosa Express costs about S$4 from VivoCity.',s:['ta5','ws','ss']},
  {id:'uss',n:'Universal Studios Singapore',a:'Sentosa',p:[1.2540,103.8238],t:['kids'],x:1,m:420,o:[10,19],$:76,g:[4.6,111419],b:'am',L:1,w:'Theme park with Minion Land and big coasters.',i:'Prices start at about S$76 and rise at peak times.',s:['ws','ss']},
  {id:'jewel',n:'Jewel Changi Airport',a:'Changi Airport',p:[1.3603,103.9894],t:['shopping','kids'],x:1,m:120,o:[10,22],$:0,g:[4.8,99183],w:'The indoor waterfall, forest terraces and a large mall. Good for your first or last day.',i:'The Rain Vortex runs 10am to 10pm. Canopy Park costs about S$8.',s:['rs','ws','ss']},
+ {id:'hotspring',n:'Sembawang Hot Spring Park',a:'Sembawang',p:[1.4344,103.8228],t:['nature','kids'],m:75,o:[7,19],$:0,b:'am',w:'Soak your feet at the only hot spring park in Singapore, where families also bring eggs to cook in the hot water.',i:'The foot bath closes from 11am to 2pm on Mondays and Thursdays. The usual entrance is shut until 31 December 2026, so follow the signs to the other path.',s:['tw','tf']},
+ {id:'haydairies',n:'Hay Dairies goat farm',a:'Kranji',p:[1.4445,103.7304],t:['kids','nature'],m:60,o:[9,16],c:[2],$:0,b:'am',w:'A working goat farm that is free to enter, with hay to feed the goats and fresh milk to try.',i:'Milking is usually from 9 to 11am. It is opposite Sungei Buloh, so the two fit in one morning. Closed on Tuesdays.',s:['th','tf']},
+ {id:'bukitbrown',n:'Bukit Brown Cemetery',a:'Bukit Brown',p:[1.3371,103.8257],t:['heritage','nature'],m:90,o:[7,18.5],$:0,b:'am',w:'Old Chinese tombs with carved guardians and painted tiles, on a quiet, overgrown hill.',i:'Wear long trousers and insect repellent, and take care not to step on the graves.',s:['tf']},
  // Party places. Closing hours after midnight count on from 24, so 27 is 3am. All checked as open in December 2026.
  {id:'clubst',n:'Ann Siang and Club Street bars',a:'Chinatown',p:[1.2815,103.8462],t:['night'],m:120,o:[18,25],$:0,F:'Pay for drinks',b:'eve',w:'Heritage shophouses turned into cocktail bars, close enough to walk between.',i:'Most bars close at about 1 to 2am. Bring ID.',s:['nl']},
  {id:'blujaz',n:'Blu Jaz and the Haji Lane bars',a:'Kampong Glam',p:[1.3005,103.8591],t:['night'],m:120,o:[18,24],$:0,F:'Pay for drinks',b:'eve',w:'Live jazz and open mic nights at Blu Jaz on Bali Lane, with small indie bars around the corner.',i:'Check the gig calendar first. Bring ID.',s:['bj','nl']},
@@ -764,44 +780,53 @@ const DO=[
 ];
 // f food tags, e meals (b,l,d), d what to order, $ [low, high] per person, M MICHELIN listed
 const EAT=[
- {id:'maxwell',n:'Maxwell Food Centre',a:'Chinatown',p:[1.2803,103.8447],f:['hawker'],e:'ld',d:'Tian Tian chicken rice (closed Mondays), Fuzhou oyster cake',o:[8,22],$:[5,9],g:[4.3,18563],x:1,M:1,s:['mb','bt','sm','mi']},
- {id:'tbmarket',n:'Tiong Bahru Market',a:'Tiong Bahru',p:[1.2848,103.8322],f:['hawker'],e:'bl',d:'Jian Bo chwee kueh, Hong Heng sotong prawn mee',o:[6,15],$:[3,8],g:[4.3,10012],s:['ta2','ta4','mb','sm']},
- {id:'oldairport',n:'Old Airport Road Food Centre',a:'Dakota',p:[1.3083,103.8858],f:['hawker'],e:'ld',d:'Nam Sing Hokkien mee, Dong Ji fried kway teow, lor mee',o:[10,21],$:[5,10],g:[4.3,8420],M:1,s:['ta2','bt','sl','sm']},
- {id:'honglim',n:'Hong Lim Food Centre',a:'Chinatown',p:[1.2853,103.8458],f:['hawker'],e:'bl',d:'Outram Park fried kway teow mee, Ji Ji wanton noodles',o:[7,15],c:[0],$:[5,12],g:[4.3,5983],M:1,off:[['2027-01-04','2027-01-05']],s:['ta2','mb','sl','sm']},
+ {id:'tplor8',n:'Toa Payoh Lorong 8 Food Centre',a:'Toa Payoh',p:[1.3403,103.8545],f:['hawker'],e:'ld',d:'Hokkien mee at Herng Hao Chi (#01-52) or Hokkien Fried Prawn Mee (#01-19)',o:[11,19],c:[2],$:[5,10],off:[['2027-01-11','2027-01-12']],s:['e3','e2','h1','m1']},
+ {id:'ceylonese',n:'The Ceylonese Affair, Mei Ling Market',a:'Queenstown',p:[1.2933,103.8030],f:['hawker','indian'],e:'bl',d:'Sri Lankan fried chicken biryani, or appam before 11am',o:[9.5,14.5],c:[0,1],$:[6,10],off:[['2027-02-22','2027-02-23']],s:['h1','m2']},
+ {id:'mohgan',n:'Mr & Mrs Mohgan’s Crispy Roti Prata',a:'Joo Chiat',p:[1.3098,103.9020],f:['indian'],e:'bl',d:'Plain, egg or coin prata',o:[6.5,13.5],c:[3],$:[3,8],s:['e2','h2']},
+ {id:'janggut',n:'Janggut Laksa, Roxy Square',a:'Katong',p:[1.3044,103.9041],f:['peranakan'],e:'l',d:'Nyonya laksa, from about S$6',o:[10.5,16.5],$:[6,9],s:['e2','h2']},
+ {id:'berempah',n:'Berempah Bros, Beauty World Food Centre',a:'Beauty World',p:[1.3424,103.7764],f:['hawker','malay'],e:'ld',d:'Ayam berempah, spiced fried chicken with rice, about S$7.50',o:[10,21],$:[8,13],s:['e2','h1']},
+ {id:'britishhainan',n:'British Hainan',a:'Tiong Bahru',p:[1.2843,103.8325],f:['zichar'],e:'ld',d:'Hainanese pork chop, curry rice or oxtail stew',o:[11,21.5],z:[14.5,17.5],c:[1],$:[18,35],s:['m3']},
+ {id:'goldenmile',n:'Golden Mile Food Centre',a:'Kampong Glam',p:[1.3029,103.8639],f:['hawker','malay','supper'],e:'ld',d:'Sup tulang merah at Haji Kadir, a red bone marrow stew, or Dragon Curry at lunch (closed Tuesdays)',o:[11.5,22.5],$:[6,15],off:[['2027-01-18','2027-01-19']],s:['h1','tn']},
+ {id:'ctcomplex',n:'Chinatown Complex Food Centre',a:'Chinatown',p:[1.2823,103.8429],f:['hawker'],e:'l',d:'Popcorn chicken nasi lemak at Warmhouse (#02-223), wah kueh at Ah Kong (#02-116)',o:[10.5,14],c:[0,1,2],$:[5,9],off:[['2027-03-29','2027-03-31']],s:['h1','e1','tn']},
+ {id:'cheffoong',n:'Chef Foong Noodles, Pasir Panjang Food Centre',a:'Pasir Panjang',p:[1.2757,103.7916],f:['hawker'],e:'ld',d:'Dry curry chicken noodles or pig’s organ noodle soup',o:[10,19],$:[4,8],off:[['2027-02-22','2027-02-22']],s:['h1']},
+ {id:'maxwell',n:'Maxwell Food Centre',a:'Chinatown',p:[1.2803,103.8447],f:['hawker'],e:'ld',d:'Tian Tian chicken rice (closed Mondays), Fuzhou oyster cake',o:[8,22],$:[5,9],g:[4.3,18563],x:1,M:1,s:['e1','mb','bt','sm','mi']},
+ {id:'tbmarket',n:'Tiong Bahru Market',a:'Tiong Bahru',p:[1.2848,103.8322],f:['hawker'],e:'bl',d:'Jian Bo chwee kueh, Hong Heng sotong prawn mee',o:[6,15],$:[3,8],g:[4.3,10012],s:['e1','h2','tn','ta2','ta4','mb','sm']},
+ {id:'oldairport',n:'Old Airport Road Food Centre',a:'Dakota',p:[1.3083,103.8858],f:['hawker'],e:'ld',d:'Nam Sing Hokkien mee, Dong Ji fried kway teow, lor mee',o:[10,21],$:[5,10],g:[4.3,8420],M:1,s:['e1','ta2','bt','sl','sm']},
+ {id:'honglim',n:'Hong Lim Food Centre',a:'Chinatown',p:[1.2853,103.8458],f:['hawker'],e:'bl',d:'Outram Park fried kway teow mee, Ji Ji wanton noodles',o:[7,15],c:[0],$:[5,12],g:[4.3,5983],M:1,off:[['2027-01-04','2027-01-05']],s:['e1','ta2','mb','sl','sm']},
  {id:'tekka',n:'Tekka Centre',a:'Little India',p:[1.3062,103.8506],f:['hawker','indian'],e:'bld',d:'Biryani, thosai, 545 Whampoa prawn noodles (weekdays only)',o:[7,20],$:[4,8],g:[4.2,22995],s:['ta5','wm','sm']},
- {id:'amoy',n:'Amoy Street Food Centre',a:'Tanjong Pagar',p:[1.2792,103.8466],f:['hawker'],e:'l',d:'A Noodle Story, Han Kee fish soup',o:[10.5,15],c:[0,6],$:[6,18],g:[4.2,6380],M:1,s:['ta4','sl','bt','sm']},
- {id:'chompchomp',n:'Chomp Chomp Food Centre',a:'Serangoon Gardens',p:[1.3642,103.8665],f:['hawker','seafood','supper'],e:'d',d:'Barbecued stingray, Hokkien mee, chicken wings, sugar cane juice',o:[17,24],$:[8,20],g:[4.2,4575],s:['mb','bt']},
- {id:'whampoa',n:'Whampoa Makan Place',a:'Whampoa',p:[1.3231,103.8550],f:['hawker'],e:'l',d:'Singapore Fried Hokkien Mee, Hoover Rojak (closed Mondays and Tuesdays)',o:[10,20],$:[4,8],g:[4.2,4894],M:1,s:['mb','sl','sm']},
+ {id:'amoy',n:'Amoy Street Food Centre',a:'Tanjong Pagar',p:[1.2792,103.8466],f:['hawker'],e:'l',d:'A Noodle Story, Han Kee fish soup',o:[10.5,15],c:[0,6],$:[6,18],g:[4.2,6380],M:1,s:['e1','h2','ta4','sl','bt','sm']},
+ {id:'chompchomp',n:'Chomp Chomp Food Centre',a:'Serangoon Gardens',p:[1.3642,103.8665],f:['hawker','seafood','supper'],e:'d',d:'Barbecued stingray, Hokkien mee, chicken wings, sugar cane juice',o:[17,24],$:[8,20],g:[4.2,4575],s:['h2','mb','bt']},
+ {id:'whampoa',n:'Whampoa Makan Place',a:'Whampoa',p:[1.3231,103.8550],f:['hawker'],e:'l',d:'Singapore Fried Hokkien Mee, Hoover Rojak (closed Mondays and Tuesdays)',o:[10,20],$:[4,8],g:[4.2,4894],M:1,s:['h2','mb','sl','sm']},
  {id:'adam',n:'Adam Road Food Centre',a:'Bukit Timah',p:[1.3242,103.8142],f:['hawker','malay'],e:'bl',d:'Selera Rasa nasi lemak (closed Fridays)',o:[7,21],c:[5],$:[4,8],g:[4.1,7553],s:['mb','bt','sm']},
- {id:'tpwest',n:'Toa Payoh West Market',a:'Toa Payoh',p:[1.3381,103.8447],f:['hawker'],e:'bl',d:'Chey Sua carrot cake, Come Daily Hokkien prawn mee',o:[7,13],c:[1,2],$:[3,7],g:[4.2,649],gn:'Come Daily',M:1,s:['sl','sm','wh']},
+ {id:'tpwest',n:'Toa Payoh West Market',a:'Toa Payoh',p:[1.3381,103.8447],f:['hawker'],e:'bl',d:'Chey Sua carrot cake, Come Daily Hokkien prawn mee',o:[7,13],c:[1,2],$:[3,7],g:[4.2,649],gn:'Come Daily',M:1,s:['h2','sl','sm','wh']},
  {id:'longnasi',n:'Long Nasi Lemak, Empress Road Market',a:'Farrer Road',p:[1.3162,103.8056],f:['hawker','malay'],e:'bld',d:'Nasi lemak with chicken wing, about S$3.50',o:[6,19.5],$:[4,6],g:[4.8,279],s:['wf','em']},
- {id:'geylangserai',n:'Geylang Serai Market',a:'Geylang Serai',p:[1.3167,103.8982],f:['hawker','malay'],e:'bl',d:'Nasi padang, mee rebus, rendang',o:[7,20],$:[5,10],g:[4.1,4760],s:['ta2','ta4','bt']},
+ {id:'geylangserai',n:'Geylang Serai Market',a:'Geylang Serai',p:[1.3167,103.8982],f:['hawker','malay'],e:'bl',d:'Nasi padang, mee rebus, rendang, laksa Siglap at Warong Solo (closed Mondays)',o:[7,20],$:[5,10],g:[4.1,4760],s:['tn','ta2','ta4','bt']},
  {id:'haig',n:'Haig Road Food Centre',a:'Geylang Serai',p:[1.3151,103.8956],f:['hawker','malay'],e:'bl',d:'Satay, putu piring nearby, mee soto',o:[7,20],$:[4,8],g:[4.1,4019],s:['ta4','mb']},
  {id:'lagoon',n:'East Coast Lagoon Food Village',a:'East Coast',p:[1.3073,103.9348],f:['hawker','seafood'],e:'d',d:'Satay, barbecued stingray and chicken wings by the sea',o:[16,22.5],$:[10,25],off:[['2027-01-11','2027-01-12']],s:['ta1']},
  {id:'changihawker',n:'Changi Village Hawker Centre',a:'Changi Village',p:[1.3892,103.9882],f:['hawker','malay','supper'],e:'bld',d:'Nasi lemak, carrot cake, barbecued wings',o:[6,24],$:[4,10],off:[['2027-01-11','2027-01-13']],s:['ta1','ta4','cv']},
  {id:'tampinesround',n:'Tampines Round Market',a:'Tampines',p:[1.3454,103.9446],f:['hawker','indian'],e:'bl',d:'Rajarani masala thosai, Yi Pin Wei kway chap',o:[7,14],$:[3,9],M:1,s:['mi']},
- {id:'redhill',n:'Redhill Food Centre',a:'Redhill',p:[1.2873,103.8183],f:['hawker'],e:'bl',d:'Jia Xiang mee siam, about S$3.50',o:[7,14],$:[4,7],M:1,off:[['2027-01-04','2027-01-05']],s:['mi']},
+ {id:'redhill',n:'Redhill Food Centre',a:'Redhill',p:[1.2873,103.8183],f:['hawker'],e:'bl',d:'Jia Xiang mee siam, about S$3.50',o:[7,14],$:[4,7],M:1,off:[['2027-01-04','2027-01-05']],s:['e1','mi']},
  {id:'zhenshanmei',n:'Zhen Shan Mei Claypot Laksa',a:'Alexandra',p:[1.2863,103.8045],f:['hawker'],e:'bl',d:'Claypot laksa at Alexandra Village Food Centre',o:[8.5,14.5],c:[0,3],$:[5,8],s:['sm']},
- {id:'yucun',n:'YuCun Claypot Curry Fish Head',a:'Kampong Glam',p:[1.3027,103.8610],f:['zichar','seafood'],e:'ld',d:'Claypot curry fish head to share',o:[11,22],$:[15,30],g:[4.8,2578],s:['wf']},
+ {id:'yucun',n:'YuCun Claypot Curry Fish Head',a:'Kampong Glam',p:[1.3027,103.8610],f:['zichar','seafood'],e:'ld',d:'Claypot curry fish head to share',o:[11,22],$:[15,30],g:[4.8,2578],s:['h2','wf']},
  {id:'zamzam',n:'Singapore Zam Zam',a:'Kampong Glam',p:[1.3024,103.8587],f:['indian','supper'],e:'ld',d:'Mutton murtabak, which has been the order here for generations',o:[8,22],$:[8,15],g:[4.2,9842],s:['wi']},
- {id:'mtr',n:'MTR Singapore',a:'Little India',p:[1.3124,103.8590],f:['indian','veg'],e:'bld',d:'Vegetarian rava idli, dosa and filter coffee',o:[8.5,21.5],z:[15,17.5],c:[1],$:[10,18],g:[4.5,4678],s:['wi']},
+ {id:'mtr',n:'MTR Singapore',a:'Little India',p:[1.3124,103.8590],f:['indian','veg'],e:'bld',d:'Vegetarian rava idli, dosa and filter coffee',o:[8.5,21.5],z:[15,17.5],c:[1],$:[10,18],g:[4.5,4678],s:['e1','wi']},
  {id:'mustard',n:'Mustard Singapore',a:'Little India',p:[1.3078,103.8512],f:['indian'],e:'ld',d:'Bengali mustard prawns and Punjabi grills',o:[11.5,22],z:[15,18],$:[25,40],g:[4.6,2785],s:['wi']},
- {id:'samys',n:'Samy’s Curry',a:'Dempsey',p:[1.3043,103.8087],f:['indian','seafood'],e:'ld',d:'Fish head curry served on banana leaf',o:[11,22],z:[15,18],c:[2],$:[20,35],g:[4.3,2980],s:['wi']},
- {id:'sweechoon',n:'Swee Choon Tim Sum',a:'Jalan Besar',p:[1.3082,103.8569],f:['cafe','supper'],e:'bld',d:'Mee suah kueh, salted egg custard buns',o:[7,24],z:[15,18],c:[2],$:[12,25],g:[4.3,11625],s:['wa','jb']},
- {id:'sungeilaksa',n:'Sungei Road Laksa',a:'Jalan Besar',p:[1.3067,103.8575],f:['hawker'],e:'l',d:'Charcoal-heated laksa with cockles, about S$4',o:[9.5,17],c:[3],$:[4,6],s:['jb']},
+ {id:'samys',n:'Samy’s Curry',a:'Dempsey',p:[1.3043,103.8087],f:['indian','seafood'],e:'ld',d:'Fish head curry served on banana leaf',o:[11,22],z:[15,18],c:[2],$:[20,35],g:[4.3,2980],s:['h2','wi']},
+ {id:'sweechoon',n:'Swee Choon Tim Sum',a:'Jalan Besar',p:[1.3082,103.8569],f:['cafe','supper'],e:'bld',d:'Mee suah kueh, salted egg custard buns',o:[7,24],z:[15,18],c:[2],$:[12,25],g:[4.3,11625],s:['e1','h2','wa','jb']},
+ {id:'sungeilaksa',n:'Sungei Road Laksa',a:'Jalan Besar',p:[1.3067,103.8575],f:['hawker'],e:'l',d:'Charcoal-heated laksa with cockles, about S$4',o:[9.5,17],c:[3],$:[4,6],s:['h2','jb']},
  {id:'scissors',n:'Beach Road Scissors Cut Curry Rice',a:'Jalan Besar',p:[1.3097,103.8578],f:['zichar','supper'],e:'ld',d:'Curry rice with pork chop and braised pork',o:[11,24],$:[5,10],s:['jb']},
- {id:'laksa328',n:'328 Katong Laksa',a:'Katong',p:[1.3052,103.9050],f:['peranakan'],e:'bld',d:'Laksa cut short and eaten with only a spoon',o:[9.5,20.5],$:[8,10],g:[4.2,0],M:1,s:['kt','sm']},
- {id:'cmc',n:'Chin Mee Chin Confectionery',a:'Katong',p:[1.3061,103.9073],f:['cafe'],e:'b',d:'Kaya toast on charcoal-grilled buns, custard tarts, kopi',o:[8.5,16],c:[1],$:[6,12],g:[4.3,0],s:['kt']},
+ {id:'laksa328',n:'328 Katong Laksa',a:'Katong',p:[1.3052,103.9050],f:['peranakan'],e:'bld',d:'Laksa cut short and eaten with only a spoon',o:[9.5,20.5],$:[8,10],g:[4.2,0],M:1,s:['e1','kt','sm']},
+ {id:'cmc',n:'Chin Mee Chin Confectionery',a:'Katong',p:[1.3061,103.9073],f:['cafe'],e:'b',d:'Kaya toast on charcoal-grilled buns, custard tarts, kopi',o:[8.5,16],c:[1],$:[6,12],g:[4.3,0],s:['e1','h2','kt']},
  {id:'guanhoesoon',n:'Guan Hoe Soon',a:'Joo Chiat',p:[1.3113,103.9012],f:['peranakan'],e:'ld',d:'Babi pongteh and ayam buah keluak',o:[11,21],z:[15,18],c:[1],$:[20,35],g:[4.1,0],s:['kt']},
  {id:'peramakan',n:'Peramakan',a:'Katong',p:[1.3056,103.9060],f:['peranakan'],e:'ld',d:'Ayam buah keluak, the signature Peranakan dish',o:[12,22],z:[15,18],c:[1],$:[30,45],g:[4.3,0],s:['kt']},
  {id:'namkee',n:'Nam Kee Chicken Rice',a:'Upper Thomson',p:[1.3532,103.8345],f:['zichar'],e:'ld',d:'Hainanese chicken rice, about S$7',o:[10.75,20.5],$:[7,15],g:[4.2,969],s:['ut','wt']},
  {id:'prata',n:'The Roti Prata House',a:'Upper Thomson',p:[1.3540,103.8343],f:['indian','supper'],e:'bd',d:'Crisp coin prata and murtabak',o:[7,24],$:[4,9],g:[3.8,3770],s:['ut','wt']},
  {id:'tangtea',n:'Tang Tea House',a:'Changi Village',p:[1.3890,103.9870],f:['zichar','seafood'],e:'ld',d:'Zi char dishes to share',o:[11,23],$:[12,25],g:[4.3,1504],s:['wh','cv']},
- {id:'songfa',n:'Song Fa Bak Kut Teh',a:'Clarke Quay',p:[1.2876,103.8468],f:['zichar'],e:'ld',d:'Peppery pork rib soup with dough fritters',o:[10.5,21.5],$:[10,15],x:1,s:['sm']},
+ {id:'songfa',n:'Song Fa Bak Kut Teh',a:'Clarke Quay',p:[1.2876,103.8468],f:['zichar'],e:'ld',d:'Peppery pork rib soup with dough fritters',o:[10.5,21.5],$:[10,15],x:1,s:['e1','sm']},
  {id:'yahua',n:'Ya Hua Bak Kut Teh',a:'Havelock',p:[1.2888,103.8330],f:['zichar'],e:'ld',d:'Pork rib soup and kway chap',o:[11,21.5],c:[1],$:[10,17],s:['sm']},
- {id:'satayst',n:'Satay Street at Lau Pa Sat',a:'Raffles Place',p:[1.2805,103.8503],f:['hawker','supper'],e:'d',d:'Charcoal satay from stalls 7 and 8',o:[19,24],$:[10,25],g:[4.4,3081],x:1,s:['wf','sm']},
- {id:'newton',n:'Newton Food Centre',a:'Newton',p:[1.3119,103.8396],f:['hawker','seafood','supper'],e:'d',d:'Hup Kee oyster omelette, Alliance Seafood',o:[17,24],$:[10,30],g:[4.2,13144],x:1,M:1,s:['mb','mi','bt']},
- {id:'jumbo',n:'JUMBO Seafood Riverside Point',a:'Clarke Quay',p:[1.2893,103.8446],f:['seafood'],e:'d',d:'Chilli crab with fried buns',o:[16.5,22],$:[60,100],g:[4.3,10355],x:1,s:['wa']},
+ {id:'satayst',n:'Satay Street at Lau Pa Sat',a:'Raffles Place',p:[1.2805,103.8503],f:['hawker','supper'],e:'d',d:'Charcoal satay from stalls 7 and 8',o:[19,24],$:[10,25],g:[4.4,3081],x:1,s:['h2','wf','sm']},
+ {id:'newton',n:'Newton Food Centre',a:'Newton',p:[1.3119,103.8396],f:['hawker','seafood','supper'],e:'d',d:'Hup Kee oyster omelette, Alliance Seafood',o:[17,24],$:[10,30],g:[4.2,13144],x:1,M:1,s:['e1','h1','mb','mi','bt']},
+ {id:'jumbo',n:'JUMBO Seafood Riverside Point',a:'Clarke Quay',p:[1.2893,103.8446],f:['seafood'],e:'d',d:'Chilli crab with fried buns',o:[16.5,22],$:[60,100],g:[4.3,10355],x:1,s:['e1','wa']},
  {id:'candlenut',n:'Candlenut',a:'Dempsey',p:[1.3047,103.8100],f:['peranakan'],e:'ld',d:'Refined Peranakan cooking for a splurge',o:[12,21.5],z:[15,18],$:[70,130],g:[4.4,2079],s:['wt']},
  {id:'birds',n:'Birds of Paradise Gelato and Katong cafes',a:'Katong',p:[1.3055,103.9045],f:['cafe'],e:'s',d:'Pandan and white chrysanthemum gelato',o:[12,22],$:[6,12],g:[4.5,0],s:['kt']}
 ];
@@ -964,8 +989,10 @@ const nightOut=()=>S.see.includes('night')&&!S.kids;
 const homeAt=()=>S.home||(nightOut()?1740:1439);
 const dinnerAt=()=>Math.max(1020,Math.min(1070,homeAt()-110));
 const kidMode=()=>S.kids>0||S.see.includes('kids');
+// Local food and activity guides. Places they recommend come up more often, touristy ones aside.
+const GUIDES=new Set(['tf','tu','tn','tw','th','e1','e2','e3','h1','h2','m1','m2','m3']);
 function score(p,kind,ctx){
-  let v=rand()*2.4+(p.g?(p.g[0]-4)*2.5:0)-km(ctx.pos,p.p)*(kind==='do'?ctx.close?.8:.2:.95)-km(origin.p,p.p)*(kind==='do'?.06:.1);
+  let v=rand()*2.4+(p.g?(p.g[0]-4)*2.5:.5)+(p.x||!p.s?0:Math.min(2,p.s.filter(k=>GUIDES.has(k)).length))-km(ctx.pos,p.p)*(kind==='do'?ctx.close?.8:.2:.95)-km(origin.p,p.p)*(kind==='do'?.06:.1);
   if(ctx.night)return v+(p.t.includes('night')?0:-1e9)+((p.o[0]>=22)===(homeAt()>=1530)?5:0)+(p.x?S.mix==='mix'?0:-2:0);
   if(kind==='do'){
     const hit=p.t.filter(x=>S.see.includes(x)).length;
@@ -994,7 +1021,7 @@ function pick(kind,meal,t,date,ctx,used,limit){
       if(limit&&t+stay(p)>limit+(p.m>180?60:0)&&!p.L)continue;
       if(p.L&&(ctx.ate||t>720))continue;
     }
-    let eta=t+Math.min(75,legMin(leg({p:ctx.pos},p,t,date)));if(ctx.night)eta=Math.max(eta,p.o[0]*60,1170);
+    let eta=t+legMin(leg({p:ctx.pos},p,t,date));if(ctx.night)eta=Math.max(eta,p.o[0]*60,1170);
     if(!fits(p,eta,date))continue;
     if(kind==='do'&&eta+stay(p)>p.o[1]*60+10)continue;
     // Leave time to get back by the 'home by' time, and for dinner on the way
@@ -1355,7 +1382,7 @@ const boot=d=>{let o=d&&d.start?d:null;if(!o)try{o=JSON.parse(localStorage.getIt
   last=$('from').value;if(!S.plan||S.plan.length!==S.days)generate();draw()};
 self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data);
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='81c4d263b522';
+const BUILD='269f85861381';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{
