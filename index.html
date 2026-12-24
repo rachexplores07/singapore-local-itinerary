@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Singapore local itinerary</title>
-<meta name="claude:search" content="A Singapore trip planner that builds a day-by-day itinerary of mostly local places, with touristy stops marked. People enter a hotel or other starting point, dates, a home-by time, an activity limit, must-visit places and optional interests such as nature, kids, shopping or party, compare taxi and public transport times, read how to buy an MRT card and use ride-hailing apps, get hawker and restaurant picks, edit stops and save a PDF. Pink page with a drawn row of Peranakan shophouses. Also known as a travel itinerary generator or trip builder.">
+<meta name="claude:search" content="A Singapore trip planner that builds a day-by-day itinerary of mostly local places, with touristy stops marked. People first say whether they are visiting or live in Singapore, which sets the starting choices, then enter a hotel or other starting point, dates, a home-by time, an activity limit, must-visit places and optional interests such as nature, kids, shopping or party, compare taxi and public transport times, read how to buy an MRT card and use ride-hailing apps, get hawker and restaurant picks, edit stops and save a PDF. Pink page with a drawn row of Peranakan shophouses. Also known as a travel itinerary generator or trip builder.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1f0d17);--ink:light-dark(#341022,#fbe9ec);--soft:light-dark(#6d4a59,#d0a9b6);--pink:light-dark(#f7aab2,#6b2440);--blush:light-dark(#fdeaec,#33162a);--line:light-dark(#ecc8ce,#57293f);--jade:light-dark(#00625c,#6fd3c8);--jadebg:light-dark(#00625c,#0b6b66);--gold:light-dark(#ffc83d,#ffc83d);--field:light-dark(#fff,#2a1120)}
@@ -22,6 +22,7 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend,.l{font-weight:600;padding:0;
 input:not([type=checkbox],[type=radio]),select{width:100%;height:46px;padding:0 12px;font:inherit;color:inherit;background:var(--field);border:1.5px solid var(--line);border-radius:9px}
 #where{font-size:14px;color:var(--soft);margin-top:6px}#where.bad{color:light-dark(#a51c2c,#ff9aa5);font-weight:600}
 .note{font-size:14px;color:var(--soft);margin-top:6px}legend+.note{margin:-4px 0 8px}.bad{color:light-dark(#a51c2c,#ff9aa5)!important}.l span,legend span{font-weight:400;color:var(--soft)}.wish{margin-top:18px}#musts{list-style:none;margin:8px 0 0;padding:0}#musts li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0 4px 2px;border-top:1.5px solid var(--line);line-height:1.3}#musts small{display:block;font-size:14px;color:var(--soft)}#musts button{flex:none;width:44px;padding:0;font-size:22px;border:0;background:none}
+.who{margin:0 0 18px}.who .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.who .chips span{justify-content:center;text-align:center;padding:0 8px;font-weight:600;min-height:48px!important}#tips{margin-top:14px;padding:14px 18px;background:var(--blush);border-radius:12px;font-size:15px}#tips h3{font-size:19px;margin-bottom:4px}#tips p+p{margin-top:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .chips span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:9px;background:var(--field);font-size:15px}
 .chips :checked+span{background:var(--jadebg);border-color:var(--jadebg);color:#fff;font-weight:600}
@@ -69,6 +70,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <nav class="tabs" aria-label="Pages"><div class="wrap"><a href="#plan-a-trip">Trip planner</a><a href="#getting-around">Getting around</a><a href="#about">About &amp; sources</a></div></nav>
 <div id="planner"><main><div class="wrap grid">
 <form id="form"><h2>Plan your trip</h2>
+<fieldset class="who" aria-describedby="whosay"><legend>Who’s planning? <span>(optional)</span></legend><div class="chips"><label><input type="checkbox" name="who" id="who-visit" value="visit"><span>Visiting Singapore</span></label><label><input type="checkbox" name="who" id="who-live" value="live"><span>I live here</span></label></div><p class="note" id="whosay" role="status"></p></fieldset>
 <label class="l" for="from">Where are you starting from?</label><div class="combo"><input id="from" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" placeholder="Hotel, MRT station or postal code"><ul id="opts" role="listbox" aria-label="Suggestions" hidden></ul></div><p id="where" role="status"></p>
 <div class="two"><div><label class="l" for="date">First day</label><input type="date" id="date"></div><div><label class="l" for="days">Days</label><select id="days"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
 <div><label class="l" for="t0">Leave at</label><select id="t0"></select></div><div><label class="l" for="home">Home by</label><select id="home"></select></div></div>
@@ -80,7 +82,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 <fieldset><legend>Touristy places</legend><div class="chips"><label><input type="radio" name="mix" id="mix-local" value="local"><span>None</span></label><label><input type="radio" name="mix" id="mix-mostly" value="mostly"><span>One a day at most</span></label><label><input type="radio" name="mix" id="mix-mix" value="mix"><span>Happy with more</span></label></div></fieldset>
 <fieldset><legend>Set times using</legend><div class="chips"><label><input type="radio" name="mode" id="mode-pt" value="pt"><span>Public transport</span></label><label><input type="radio" name="mode" id="mode-taxi" value="taxi"><span>Taxi</span></label></div></fieldset></details>
 <button class="main" type="submit">Make another itinerary</button></form>
-<div id="plan"><div class="top"><p id="sum"></p><button id="undo" type="button">Undo</button><button id="jpg" type="button">Save as JPG</button><button id="pdf" type="button">Save as PDF</button></div><p class="hint">Want something else? <button id="all" type="button">Browse all <span id="total"></span> places</button> and add them to any day.</p><div id="trip"></div></div>
+<div id="plan"><div class="top"><p id="sum"></p><button id="undo" type="button">Undo</button><button id="jpg" type="button">Save as JPG</button><button id="pdf" type="button">Save as PDF</button></div><p class="hint">Want something else? <button id="all" type="button">Browse all <span id="total"></span> places</button> and add them to any day.</p><div id="tips" hidden></div><div id="trip"></div></div>
 </div></main>
 <section class="more"><div class="wrap"><h2 id="every" tabindex="-1">Browse every place</h2><p>Add anything you like to a day. Places you add are kept when you make another itinerary.</p><label class="l" for="q">Search by name, area or dish</label><input id="q" type="search" placeholder="Laksa, Katong, playground">
 <div id="lib"><button value="all" aria-pressed="true">All</button><button value="eat" aria-pressed="false">Food</button><button value="trend" aria-pressed="false">Trending</button><button value="nature" aria-pressed="false">Nature</button><button value="kids" aria-pressed="false">Kids-friendly</button><button value="shopping" aria-pressed="false">Shopping</button><button value="heritage" aria-pressed="false">Heritage</button><button value="night" aria-pressed="false">Party</button><button value="tour" aria-pressed="false">Touristy</button></div><p id="count" role="status"></p><ul id="list"></ul><button id="more" type="button" hidden></button><div class="suggest"><div><h3>Know a place locals love?</h3><p>Tell us where you go and what to order or do there. We check every suggestion before adding it.</p></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfFOLZSDjUzr_QqDsWQ-Ma-cGwd8rnts2H_j4Fq678g9HwpxA/viewform" target="_blank" rel="noopener">Suggest a place</a></div></div></section>
@@ -1005,7 +1007,16 @@ function leg(a,b,at,date,extra){
 const legMin=l=>!l.walk&&(S.mode==='taxi'||l.none)?l.tt:l.pt;
 
 // ---- State ----
-const DEF=()=>{const d=new Date;d.setDate(d.getDate()+7);return{start:'Bugis hotels',date:iso(d),days:2,t0:540,home:1320,max:3,stay:1,adults:2,kids:0,mode:'pt',mix:'mostly',see:['nature','shopping'],eat:['hawker'],must:[],mine:[],seed:7,plan:null}};
+// Who's planning: the starting choices each answer sets, and the line shown under the question. '' is no answer.
+const FIRST={
+  '':{mix:'mostly',see:['nature','shopping'],eat:['hawker']},
+  visit:{mix:'mix',see:['nature','heritage'],eat:['hawker']},
+  live:{mix:'local',see:['nature','heritage'],eat:['hawker','trend']}};
+const WHO={
+  '':'Sets your starting choices. Skip it for a mix of both.',
+  visit:'Starts you with must-sees and local picks, plus tips on trains and passes. Change anything below.',
+  live:'Starts you with local picks, trending food and lesser-known spots. Change anything below.'};
+const DEF=()=>{const d=new Date;d.setDate(d.getDate()+7);return{start:'Bugis hotels',date:iso(d),days:2,t0:540,home:1320,max:3,stay:1,adults:2,kids:0,mode:'pt',who:'',...FIRST[''],must:[],mine:[],seed:7,plan:null}};
 let S=DEF(),undo=[];
 const KEY='sg-local-itinerary-1';
 function valid(o){if(!o||typeof o!=='object')return null;const s={...DEF(),...o};
@@ -1013,6 +1024,7 @@ function valid(o){if(!o||typeof o!=='object')return null;const s={...DEF(),...o}
   s.days=Math.min(5,Math.max(1,s.days|0));s.adults=Math.min(12,Math.max(1,s.adults|0));s.kids=Math.min(10,Math.max(0,s.kids|0));
   if(!o.max&&o.pace)s.max={relaxed:2,balanced:3,packed:4}[o.pace]||3;delete s.pace;
   s.max=Math.min(5,Math.max(1,s.max|0));if(![.75,1,1.3].includes(s.stay))s.stay=1;s.t0=Math.min(1020,Math.max(420,+s.t0||540));s.home=+s.home||0;if(s.home&&s.home<s.t0+180)s.home=1320;
+  if(!Object.hasOwn(FIRST,s.who))s.who='';
   if(!Array.isArray(s.see)||!Array.isArray(s.eat))return null;
   s.mine=(Array.isArray(s.mine)?s.mine:[]).filter(addMine);s.must=[...new Set(Array.isArray(s.must)?s.must:[])].filter(x=>ALL[x]);
   if(!Array.isArray(s.plan)||s.plan.some(d=>!Array.isArray(d)||d.some(x=>!ALL[x.id])))s.plan=null;
@@ -1034,6 +1046,8 @@ const kidMode=()=>S.kids>0||S.see.includes('kids');
 const GUIDES=new Set(['tf','tu','tn','tw','th','ti','td','tk','tv','ty','ih','iv','e1','e2','e3','h1','h2','h3','ma','mh','hw']);
 function score(p,kind,ctx){
   let v=rand()*2.4+(p.g?(p.g[0]-4)*2.5:.5)+(p.x||!p.s?0:Math.min(2,p.s.filter(k=>GUIDES.has(k)).length))-km(ctx.pos,p.p)*(kind==='do'?ctx.close?.8:.2:.95)-km(origin.p,p.p)*(kind==='do'?.06:.1);
+  // People who live here see fewer of the big names and more of the quiet corners
+  if(S.who==='live')v+=(p.g?.[1]>5000?-1.5:0)+(p.s.includes('tu')||p.s.includes('ml')?1.5:0);
   if(ctx.night)return v+(p.t.includes('night')?0:-1e9)+((p.o[0]>=22)===(homeAt()>=1530)?5:0)+(p.x?S.mix==='mix'?0:-2:0);
   if(kind==='do'){
     const hit=p.t.filter(x=>S.see.includes(x)).length;
@@ -1295,7 +1309,7 @@ function draw(){
   drawList();save();
 }
 // The folded settings, in a few words
-const setSum=()=>$('setsum').textContent=`Up to ${S.max} ${S.max===1?'activity':'activities'} a day, ${S.adults} adult${S.adults>1?'s':''}${S.kids?`, ${S.kids} child${S.kids>1?'ren':''}`:''}, ${S.mode==='taxi'?'taxi':'public transport'}`;
+const setSum=()=>$('setsum').textContent=`${{local:'No touristy places',mostly:'One touristy place a day at most',mix:'Touristy places included'}[S.mix]}, up to ${S.max} ${S.max===1?'activity':'activities'} a day, ${S.adults} adult${S.adults>1?'s':''}${S.kids?`, ${S.kids} child${S.kids>1?'ren':''}`:''}, ${S.mode==='taxi'?'taxi':'public transport'}`;
 let lib='all',every=false;const FEW=12;
 function drawList(){
   const inPlan=new Set(S.plan.flat().map(x=>x.id)),q=norm($('q').value||'');
@@ -1312,7 +1326,22 @@ const chips=(id,o,cur)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<label><
 function fill(){
   $('from').value=S.start;$('date').value=S.date;$('days').value=S.days;$('t0').value=S.t0;$('home').value=S.home;$('max').value=S.max;$('stay').value=S.stay;$('adults').value=S.adults;$('kidsn').value=S.kids;
   document.querySelectorAll('input[name=mode]').forEach(e=>e.checked=e.value===S.mode);document.querySelectorAll('input[name=mix]').forEach(e=>e.checked=e.value===S.mix);
-  $('want').value='';chips('see',TAG,S.see);chips('eat',FTAG,S.eat);
+  $('want').value='';drawWho();chips('see',TAG,S.see);chips('eat',FTAG,S.eat);
+}
+const TP=[17,24,29,37,45]; // Singapore Tourist Pass, 1 to 5 days, as on the Getting around tab
+function drawWho(){
+  document.querySelectorAll('input[name=who]').forEach(e=>e.checked=e.value===S.who);$('whosay').textContent=WHO[S.who];
+  $('from').placeholder=S.who==='live'?'Home postal code or MRT station':'Hotel, MRT station or postal code';
+  $('tips').hidden=S.who!=='visit';
+  $('tips').innerHTML=`<h3>Taking the MRT and buses</h3><p>Tap the contactless bank card or phone you already have, one for each person. A ${S.days}-day Singapore Tourist Pass is S$${TP[S.days-1]} and pays off only if you ride a lot.</p><p><a href="#getting-around">Compare cards, passes and taxi apps</a></p>`;
+}
+// Set the starting choices for this answer, but leave alone any the person has already changed
+function setWho(who){
+  const was=FIRST[S.who],now=FIRST[who],same=(a,b)=>[a].flat().sort().join()===[b].flat().sort().join();
+  for(const k in now)if(same(S[k],was[k]))S[k]=Array.isArray(now[k])?[...now[k]]:now[k];
+  // The example starting point is a hotel area, which is odd for someone who lives here
+  if(who==='live'&&S.start==='Bugis hotels')S.start='Bugis MRT';else if(who!=='live'&&S.start==='Bugis MRT')S.start='Bugis hotels';
+  S.who=who;fill();locate();last=$('from').value;
 }
 function locate(){const o=findStart($('from').value);if(!o){$('where').textContent=`We could not find that. Try the hotel’s name, an MRT station or a 6-digit postal code. Your plan still starts from ${origin.n}.`;$('where').className='bad';return false}
   origin=o;S.start=o.i===undefined?$('from').value:o.n;$('from').value=S.start;const n=near(o.p)[0],w=Math.round(walkMin(n[1]));$('where').className='';$('where').textContent=`${o.kind==='Hotel'?'Hotel found':o.n}. Nearest MRT: ${n[0]}, ${w<=25?'about '+Math.max(1,w)+' min on foot':'best reached by bus'}.${o.rough?' Position is approximate, based on the postal district.':''}`;return true}
@@ -1383,11 +1412,12 @@ placeSearch('want','wopts','wsay',()=>S.must,id=>{snap();S.must.push(id);generat
 $('musts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;snap();S.must=S.must.filter(k=>k!==b.dataset.k);generate();draw();$('want').focus()});
 $('form').addEventListener('change',e=>{const t=e.target,v=t.value;
   if(t.id==='from'||t.id==='want')return;
+  if(t.name==='who'){snap();setWho(t.checked?v:'');generate();draw();return toast(S.who==='visit'?'Plan updated for a visitor.':S.who==='live'?'Plan updated for someone who lives here.':'Plan updated with a mix of both.')}
   if(t.name==='mode'){S.mode=v;return draw()}
   if(t.id==='adults'||t.id==='kidsn'){S.adults=Math.min(12,Math.max(1,$('adults').value|0));const k=Math.min(10,Math.max(0,$('kidsn').value|0)),flip=!k!==!S.kids;S.kids=k;$('adults').value=S.adults;$('kidsn').value=k;return change(flip)}
   if(t.name==='mix')S.mix=v;
   if(t.id==='date'){if(!v||v<iso(new Date)){t.value=S.date;return toast('Choose today or a later date.')}S.date=v}
-  if(t.id==='days')S.days=+v;if(t.id==='max')S.max=+v;if(t.id==='stay')S.stay=+v;
+  if(t.id==='days'){S.days=+v;drawWho()}if(t.id==='max')S.max=+v;if(t.id==='stay')S.stay=+v;
   if(t.id==='t0'||t.id==='home'){const a=+$('t0').value,b=+$('home').value;if(b&&b<a+180){$('t0').value=S.t0;$('home').value=S.home;return toast('Leave at least 3 hours between leaving and getting home.')}S.t0=a;S.home=b}
   S.see=[...$('see').querySelectorAll(':checked')].map(x=>x.value);S.eat=[...$('eat').querySelectorAll(':checked')].map(x=>x.value);
   if(t.id==='see-night'&&t.checked){if(S.kids){toast('Nights out are left off while there are children in the group.')}else if(S.home&&S.home<1500){S.home=1620;$('home').value=1620;toast('“Home by” is now 3am so there is time for a night out. Change it if you like.')}}
@@ -1531,7 +1561,7 @@ const count=()=>{
 };
 count();addEventListener('hashchange',count);$('counted').hidden=!COUNTER;
 /* GitHub Pages lets browsers keep an old copy for 10 minutes, so ask for the current version and reload if this page is behind. */
-const BUILD='3e7c6d9650fd';
+const BUILD='00268627234a';
 const freshen=async()=>{
   if(!location.protocol.startsWith('http')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
   try{

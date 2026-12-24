@@ -15,6 +15,8 @@ In the repository, open Settings, then Pages. Choose "Deploy from a branch", pic
 ## Good to know
 
 - Travel times and fares are estimates.
+- "Who's planning?" sets the starting choices for visitors and people who live in Singapore. They are in `const FIRST`, and the line under the question is in `const WHO`. Anything a person has already changed is left alone.
+- Singapore Tourist Pass prices are in two places: the "Getting around" tab and `const TP`, which feeds the tip visitors see above their plan.
 - Google ratings, prices and opening hours were gathered in December 2026 and do not update themselves.
 - `ad` is a place's street address and `st` its stall numbers, checked in December 2026. They show under "Edit and details" and in the PDF. Parks, streets and areas have none.
 - Food crazes are the places in `EAT` with `tr` (the month added) and `trend` in `f`. They show as "Trending", not "Local pick". Plans get one afternoon snack from this list per trip, or one a day if "Trending" is ticked. Take out ones that have faded or closed.
